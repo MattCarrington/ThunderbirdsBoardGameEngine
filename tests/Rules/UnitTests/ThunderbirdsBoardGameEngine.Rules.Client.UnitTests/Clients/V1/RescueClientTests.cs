@@ -256,8 +256,9 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
             Assert.Null(result.Data);
         }
 
-        [Fact]
-        public async Task DetermineFabCardBonusAsync_WhenThunderbirdCodeIsNull_ThrowsArgumentNullException()
+        [Theory]
+        [ClassData(typeof(NullOrWhitespaceStringData))]
+        public async Task DetermineFabCardBonusAsync_WhenThunderbirdCodeIsNullOrEmpty_ThrowsArgumentNullException(string? thunderbirdCode)
         {
             // Arrange
             var apiResult = CreateFabCardApiResult();
@@ -265,7 +266,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
             var client = CreateRescueClient(apiResult);
 
             // Act & Assert
-            await Assert.ThrowsAsync<ArgumentNullException>(() => client.DetermineFabCardBonusAsync(null!, TestContext.Current.CancellationToken));
+            await Assert.ThrowsAnyAsync<ArgumentException>(() => client.DetermineFabCardBonusAsync(thunderbirdCode, TestContext.Current.CancellationToken));
         }
 
         private static (string, CalculateRescueTargetRequestDto) CreateRequest()
