@@ -421,7 +421,12 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.GameState.V1
 
         private static Game CreateGame(Guid gameId)
         {
-            var turnOrder = new List<CharacterCode> { KnownCharacterCodes.Scott, KnownCharacterCodes.Virgil, KnownCharacterCodes.Alan };
+            var turnOrder = new List<CharacterCode>
+            {
+                KnownCharacterCodes.Alan,
+                KnownCharacterCodes.Virgil,
+                KnownCharacterCodes.Scott
+            };
 
             return new StandardGameSetupFactory().Create(gameId, DateTimeOffset.UtcNow, turnOrder);
         }
