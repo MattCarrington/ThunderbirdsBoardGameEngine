@@ -105,7 +105,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.DisasterCards.Services
             var service = CreateRescueService(rescueClient);
 
             // Act
-            var result = await service.GetFabCardBonus(DisasterCardCode);
+            var result = await service.GetFabCardBonusAsync(DisasterCardCode);
 
             // Assert
             Assert.NotNull(result);
@@ -128,7 +128,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.DisasterCards.Services
             var service = CreateRescueService(rescueClient);
 
             // Act
-            var result = await service.GetFabCardBonus(DisasterCardCode);
+            var result = await service.GetFabCardBonusAsync(DisasterCardCode);
 
             // Assert
             Assert.Null(result);
@@ -149,7 +149,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.DisasterCards.Services
             var service = CreateRescueService(rescueClient);
 
             // Act
-            var result = await service.GetFabCardBonus(DisasterCardCode);
+            var result = await service.GetFabCardBonusAsync(DisasterCardCode);
 
             // Assert
             Assert.Null(result);
@@ -176,9 +176,9 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.DisasterCards.Services
             var service = CreateRescueService(rescueClient);
 
             // Act
-            _ = await service.GetFabCardBonus(DisasterCardCode);
-            _ = await service.GetFabCardBonus(DisasterCardCode);
-            _ = await service.GetFabCardBonus(DisasterCardCode);
+            _ = await service.GetFabCardBonusAsync(DisasterCardCode);
+            _ = await service.GetFabCardBonusAsync(DisasterCardCode);
+            _ = await service.GetFabCardBonusAsync(DisasterCardCode);
 
             // Assert
             await rescueClient.Received(1)
@@ -211,8 +211,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.DisasterCards.Services
             var service = CreateRescueService(rescueClient);
 
             // Act
-            var result1 = await service.GetFabCardBonus(DisasterCardCode);
-            var result2 = await service.GetFabCardBonus(DisasterCardCode);
+            var result1 = await service.GetFabCardBonusAsync(DisasterCardCode);
+            var result2 = await service.GetFabCardBonusAsync(DisasterCardCode);
 
             // Assert
             Assert.Null(result1);
@@ -271,9 +271,9 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.DisasterCards.Services
             var service = CreateRescueService(rescueClient);
 
             // Act
-            var result1 = await service.GetFabCardBonus(disasterCard1);
-            var result2 = await service.GetFabCardBonus(disasterCard2);
-            var result3 = await service.GetFabCardBonus(disasterCard3);
+            var result1 = await service.GetFabCardBonusAsync(disasterCard1);
+            var result2 = await service.GetFabCardBonusAsync(disasterCard2);
+            var result3 = await service.GetFabCardBonusAsync(disasterCard3);
 
             // Assert
             Assert.NotNull(result1);

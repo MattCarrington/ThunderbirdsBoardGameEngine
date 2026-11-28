@@ -36,7 +36,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Services
             return result.Success ? result.Data : null;
         }
 
-        public async Task<FabCardBonusViewModel?> GetFabCardBonus(string disasterCardCode)
+        public async Task<FabCardBonusViewModel?> GetFabCardBonusAsync(string disasterCardCode)
         {
             ArgumentException.ThrowIfNullOrEmpty(disasterCardCode, nameof(disasterCardCode));
 

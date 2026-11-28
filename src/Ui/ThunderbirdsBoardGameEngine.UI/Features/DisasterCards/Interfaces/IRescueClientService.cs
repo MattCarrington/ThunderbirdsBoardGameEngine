@@ -12,6 +12,6 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Interfaces
             IReadOnlyCollection<string> playedFabCardKeys,
             IReadOnlyCollection<string> activeEventCardKeys);
 
-        Task<FabCardBonusViewModel?> GetFabCardBonus(string disasterCardCode);
+        Task<FabCardBonusViewModel?> GetFabCardBonusAsync(string disasterCardCode);
     }
 }
