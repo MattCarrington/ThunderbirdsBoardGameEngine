@@ -348,6 +348,62 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.DisasterCards
             });
         }
 
+        [Fact]
+        public async Task DisplaysFabCardBonusOnAppropriateFabCardWhenDifferentDisasterCardSelectedAsync()
+        {
+            // Arrange
+            var context = CreateTestContext();
+
+            var fabCardBonus1 = new FabCardBonusViewModel("fab1", 3);
+            var fabCardBonus2 = new FabCardBonusViewModel("fab2", 5);
+
+            var disasterCards = CreateDisasterCards();
+
+            var oldFabCodeBonus = new TaskCompletionSource<FabCardBonusViewModel?>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+
+            context.RescueClientService.GetFabCardBonusAsync("DC1").Returns(oldFabCodeBonus.Task);
+            context.RescueClientService.GetFabCardBonusAsync("DC2").Returns(fabCardBonus2);
+
+            var cut = Render<DisasterCardsPage>();
+
+            var changeTask = cut.Find("#disasterSelect").ChangeAsync("DC1");
+
+            // Act
+            await cut.Find("#disasterSelect").ChangeAsync("DC2");
+
+            oldFabCodeBonus.SetResult(fabCardBonus1);
+
+            await changeTask;
+
+            // Assert
+            Assert.Equal("F.A.B. Card 1 (+0)", cut.Find("label[for='fabcard-fab1']").TextContent.Trim());
+            Assert.Equal("F.A.B. Card 2 (+5)", cut.Find("label[for='fabcard-fab2']").TextContent.Trim());
+        }
+
+        [Fact]
+        public async Task ShowsPlainNamesWhenServiceReturnsNull()
+        {
+            // Arrange
+            var context = CreateTestContext();
+
+            context.RescueClientService.GetFabCardBonusAsync(Arg.Any<string>()).Returns((FabCardBonusViewModel?)null);
+
+            var cut = Render<DisasterCardsPage>();
+
+            // Act
+            await cut.Find("#disasterSelect").ChangeAsync("DC1");
+
+            Assert.Equal("F.A.B. Card 1", cut.Find("label[for='fabcard-fab1']").TextContent.Trim());
+            Assert.Equal("F.A.B. Card 2", cut.Find("label[for='fabcard-fab2']").TextContent.Trim());
+
+            await cut.Find("#disasterSelect").ChangeAsync("DC2");
+
+            // Assert
+            Assert.Equal("F.A.B. Card 1", cut.Find("label[for='fabcard-fab1']").TextContent.Trim());
+            Assert.Equal("F.A.B. Card 2", cut.Find("label[for='fabcard-fab2']").TextContent.Trim());
+        }
+
         private DisasterCardPageTestContext CreateTestContext()
         {
             var context = new DisasterCardPageTestContext(this);
@@ -356,6 +412,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.DisasterCards
 
             context.DisasterCardService.GetAll().Returns(disasterCards.Select(d => new DisasterCardSummaryViewModel(d.Code, d.DisplayName)).ToList());
             context.DisasterCardService.GetByCode("DC1").Returns(disasterCards.First());
+            context.DisasterCardService.GetByCode("DC2").Returns(disasterCards.Last());
             context.CharacterService.GetAll().Returns(CreateCharacters());
             context.RescueCalculationModifierService.GetFabCards().Returns(CreateFabCardModifiers());
             context.RescueCalculationModifierService.GetEventCards().Returns(CreateEventCardModifiers());
