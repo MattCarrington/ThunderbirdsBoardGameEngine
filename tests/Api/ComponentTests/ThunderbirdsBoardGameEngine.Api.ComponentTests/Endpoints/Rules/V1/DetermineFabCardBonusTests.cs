@@ -22,6 +22,8 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.Rules.V1
         [Theory]
         [InlineData("ricochet", "astronaut-spacewalk")]
         [InlineData("desperate-intruder", "underwater-sealing-unit")]
+        [InlineData("bolt-from-the-blue", "remote-control-hover-camera")]
+        [InlineData("the-mighty-atom", "personal-hoverjet")]
         public async Task ReturnsSuccessWhenRequestIsValid(string disasterCardCode, string expectedFabCardCode)
         {
             // Arrange
