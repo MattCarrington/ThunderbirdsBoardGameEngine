@@ -1,4 +1,5 @@
 ﻿using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
+using ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Interfaces
 {
@@ -10,5 +11,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Interfaces
             string performingCharacterKey,
             IReadOnlyCollection<string> playedFabCardKeys,
             IReadOnlyCollection<string> activeEventCardKeys);
+
+        Task<FabCardBonusViewModel?> GetFabCardBonus(string disasterCardCode);
     }
 }
