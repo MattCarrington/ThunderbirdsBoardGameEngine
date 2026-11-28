@@ -17,6 +17,11 @@
 
                 <label class="form-check-label" for="@checkboxId">
                     @fabCard.DisplayName
+                    @if (FabCardBonus is { } bonus)
+                    {
+                        var rollBonus = fabCard.Key == bonus.FabCardCode ? bonus.BonusValue : 0;
+                        <text>&#32;</text><span class="@(rollBonus > 0 ? "fw-bold" : null)">(+@rollBonus)</span>
+                    }
                 </label>
             </div>
         </li>
