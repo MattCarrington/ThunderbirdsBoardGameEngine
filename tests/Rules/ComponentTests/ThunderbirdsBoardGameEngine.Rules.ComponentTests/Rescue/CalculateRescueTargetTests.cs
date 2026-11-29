@@ -328,6 +328,36 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             Assert.Single(result.AppliedBonuses);
         }
 
+        [Fact]
+        public async Task RescueTargetIgnoresCharacterWhenTheHoodsHypnoticEyesIsActive()
+        {
+            // Arrange
+            var request = new CalculateRescueTargetQuery
+            (
+                DisasterCardCode: TestDisasterCodes.PitOfPeril,
+                PerformingCharacter: new CharacterCode("virgil"),
+                PresentDisasterBonusKeys:
+                [
+                    new DisasterBonusKey("gordon")
+                ],
+                PlayedFabCardCodes: [],
+                ActiveEventCardCodes:
+                [
+                    KnownEventCardCodes.TheHoodsHypnoticEyes
+                ]
+            );
+
+            var mediator = CreateMediator();
+
+            // Act
+            var result = await mediator.Send(request, CancellationToken.None);
+
+            // Assert
+            Assert.Equal(11, result.TargetNumber);
+            Assert.Equal(0, result.TotalBonus);
+            Assert.Single(result.AppliedBonuses);
+        }
+
         private static IMediator CreateMediator()
         {
             var services = new ServiceCollection();
