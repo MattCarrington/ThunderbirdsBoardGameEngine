@@ -11,6 +11,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
         private readonly ReadOnlyDictionary<ThunderbirdCode, LocationCode> _machinesView;
         private readonly ReadOnlyDictionary<CharacterCode, ThunderbirdCode> _charactersView;
         private readonly ReadOnlyCollection<CharacterCode> _turnOrder;
+        private readonly Dictionary<PodVehicleCode, PodVehicleState> _podVehiclesState;
+        private readonly ReadOnlyDictionary<PodVehicleCode, PodVehicleState> _podVehiclesView;
 
         private const int InitialStateVersion = 0;
 
@@ -32,6 +34,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
 
         public CharacterCode ActiveCharacter => _turnOrder[ActiveTurnIndex];
 
+        public IReadOnlyDictionary<PodVehicleCode, PodVehicleState> PodVehicles => _podVehiclesView;
+
         private Game(
             Guid id,
             DateTimeOffset createdAtUtc,
@@ -40,7 +44,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
             IReadOnlyDictionary<ThunderbirdCode, LocationCode> machines,
             IReadOnlyDictionary<CharacterCode, ThunderbirdCode> characters,
             IReadOnlyList<CharacterCode> turnOrder,
-            int activeTurnIndex)
+            int activeTurnIndex,
+            IReadOnlyDictionary<PodVehicleCode, PodVehicleState> podVehicles)
         {
             ValidateTurnState(characters, turnOrder, activeTurnIndex);
 
@@ -55,6 +60,10 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
             _charactersView = new ReadOnlyDictionary<CharacterCode, ThunderbirdCode>(_charactersState);
             _turnOrder = Array.AsReadOnly(turnOrder.ToArray());
             ActiveTurnIndex = activeTurnIndex;
+            _podVehiclesState = podVehicles.ToDictionary(
+                entry => entry.Key,
+                entry => entry.Value.Copy());
+            _podVehiclesView = new ReadOnlyDictionary<PodVehicleCode, PodVehicleState>(_podVehiclesState);
         }
 
         public static Game Create(
@@ -62,7 +71,9 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
             DateTimeOffset createdAtUtc,
             string setupVersion,
             IReadOnlyDictionary<ThunderbirdCode, LocationCode> machines,
-            IReadOnlyDictionary<CharacterCode, ThunderbirdCode> characters, IReadOnlyList<CharacterCode> turnOrder)
+            IReadOnlyDictionary<CharacterCode, ThunderbirdCode> characters,
+            IReadOnlyList<CharacterCode> turnOrder,
+            IReadOnlyDictionary<PodVehicleCode, PodVehicleState> podVehicles)
         {
             return new Game(
                 id,
@@ -72,7 +83,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
                 machines,
                 characters,
                 turnOrder,
-                0);
+                0,
+                podVehicles);
         }
 
         public static Game Restore(
@@ -83,7 +95,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
             IReadOnlyDictionary<ThunderbirdCode, LocationCode> machines,
             IReadOnlyDictionary<CharacterCode, ThunderbirdCode> characters,
             IReadOnlyList<CharacterCode> turnOrder,
-            int activeTurnIndex)
+            int activeTurnIndex,
+            IReadOnlyDictionary<PodVehicleCode, PodVehicleState> podVehicles)
         {
             return new Game(
                 id,
@@ -93,7 +106,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
                 machines,
                 characters,
                 turnOrder,
-                activeTurnIndex);
+                activeTurnIndex,
+                podVehicles);
         }
 
         public void MoveThunderbirdMachine(ThunderbirdCode machineCode, LocationCode newLocation)
@@ -242,6 +256,11 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
                 throw new ArgumentOutOfRangeException(
                     nameof(activeTurnIndex));
             }
+        }
+
+        public static Game Create(Guid gameId, DateTimeOffset utcNow, string v, Dictionary<ThunderbirdCode, LocationCode> thunderbirds, Dictionary<CharacterCode, ThunderbirdCode> characters, List<CharacterCode> turnOrder)
+        {
+            throw new NotImplementedException();
         }
     }
 }

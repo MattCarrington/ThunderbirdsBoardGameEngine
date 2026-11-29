@@ -124,7 +124,16 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.EndTurn
 
             var turnOrder = new List<CharacterCode> { new("CHAR1"), new("CHAR2"), new("CHAR3"), new("CHAR4") };
 
-            return Game.Restore(gameId, createdAtUtc, setupVersion, stateVersion, machines, characters, turnOrder, 3);
+            return Game.Restore(
+                gameId,
+                createdAtUtc,
+                setupVersion,
+                stateVersion,
+                machines,
+                characters,
+                turnOrder,
+                3,
+                new Dictionary<PodVehicleCode, PodVehicleState>());
         }
     }
 }

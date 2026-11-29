@@ -37,7 +37,8 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.GameState.V1
                 },
                 turnOrder: turnOrder,
                 activeTurnIndex: 1,
-                stateVersion: 1724);
+                stateVersion: 1724,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act
             var dto = game.ToDto();

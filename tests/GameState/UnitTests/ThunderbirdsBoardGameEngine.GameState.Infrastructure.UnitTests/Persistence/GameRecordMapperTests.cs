@@ -32,7 +32,16 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.Persist
 
             var turnOrder = new List<CharacterCode> { new("CHAR1"), new("CHAR2") };
 
-            var game = Game.Restore(gameId, createdAtUtc, setupVersion, stateVersion, machines, characters, turnOrder, activeTurnIndex);
+            var game = Game.Restore(
+                gameId,
+                createdAtUtc,
+                setupVersion,
+                stateVersion,
+                machines,
+                characters,
+                turnOrder,
+                activeTurnIndex,
+                new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var mapper = new GameRecordMapper();
 

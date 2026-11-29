@@ -17,7 +17,9 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V2
                 machines[KnownThunderbirdCodes.Thunderbird3] = KnownLocationCodes.GeoStationaryOrbit;
             }
 
-            return Game.Create(id, createdAtUtc, SetupVersion, machines, characters, turnOrder);
+            var podVehicles = new Dictionary<PodVehicleCode, PodVehicleState>();    // TODO: Build pod vehicle states based on setup version and game rules
+
+            return Game.Create(id, createdAtUtc, SetupVersion, machines, characters, turnOrder, podVehicles);
         }
     }
 }

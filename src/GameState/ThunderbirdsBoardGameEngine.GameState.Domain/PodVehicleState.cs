@@ -21,7 +21,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
             return new PodVehicleState(podVehicleCode);
         }
 
-        public void Construct()
+        internal void Construct()
         {
             if (IsConstructed)
             {
@@ -30,6 +30,15 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
 
             IsConstructed = true;
             CurrentLocation = KnownLocationCodes.SouthPacific;
+        }
+
+        internal PodVehicleState Copy()
+        {
+            return new PodVehicleState(PodVehicleCode)
+            {
+                IsConstructed = IsConstructed,
+                CurrentLocation = CurrentLocation
+            };
         }
     }
 }
