@@ -306,7 +306,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-1"),
                     new("character-2")
                 ],
-                activeTurnIndex: 1);
+                activeTurnIndex: 1,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var originalTurnOrder = game.TurnOrder.ToList();
 
@@ -346,7 +347,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-2"),
                     new("character-3")
                 ],
-                activeTurnIndex: 1);
+                activeTurnIndex: 1,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var originalTurnOrder = game.TurnOrder.ToList();
 
@@ -380,7 +382,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                 {
                     new("character-1"),
                     new("character-2")
-                });
+                },
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
         }
 
         private static void AssertCharacterAssignment(Game game, CharacterCode characterCode, ThunderbirdCode expectedThunderbirdCode)

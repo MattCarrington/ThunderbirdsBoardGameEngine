@@ -99,7 +99,16 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.GameState.V1
 
             var turnOrder = new List<CharacterCode> { KnownCharacterCodes.Scott, KnownCharacterCodes.Virgil, KnownCharacterCodes.Alan };
 
-            var game = Game.Create(gameId, DateTimeOffset.UtcNow, "invalid-setup", thunderbirds, characters, turnOrder);
+            var podVehicles = new Dictionary<PodVehicleCode, PodVehicleState>();
+
+            var game = Game.Create(
+                gameId,
+                DateTimeOffset.UtcNow,
+                "invalid-setup",
+                thunderbirds,
+                characters,
+                turnOrder,
+                podVehicles);
 
             await _repository.CreateNewGameSession(game, TestContext.Current.CancellationToken);
 

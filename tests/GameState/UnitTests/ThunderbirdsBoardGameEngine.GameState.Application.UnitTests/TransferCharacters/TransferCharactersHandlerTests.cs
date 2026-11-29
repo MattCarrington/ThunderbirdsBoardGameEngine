@@ -522,7 +522,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.TransferCh
                       { new CharacterCode("character-2"), new ThunderbirdCode("thunderbird-2") }
                 },
                 turnOrder: [new("character-1"), new("character-2")],
-                activeTurnIndex: 0);
+                activeTurnIndex: 0,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
         }
 
         private static IGameRepository CreateRepository(Game game)

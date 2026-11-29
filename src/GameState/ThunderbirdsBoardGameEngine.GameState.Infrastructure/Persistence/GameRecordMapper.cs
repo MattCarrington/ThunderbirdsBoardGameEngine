@@ -63,7 +63,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
                 machines: machines,
                 characters: characters,
                 turnOrder: turnOrder,
-                activeTurnIndex: gameRecord.ActiveTurnIndex);
+                activeTurnIndex: gameRecord.ActiveTurnIndex,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());    //  TODO: Map pod vehicle states from gameRecord
 
             return game;
         }
