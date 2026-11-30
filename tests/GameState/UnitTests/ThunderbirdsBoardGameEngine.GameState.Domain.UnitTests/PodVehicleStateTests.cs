@@ -46,5 +46,57 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
             // Act & Assert
             Assert.Throws<InvalidOperationException>(() => podVehicleState.Construct());
         }
+
+        [Fact]
+        public void Copy_WhenCalled_CreatesNewInstanceWithSameProperties()
+        {
+            // Arrange
+            var podVehicleState = PodVehicleState.Blueprint(PodVehicleCode);
+
+            podVehicleState.Construct();
+
+            // Act
+            var result = podVehicleState.Copy();
+
+            // Assert
+            Assert.Equal(podVehicleState.PodVehicleCode, result.PodVehicleCode);
+            Assert.Equal(podVehicleState.IsConstructed, result.IsConstructed);
+            Assert.Equal(podVehicleState.CurrentLocation, result.CurrentLocation);
+            Assert.NotSame(podVehicleState, result);
+        }
+
+        [Fact]
+        public void Copy_WhenCalledOnUnconstructedPodVehicle_CreatesNewInstanceWithSameProperties()
+        {
+            // Arrange
+            var podVehicleState = PodVehicleState.Blueprint(PodVehicleCode);
+
+            // Act
+            var result = podVehicleState.Copy();
+
+            // Assert
+            Assert.Equal(podVehicleState.PodVehicleCode, result.PodVehicleCode);
+            Assert.Equal(podVehicleState.IsConstructed, result.IsConstructed);
+            Assert.Equal(podVehicleState.CurrentLocation, result.CurrentLocation);
+            Assert.NotSame(podVehicleState, result);
+        }
+
+        [Fact]
+        public void Construct_WhenCalledOnUnconstructedPodVehicle_OriginalUnchangedWhenCopyConstructed()
+        {
+            // Arrange
+            var podVehicleState = PodVehicleState.Blueprint(PodVehicleCode);
+
+            // Act
+            var result = podVehicleState.Copy();
+
+            result.Construct();
+
+            // Assert
+            Assert.False(podVehicleState.IsConstructed);
+            Assert.Null(podVehicleState.CurrentLocation);
+            Assert.True(result.IsConstructed);
+            Assert.Equal(KnownLocationCodes.SouthPacific, result.CurrentLocation);
+        }
     }
 }
