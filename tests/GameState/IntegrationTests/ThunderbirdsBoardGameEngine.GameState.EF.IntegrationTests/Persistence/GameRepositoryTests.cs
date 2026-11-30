@@ -256,6 +256,8 @@ public sealed class GameRepositoryTests
                     KnownThunderbirdCodes.Thunderbird1,
                     destination);
 
+                gameToUpdate.AdvanceTurn();
+
                 gameToUpdate.TransferCharacters(
                     [
                         new CharacterAssignment(KnownCharacterCodes.Gordon, KnownThunderbirdCodes.Thunderbird2)
@@ -385,12 +387,12 @@ public sealed class GameRepositoryTests
             }
 
             firstSnapshot.MoveThunderbirdMachine(
-                KnownThunderbirdCodes.Thunderbird1,
+                KnownThunderbirdCodes.Thunderbird4,
                 KnownLocationCodes.Europe);
 
             secondSnapshot.MoveThunderbirdMachine(
-                KnownThunderbirdCodes.Thunderbird3,
-                KnownLocationCodes.GeoStationaryOrbit);
+                KnownThunderbirdCodes.Thunderbird4,
+                KnownLocationCodes.SouthPacific);
 
             await using (var firstWriteContext = new GameStateDbContext(options))
             {
@@ -429,7 +431,7 @@ public sealed class GameRepositoryTests
 
             Assert.Equal(
                 KnownLocationCodes.Europe,
-                persistedGame.Machines[KnownThunderbirdCodes.Thunderbird1]);
+                persistedGame.Machines[KnownThunderbirdCodes.Thunderbird4]);
         }
         finally
         {
@@ -484,6 +486,8 @@ public sealed class GameRepositoryTests
                 gameToUpdate.MoveThunderbirdMachine(
                     KnownThunderbirdCodes.Thunderbird3,
                     KnownLocationCodes.GeoStationaryOrbit);
+
+                gameToUpdate.AdvanceTurn();
 
                 gameToUpdate.TransferCharacters(
                     [
