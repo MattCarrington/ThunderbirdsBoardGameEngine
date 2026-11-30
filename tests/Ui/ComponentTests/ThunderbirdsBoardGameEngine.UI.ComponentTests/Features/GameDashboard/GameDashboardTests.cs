@@ -1097,10 +1097,41 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard
             // Arrange
             var gameId = Guid.NewGuid();
 
-            var originalGame = GameDashboardViewModelFactory.CreateDashboard(gameId: gameId);
+            var thunderbirdOne = GameDashboardViewModelFactory.CreateMachine(
+                thunderbirdCode: "thunderbird-1",
+                locationCode: "south-pacific",
+                occupants: [
+                    GameDashboardViewModelFactory.CreateOccupant(characterCode: "scott", characterDisplayName: "Scott"),
+                    GameDashboardViewModelFactory.CreateOccupant(characterCode: "gordon", characterDisplayName: "Gordon")
+                ]);
+
+            var thunderbirdTwo = GameDashboardViewModelFactory.CreateMachine(
+                thunderbirdCode: "thunderbird-2",
+                locationCode: "south-pacific",
+                occupants: [
+                    GameDashboardViewModelFactory.CreateOccupant(characterCode: "virgil", characterDisplayName: "Virgil")
+                ]);
+
+            var originalGame = GameDashboardViewModelFactory.CreateDashboard(gameId: gameId,
+                machines: [
+                    thunderbirdOne,
+                    thunderbirdTwo
+                ],
+                turnSummary: GameDashboardViewModelFactory.CreateTurnSummary(
+                    activeCharacter: "scott",
+                    activeCharacterDisplayName: "Scott",
+                    turnOrder: [
+                        GameDashboardViewModelFactory.CreateTurnOrderCharacter(characterCode: "virgil", characterDisplayName: "Virgil"),
+                        GameDashboardViewModelFactory.CreateTurnOrderCharacter(characterCode: "gordon", characterDisplayName: "Gordon"),
+                        GameDashboardViewModelFactory.CreateTurnOrderCharacter(characterCode: "scott", characterDisplayName: "Scott")
+                    ]));
 
             var updatedGame = GameDashboardViewModelFactory.CreateDashboard(
                 gameId: gameId,
+                machines: [
+                    thunderbirdOne,
+                    thunderbirdTwo
+                ],
                 turnSummary: GameDashboardViewModelFactory.CreateTurnSummary(
                     activeCharacter: "virgil",
                     activeCharacterDisplayName: "Virgil",
@@ -1121,6 +1152,12 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard
             var cut = Render<GameDashboardPage>(parameters => parameters
                 .Add(p => p.GameId, gameId));
 
+            const string thunderbirdOneMoveButton = "[data-testid='move-thunderbird-1']";
+            const string thunderbirdTwoMoveButton = "[data-testid='move-thunderbird-2']";
+
+            Assert.False(cut.Find(thunderbirdOneMoveButton).IsDisabled());
+            Assert.True(cut.Find(thunderbirdTwoMoveButton).IsDisabled());
+
             // Act
             cut.WaitForElement("[data-testid='end-turn']")
                 .Click();
@@ -1132,6 +1169,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard
 
                 Assert.Contains("Virgil", activeCharacterRow.TextContent.Trim());
                 Assert.DoesNotContain("Scott", activeCharacterRow.TextContent.Trim());
+                Assert.True(cut.Find(thunderbirdOneMoveButton).IsDisabled());
+                Assert.False(cut.Find(thunderbirdTwoMoveButton).IsDisabled());
             });
 
             await context.GameService.Received(1)
