@@ -257,10 +257,5 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
                     nameof(activeTurnIndex));
             }
         }
-
-        public static Game Create(Guid gameId, DateTimeOffset utcNow, string v, Dictionary<ThunderbirdCode, LocationCode> thunderbirds, Dictionary<CharacterCode, ThunderbirdCode> characters, List<CharacterCode> turnOrder)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
