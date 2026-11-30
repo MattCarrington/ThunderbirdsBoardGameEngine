@@ -106,7 +106,7 @@ namespace ThunderbirdsBoardGameEngine.Api.UserJourneys.Features
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/MoveThunderbird.feature.ndjson", 6);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/MoveThunderbird.feature.ndjson", 8);
         }
         
         async System.Threading.Tasks.ValueTask Xunit.IAsyncLifetime.InitializeAsync()
@@ -261,7 +261,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             {
                 await this.ScenarioStartAsync();
 #line 24
-    await testRunner.GivenAsync("a new game has been created", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+ await testRunner.GivenAsync("a new game has been created", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 25
     await testRunner.WhenAsync("the player transfers \"Alan\" to \"Thunderbird 1\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
@@ -280,6 +280,108 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
 #line 30
     await testRunner.ThenAsync("\"Thunderbird 3\" should be at \"Mercury\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.FactAttribute(DisplayName="A move becomes available when the character aboard takes their turn")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "MoveThunderbird")]
+        [global::Xunit.TraitAttribute("Description", "A move becomes available when the character aboard takes their turn")]
+        public async global::System.Threading.Tasks.Task AMoveBecomesAvailableWhenTheCharacterAboardTakesTheirTurn()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "4";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("A move becomes available when the character aboard takes their turn", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 32
+this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+                global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
+                            "Character Code"});
+                table1.AddRow(new string[] {
+                            "gordon"});
+                table1.AddRow(new string[] {
+                            "virgil"});
+                table1.AddRow(new string[] {
+                            "scott"});
+#line 33
+ await testRunner.GivenAsync("a new game has been created with the following characters:", ((string)(null)), table1, "Given ");
+#line hidden
+#line 38
+ await testRunner.WhenAsync("the player attempts to move \"Thunderbird 2\" to \"Europe\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 39
+ await testRunner.ThenAsync("an error should be returned indicating that the move is invalid", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 40
+ await testRunner.WhenAsync("\"Gordon\" is the active character and ends his turn", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 41
+  await testRunner.AndAsync("the player moves \"Thunderbird 2\" to \"Europe\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 42
+ await testRunner.ThenAsync("\"Thunderbird 2\" should be at \"Europe\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.FactAttribute(DisplayName="A move is no longer available when the character aboard takes their turn")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "MoveThunderbird")]
+        [global::Xunit.TraitAttribute("Description", "A move is no longer available when the character aboard takes their turn")]
+        public async global::System.Threading.Tasks.Task AMoveIsNoLongerAvailableWhenTheCharacterAboardTakesTheirTurn()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "5";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("A move is no longer available when the character aboard takes their turn", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 44
+this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                            "Character Code"});
+                table2.AddRow(new string[] {
+                            "gordon"});
+                table2.AddRow(new string[] {
+                            "virgil"});
+                table2.AddRow(new string[] {
+                            "scott"});
+#line 45
+ await testRunner.GivenAsync("a new game has been created with the following characters:", ((string)(null)), table2, "Given ");
+#line hidden
+#line 50
+ await testRunner.WhenAsync("the player moves \"Thunderbird 4\" to \"Europe\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 51
+ await testRunner.ThenAsync("\"Thunderbird 4\" should be at \"Europe\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 52
+ await testRunner.WhenAsync("\"Gordon\" is the active character and ends his turn", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 53
+ await testRunner.AndAsync("the player attempts to move \"Thunderbird 4\" to \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 54
+ await testRunner.ThenAsync("an error should be returned indicating that the move is invalid", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

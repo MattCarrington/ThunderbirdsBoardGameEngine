@@ -21,10 +21,34 @@ Scenario: A machine cannot be moved when a player transfers a character out of i
     Then an error should be returned indicating that the move is invalid
 
 Scenario: A player makes a swap so that they can move a machine
-    Given a new game has been created
+	Given a new game has been created
     When the player transfers "Alan" to "Thunderbird 1"
     And the player attempts to move "Thunderbird 3" to "Mercury"
     Then an error should be returned indicating that the move is invalid
     When the player transfers "Scott" to "Thunderbird 3"
     And the player moves "Thunderbird 3" to "Mercury"
     Then "Thunderbird 3" should be at "Mercury"
+
+Scenario: A move becomes available when the character aboard takes their turn
+	Given a new game has been created with the following characters:
+		| Character Code |
+		| gordon         |
+		| virgil         |
+		| scott          |
+	When the player attempts to move "Thunderbird 2" to "Europe"
+	Then an error should be returned indicating that the move is invalid
+	When "Gordon" is the active character and ends his turn
+	 And the player moves "Thunderbird 2" to "Europe"
+	Then "Thunderbird 2" should be at "Europe"
+
+Scenario: A move is no longer available when the character aboard takes their turn
+	Given a new game has been created with the following characters:
+		| Character Code |
+		| gordon         |
+		| virgil         |
+		| scott          |
+	When the player moves "Thunderbird 4" to "Europe"
+	Then "Thunderbird 4" should be at "Europe"
+	When "Gordon" is the active character and ends his turn
+	And the player attempts to move "Thunderbird 4" to "South America"
+	Then an error should be returned indicating that the move is invalid

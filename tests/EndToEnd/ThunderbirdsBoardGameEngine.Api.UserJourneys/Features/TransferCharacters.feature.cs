@@ -106,7 +106,7 @@ namespace ThunderbirdsBoardGameEngine.Api.UserJourneys.Features
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/TransferCharacters.feature.ndjson", 7);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/TransferCharacters.feature.ndjson", 9);
         }
         
         async System.Threading.Tasks.ValueTask Xunit.IAsyncLifetime.InitializeAsync()
@@ -314,6 +314,108 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
 #line 35
  await testRunner.ThenAsync("\"Lady Penelope\" should be occupying \"Thunderbird 1\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.FactAttribute(DisplayName="A transfer can only occur at the active character\'s location")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "TransferCharacters")]
+        [global::Xunit.TraitAttribute("Description", "A transfer can only occur at the active character\'s location")]
+        public async global::System.Threading.Tasks.Task ATransferCanOnlyOccurAtTheActiveCharactersLocation()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "5";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("A transfer can only occur at the active character\'s location", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 37
+this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
+                            "Character Code"});
+                table3.AddRow(new string[] {
+                            "lady-penelope"});
+                table3.AddRow(new string[] {
+                            "virgil"});
+                table3.AddRow(new string[] {
+                            "scott"});
+#line 38
+ await testRunner.GivenAsync("a new game has been created with the following characters:", ((string)(null)), table3, "Given ");
+#line hidden
+#line 43
+ await testRunner.WhenAsync("the player attempts to transfer \"Gordon\" to \"Thunderbird 3\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 44
+ await testRunner.ThenAsync("an error should be returned indicating that the transfer is invalid", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 45
+ await testRunner.WhenAsync("\"Lady Penelope\" is the active character and ends her turn", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 46
+ await testRunner.WhenAsync("the player transfers \"Gordon\" to \"Thunderbird 3\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 47
+ await testRunner.ThenAsync("\"Gordon\" should be occupying \"Thunderbird 3\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.FactAttribute(DisplayName="A transfer becomes unavailable when the next active character is elsewhere.")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "TransferCharacters")]
+        [global::Xunit.TraitAttribute("Description", "A transfer becomes unavailable when the next active character is elsewhere.")]
+        public async global::System.Threading.Tasks.Task ATransferBecomesUnavailableWhenTheNextActiveCharacterIsElsewhere_()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "6";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("A transfer becomes unavailable when the next active character is elsewhere.", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 49
+this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+                global::Reqnroll.Table table4 = new global::Reqnroll.Table(new string[] {
+                            "Character Code"});
+                table4.AddRow(new string[] {
+                            "gordon"});
+                table4.AddRow(new string[] {
+                            "lady-penelope"});
+                table4.AddRow(new string[] {
+                            "john"});
+#line 50
+ await testRunner.GivenAsync("a new game has been created with the following characters:", ((string)(null)), table4, "Given ");
+#line hidden
+#line 55
+ await testRunner.WhenAsync("the player transfers \"Gordon\" to \"Thunderbird 2\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 56
+ await testRunner.ThenAsync("\"Gordon\" should be occupying \"Thunderbird 2\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 57
+ await testRunner.WhenAsync("\"Gordon\" is the active character and ends his turn", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 58
+ await testRunner.AndAsync("the player attempts to transfer \"Gordon\" to \"Thunderbird 4\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 59
+ await testRunner.ThenAsync("an error should be returned indicating that the transfer is invalid", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
