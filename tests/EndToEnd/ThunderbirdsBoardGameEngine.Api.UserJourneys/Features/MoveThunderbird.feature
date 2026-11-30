@@ -6,12 +6,12 @@
 
 Scenario: A player moves a Thunderbird and revisits the game
     Given a new game has been created
-    When the player moves "Thunderbird 3" to "The Sun"
-    Then "Thunderbird 3" should be at "The Sun"
+    When the player moves "Thunderbird 1" to "Australia"
+    Then "Thunderbird 1" should be at "Australia"
 
 Scenario: A player makes an invalid move
 	Given a new game has been created
-	When the player attempts to move "Thunderbird 2" to "The Moon"
+	When the player attempts to move "Thunderbird 1" to "The Moon"
 	Then an error should be returned indicating that the move is invalid
 
 Scenario: A machine cannot be moved when a player transfers a character out of it

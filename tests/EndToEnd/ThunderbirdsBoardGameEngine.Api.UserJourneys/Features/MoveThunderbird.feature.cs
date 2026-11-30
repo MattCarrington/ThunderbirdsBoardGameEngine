@@ -159,10 +159,10 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
     await testRunner.GivenAsync("a new game has been created", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 9
-    await testRunner.WhenAsync("the player moves \"Thunderbird 3\" to \"The Sun\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+    await testRunner.WhenAsync("the player moves \"Thunderbird 1\" to \"Australia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 10
-    await testRunner.ThenAsync("\"Thunderbird 3\" should be at \"The Sun\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+    await testRunner.ThenAsync("\"Thunderbird 1\" should be at \"Australia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -193,7 +193,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
  await testRunner.GivenAsync("a new game has been created", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 14
- await testRunner.WhenAsync("the player attempts to move \"Thunderbird 2\" to \"The Moon\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+ await testRunner.WhenAsync("the player attempts to move \"Thunderbird 1\" to \"The Moon\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 15
  await testRunner.ThenAsync("an error should be returned indicating that the move is invalid", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");

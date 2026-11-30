@@ -16,8 +16,8 @@ Scenario: A player makes an invalid transfer
 
 Scenario: A transfer cannot be made as a player has moved the Thunderbird away
 	Given a new game has been created
-	When the player moves "Thunderbird 4" to "Asia"
-	And the player attempts to transfer "Gordon" to "Thunderbird 1"
+	When the player moves "Thunderbird 1" to "Asia"
+	And the player attempts to transfer "Scott" to "Thunderbird 4"
 	Then an error should be returned indicating that the transfer is invalid
 
 Scenario: A player makes a reciprocal swap and revisits the game

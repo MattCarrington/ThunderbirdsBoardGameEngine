@@ -227,10 +227,10 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
  await testRunner.GivenAsync("a new game has been created", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 19
- await testRunner.WhenAsync("the player moves \"Thunderbird 4\" to \"Asia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+ await testRunner.WhenAsync("the player moves \"Thunderbird 1\" to \"Asia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 20
- await testRunner.AndAsync("the player attempts to transfer \"Gordon\" to \"Thunderbird 1\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("the player attempts to transfer \"Scott\" to \"Thunderbird 4\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 21
  await testRunner.ThenAsync("an error should be returned indicating that the transfer is invalid", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
