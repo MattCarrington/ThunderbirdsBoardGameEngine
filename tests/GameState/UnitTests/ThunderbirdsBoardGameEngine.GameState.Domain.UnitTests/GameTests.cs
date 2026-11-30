@@ -1,5 +1,6 @@
 ﻿using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
 using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
@@ -361,6 +362,34 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
             Assert.Equal(originalTurnOrder, game.TurnOrder);
         }
 
+        [Fact]
+        public void ConstructPodVehicle_WhenPodVehicleExists_ShouldConstructPodVehicle()
+        {
+            // Arrange
+            var game = CreateGame();
+
+            var podVehicleCode = new PodVehicleCode("pod-1");
+            // Act
+            game.ConstructPodVehicle(podVehicleCode);
+
+            // Assert
+            var podVehicleState = game.PodVehicles[podVehicleCode];
+            Assert.True(podVehicleState.IsConstructed);
+            Assert.Equal(KnownLocationCodes.SouthPacific, podVehicleState.CurrentLocation);
+        }
+
+        [Fact]
+        public void ConstructPodVehicle_WhenPodVehicleDoesNotExist_ShouldThrowPodVehicleNotFoundException()
+        {
+            // Arrange
+            var game = CreateGame();
+
+            var podVehicleCode = new PodVehicleCode("non-existent-pod");
+
+            // Act & Assert
+            Assert.Throws<PodVehicleNotFoundException>(() => game.ConstructPodVehicle(podVehicleCode));
+        }
+
         private static Game CreateGame()
         {
             return Game.Create(
@@ -383,7 +412,11 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-1"),
                     new("character-2")
                 },
-                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>
+                {
+                    [new("pod-1")] = PodVehicleState.Blueprint(new("pod-1")),
+                    [new("pod-2")] = PodVehicleState.Blueprint(new("pod-2"))
+                });
         }
 
         private static void AssertCharacterAssignment(Game game, CharacterCode characterCode, ThunderbirdCode expectedThunderbirdCode)

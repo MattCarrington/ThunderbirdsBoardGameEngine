@@ -257,5 +257,15 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
                     nameof(activeTurnIndex));
             }
         }
+
+        public void ConstructPodVehicle(PodVehicleCode podVehicleCode)
+        {
+            if (!_podVehiclesState.TryGetValue(podVehicleCode, out var podVehicleState))
+            {
+                throw PodVehicleNotFoundException.Create(podVehicleCode);
+            }
+
+            podVehicleState.Construct();
+        }
     }
 }
