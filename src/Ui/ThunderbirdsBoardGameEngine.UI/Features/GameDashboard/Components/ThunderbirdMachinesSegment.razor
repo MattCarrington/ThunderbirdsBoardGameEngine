@@ -30,15 +30,12 @@
                             }
                             else
                             {
-                                @for (var index = 0; index < machine.Occupants.Count; index++)
-                                {
-                                    var occupant = machine.Occupants[index];
-                                    if (index > 0)
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var occupant in machine.Occupants)
                                     {
-                                        @(", ")
+                                        <span class="dashboard-character" data-character-code="@occupant.CharacterCode">@occupant.CharacterDisplayName</span>
                                     }
-                                    <span class="dashboard-character" data-character-code="@occupant.CharacterCode">@occupant.CharacterDisplayName</span>
-                                }
+                                </div>
                             }
                         </td>
                         <td>
