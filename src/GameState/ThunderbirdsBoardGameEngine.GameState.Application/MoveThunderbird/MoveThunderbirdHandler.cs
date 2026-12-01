@@ -40,7 +40,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.MoveThunderbird
             catch (ThunderbirdMachineCannotMoveException exception)
             {
                 throw new ThunderbirdMovementRejectedException(
-                    ["The Thunderbird Machine cannot move without a character aboard."],
+                    ["The active character must be aboard to move this Thunderbird Machine."],
                     exception);
             }
 
