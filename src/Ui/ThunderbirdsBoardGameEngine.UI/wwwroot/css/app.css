@@ -1,3 +1,8 @@
+:root {
+    --brand-navy: #142b40;
+    --transfer-teal: #1d5b59;
+}
+
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
@@ -12,12 +17,75 @@ a, .btn-link {
 
 .btn-primary {
     color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
+    background-color: var(--brand-navy);
+    border-color: var(--brand-navy);
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-check:focus + .btn-primary {
+    background-color: #11223b;
+    border-color: #11223b;
+}
+
+.btn-primary:active, .btn-primary.active, .btn-check:checked + .btn-primary, .show > .btn-primary.dropdown-toggle {
+    background-color: #0b172a;
+    border-color: #0b172a;
+}
+
+.btn-transfer {
+    color: #fff;
+    background-color: var(--transfer-teal);
+    border-color: var(--transfer-teal);
+}
+
+.btn-transfer:hover, .btn-transfer:focus {
+    color: #fff;
+    background-color: #174b49;
+    border-color: #174b49;
+}
+
+.btn-transfer:active {
+    color: #fff;
+    background-color: #123b39;
+    border-color: #123b39;
+}
+
+.btn-secondary, .btn-outline-secondary {
+    color: var(--brand-navy);
+    background-color: transparent;
+    border-color: var(--brand-navy);
+}
+
+.btn-secondary:hover, .btn-secondary:focus,
+.btn-outline-secondary:hover, .btn-outline-secondary:focus {
+    color: var(--brand-navy);
+    background-color: #e8edf2;
+    border-color: var(--brand-navy);
+}
+
+.btn-secondary:active, .btn-secondary.active,
+.btn-outline-secondary:active, .btn-outline-secondary.active {
+    color: var(--brand-navy);
+    background-color: #d8e2eb;
+    border-color: var(--brand-navy);
+}
+
+.btn:disabled, .btn.disabled {
+    color: #64748b;
+    background-color: #f5f7fa;
+    border-color: #d4dce5;
+    opacity: 1;
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+.btn-primary:focus, .btn-primary:active:focus, .btn-primary.active:focus, .btn-check:focus + .btn-primary, .show > .btn-primary.dropdown-toggle:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--brand-navy);
+}
+
+.btn-transfer:focus, .btn-transfer:active:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--transfer-teal);
 }
 
 .content {

@@ -43,7 +43,7 @@
                                     @onclick="() => MoveRequested.InvokeAsync(machine)">
                                 Move
                             </button>
-                            <button class="btn btn-sm btn-secondary"
+                            <button class="btn btn-sm btn-transfer"
                                     data-testid="@($"transfer-{machine.ThunderbirdCode}")"
                                     disabled="@(!CanTransferFrom(machine) || IsMutationPending)"
                                     @onclick="() => TransferRequested.InvokeAsync(machine)">
