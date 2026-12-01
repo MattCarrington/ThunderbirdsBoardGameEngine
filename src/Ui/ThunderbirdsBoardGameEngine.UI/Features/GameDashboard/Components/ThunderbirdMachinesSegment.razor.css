@@ -25,3 +25,8 @@ tr[data-thunderbird-code="fab-1"] {
 th[scope="row"] {
     border-inline-start: 4px solid var(--machine-accent, transparent);
 }
+
+.dashboard-character {
+    color: #000;
+    background-color: var(--character-accent, #f5f7fa);
+}

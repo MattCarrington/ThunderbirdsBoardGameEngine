@@ -9,6 +9,37 @@
     --game-pink: #d977a2;
 }
 
+.dashboard-character {
+    display: inline-block;
+    padding: 0.1em 0.45em;
+    border: 2px solid var(--character-accent, #777b82);
+    border-radius: 0.3rem;
+}
+
+.dashboard-character[data-character-code="scott"] {
+    --character-accent: var(--game-blue);
+}
+
+.dashboard-character[data-character-code="virgil"] {
+    --character-accent: var(--game-green);
+}
+
+.dashboard-character[data-character-code="alan"] {
+    --character-accent: var(--game-orange);
+}
+
+.dashboard-character[data-character-code="gordon"] {
+    --character-accent: var(--game-yellow);
+}
+
+.dashboard-character[data-character-code="john"] {
+    --character-accent: var(--game-grey);
+}
+
+.dashboard-character[data-character-code="lady-penelope"] {
+    --character-accent: var(--game-pink);
+}
+
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }

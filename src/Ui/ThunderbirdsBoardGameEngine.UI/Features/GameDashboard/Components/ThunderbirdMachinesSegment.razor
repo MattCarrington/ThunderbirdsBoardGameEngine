@@ -30,11 +30,15 @@
                             }
                             else
                             {
-                                @string.Join(
-                                    ", ",
-                                    machine.Occupants.Select(
-                                        occupant =>
-                                            occupant.CharacterDisplayName))
+                                @for (var index = 0; index < machine.Occupants.Count; index++)
+                                {
+                                    var occupant = machine.Occupants[index];
+                                    if (index > 0)
+                                    {
+                                        @(", ")
+                                    }
+                                    <span class="dashboard-character" data-character-code="@occupant.CharacterCode">@occupant.CharacterDisplayName</span>
+                                }
                             }
                         </td>
                         <td>
