@@ -166,6 +166,109 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard.C
             Assert.True(button.IsDisabled());
         }
 
+        [Fact]
+        public void TransferButtonIsEnabledWhenAnotherMachineIsCoLocatedWhenActiveCharacterPresentInTheSameLocation()
+        {
+            // Arrange
+            var machines = new ThunderbirdMachinesDashboardViewModel[]
+            {
+                GameDashboardViewModelFactory.CreateMachine(
+                    thunderbirdCode: "thunderbird-1",
+                    locationCode: "south-pacific",
+                    occupants: [
+                        GameDashboardViewModelFactory.CreateOccupant(
+                            characterCode: "scott",
+                            characterDisplayName: "Scott")
+                    ]),
+                GameDashboardViewModelFactory.CreateMachine(
+                    thunderbirdCode: "thunderbird-2",
+                    locationCode: "south-pacific",
+                    occupants: []),
+                GameDashboardViewModelFactory.CreateMachine(
+                    thunderbirdCode: "thunderbird-3",
+                    locationCode: "south-pacific",
+                    occupants: [GameDashboardViewModelFactory.CreateOccupant(
+                        characterCode: "gordon",
+                        characterDisplayName: "Gordon")]
+                )
+            };
+
+            // Act
+            var cut = Render<ThunderbirdMachinesSegment>(
+                parameters => parameters
+                    .Add(component => component.Machines, machines)
+                    .Add(component => component.ActiveCharacterCode, "scott"));
+
+            // Assert
+            var thunderbirdOneButton = cut.Find("[data-testid='transfer-thunderbird-1']");
+            var thunderbirdTwoButton = cut.Find("[data-testid='transfer-thunderbird-2']");
+            var thunderbirdThreeButton = cut.Find("[data-testid='transfer-thunderbird-3']");
+
+            // Assert
+            Assert.False(thunderbirdOneButton.IsDisabled());
+            Assert.True(thunderbirdTwoButton.IsDisabled());
+            Assert.False(thunderbirdThreeButton.IsDisabled());
+        }
+
+        [Fact]
+        public void MoveButtonIsEnabledWhenActiveCharacterIsAboard()
+        {
+            // Arrange
+            var machines = CreateThunderbirds();
+            var cut = Render<ThunderbirdMachinesSegment>(
+                parameters => parameters
+                    .Add(component => component.Machines, machines)
+                    .Add(component => component.ActiveCharacterCode, "scott"));
+            // Act
+            var button = cut.Find("[data-testid='move-thunderbird-1']");
+            // Assert
+            Assert.False(button.IsDisabled());
+        }
+
+        [Fact]
+        public void TransferButtonIsDisabledWhenActiveCharacterIsNotInSameLocation()
+        {
+            // Arrange
+            var machines = new ThunderbirdMachinesDashboardViewModel[]
+            {
+                GameDashboardViewModelFactory.CreateMachine(
+                    thunderbirdCode: "thunderbird-1",
+                    locationCode: "south-pacific",
+                    occupants: [
+                        GameDashboardViewModelFactory.CreateOccupant(
+                            characterCode: "scott",
+                            characterDisplayName: "Scott")
+                    ]),
+                GameDashboardViewModelFactory.CreateMachine(
+                    thunderbirdCode: "thunderbird-2",
+                    locationCode: "europe",
+                    occupants: []),
+                GameDashboardViewModelFactory.CreateMachine(
+                    thunderbirdCode: "thunderbird-3",
+                    locationCode: "europe",
+                    occupants: [GameDashboardViewModelFactory.CreateOccupant(
+                        characterCode: "gordon",
+                        characterDisplayName: "Gordon")]
+                )
+            };
+
+            // Act
+            var cut = Render<ThunderbirdMachinesSegment>(
+                parameters => parameters
+                    .Add(component => component.Machines, machines)
+                    .Add(component => component.ActiveCharacterCode, "scott"));
+
+            // Assert
+            var thunderbirdOneButton = cut.Find("[data-testid='transfer-thunderbird-1']");
+            var thunderbirdTwoButton = cut.Find("[data-testid='transfer-thunderbird-2']");
+            var thunderbirdThreeButton = cut.Find("[data-testid='transfer-thunderbird-3']");
+
+            // Assert
+            Assert.True(thunderbirdOneButton.IsDisabled());
+            Assert.True(thunderbirdTwoButton.IsDisabled());
+            Assert.True(thunderbirdThreeButton.IsDisabled());
+        }
+
         private static ThunderbirdMachinesDashboardViewModel[] CreateThunderbirds()
         {
             return

@@ -1,4 +1,3 @@
-using System;
 using Reqnroll;
 using ThunderbirdsBoardGameEngine.Api.UserJourneys.Support;
 using Xunit;

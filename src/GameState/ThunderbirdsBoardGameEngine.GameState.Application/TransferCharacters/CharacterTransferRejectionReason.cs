@@ -4,6 +4,7 @@
     {
         NotReciprocal,
         MachinesNotCoLocated,
-        CharacterCapacityExceeded
+        CharacterCapacityExceeded,
+        OutsideActiveCharacterSpace
     }
 }

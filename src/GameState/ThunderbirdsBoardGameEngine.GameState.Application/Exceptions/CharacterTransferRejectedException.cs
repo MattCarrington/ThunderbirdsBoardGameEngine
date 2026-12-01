@@ -12,6 +12,12 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.Exceptions
             Reason = reason;
         }
 
+        private CharacterTransferRejectedException(CharacterTransferRejectionReason reason, Exception? innerException = null)
+            : base("The requested character transfer was rejected.", innerException)
+        {
+            Reason = reason;
+        }
+
         public static CharacterTransferRejectedException FromDecision(CharacterTransferDecision decision)
         {
             if (decision.IsPermitted)
@@ -24,6 +30,11 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.Exceptions
             return new(decision.RejectionReason
                 ?? throw new InvalidOperationException(
                     "A rejected transfer decision must provide a reason."));
+        }
+
+        public static CharacterTransferRejectedException OutsideActiveCharacterSpace(Exception? innerException)
+        {
+            return new(CharacterTransferRejectionReason.OutsideActiveCharacterSpace, innerException);
         }
     }
 }

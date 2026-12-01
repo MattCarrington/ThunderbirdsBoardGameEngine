@@ -59,10 +59,9 @@ namespace ThunderbirdsBoardGameEngine.Api.Handlers
             return reason switch
             {
                 CharacterTransferRejectionReason.NotReciprocal => "not-reciprocal",
-
                 CharacterTransferRejectionReason.MachinesNotCoLocated => "machines-not-co-located",
-
                 CharacterTransferRejectionReason.CharacterCapacityExceeded => "character-capacity-exceeded",
+                CharacterTransferRejectionReason.OutsideActiveCharacterSpace => "outside-active-character-space",
 
                 _ => throw new ArgumentOutOfRangeException(
                     nameof(reason),

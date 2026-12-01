@@ -155,17 +155,25 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
+                global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
+                            "Character Code"});
+                table1.AddRow(new string[] {
+                            "gordon"});
+                table1.AddRow(new string[] {
+                            "virgil"});
+                table1.AddRow(new string[] {
+                            "scott"});
 #line 8
-    await testRunner.GivenAsync("a game has been created", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+    await testRunner.GivenAsync("a game has been created with the following characters:", ((string)(null)), table1, "Given ");
 #line hidden
-#line 9
+#line 13
     await testRunner.AndAsync("the player has opened its dashboard", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 10
-    await testRunner.WhenAsync("the player moves \"Thunderbird 1\" to \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line 14
+    await testRunner.WhenAsync("the player moves \"Thunderbird 4\" to \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 11
-    await testRunner.ThenAsync("\"Thunderbird 1\" should be in \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line 15
+    await testRunner.ThenAsync("\"Thunderbird 4\" should be in \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -182,7 +190,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("A committed movement survives a browser reload", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 13
+#line 17
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -192,20 +200,28 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 14
-    await testRunner.GivenAsync("a game has been created", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                            "Character Code"});
+                table2.AddRow(new string[] {
+                            "gordon"});
+                table2.AddRow(new string[] {
+                            "virgil"});
+                table2.AddRow(new string[] {
+                            "scott"});
+#line 18
+    await testRunner.GivenAsync("a game has been created with the following characters:", ((string)(null)), table2, "Given ");
 #line hidden
-#line 15
+#line 23
     await testRunner.AndAsync("the player has opened its dashboard", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 16
-    await testRunner.WhenAsync("the player moves \"Thunderbird 1\" to \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line 24
+    await testRunner.WhenAsync("the player moves \"Thunderbird 4\" to \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 17
+#line 25
     await testRunner.AndAsync("reloads the dashboard", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 18
-    await testRunner.ThenAsync("\"Thunderbird 1\" should be in \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line 26
+    await testRunner.ThenAsync("\"Thunderbird 4\" should be in \"South America\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
+using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
 
 
 namespace ThunderbirdsBoardGameEngine.GameState.Application.TransferCharacters
@@ -88,7 +89,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.TransferCharacters
                 throw CharacterTransferRejectedException.FromDecision(decision);
             }
 
-            game.TransferCharacters(request.CharacterAssignments);
+            try
+            {
+                game.TransferCharacters(request.CharacterAssignments);
+            }
+            catch (CharacterTransferCannotCompleteException exception)
+            {
+                throw CharacterTransferRejectedException.OutsideActiveCharacterSpace(exception);
+            }
 
             _gameStateIntegrityValidator.Validate(game);
 

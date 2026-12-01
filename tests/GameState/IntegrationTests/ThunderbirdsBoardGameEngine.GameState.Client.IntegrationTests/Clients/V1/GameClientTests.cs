@@ -88,8 +88,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Client.IntegrationTests.Clients.
         {
             // Arrange
             var seededGame = await _fixture.SeedGame(CancellationToken.None);
-            var thunderbirdId = new ThunderbirdCode("fab-1");
-            var destination = new LocationCode("south-pacific");
+            var thunderbirdId = new ThunderbirdCode("thunderbird-1");
+            var destination = new LocationCode("asia");
 
             var request = new MoveThunderbirdMachineRequestDto
             {

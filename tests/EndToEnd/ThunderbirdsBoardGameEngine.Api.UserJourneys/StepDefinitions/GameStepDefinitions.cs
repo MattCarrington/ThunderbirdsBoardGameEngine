@@ -1,11 +1,11 @@
 using Reqnroll;
-using Reqnroll.CommonModels;
-using System;
+using System.Net;
 using ThunderbirdsBoardGameEngine.Api.UserJourneys.Support;
 using ThunderbirdsBoardGameEngine.Client.Core;
 using ThunderbirdsBoardGameEngine.GameState.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.GameState.Contracts.Dtos.V1;
 using ThunderbirdsBoardGameEngine.GameState.Contracts.Dtos.V1.CreateGame;
+using ThunderbirdsBoardGameEngine.GameState.Contracts.Dtos.V1.EndTurn;
 using ThunderbirdsBoardGameEngine.GameState.Contracts.Dtos.V1.ThunderbirdMachines;
 using ThunderbirdsBoardGameEngine.GameState.Contracts.Dtos.V1.TransferCharacters;
 using Xunit;
@@ -28,20 +28,19 @@ namespace ThunderbirdsBoardGameEngine.Api.UserJourneys.StepDefinitions
         [Given("a new game has been created")]
         public async Task GivenANewGameHasBeenCreated()
         {
-            var request = new CreateGameRequestDto
-            {
-                TurnOrder =
-                [
-                    "scott",
-                    "virgil"
-                ]
-            };
+            var turnOrder = new List<string> { "scott", "virgil" };
 
-            var result = await _client.CreateGameAsync(request, TestContext.Current.CancellationToken);
+            await CreateGameAsync(turnOrder);
+        }
 
-            UpdateGameContext(result);
+        [Given("a new game has been created with the following characters:")]
+        public async Task GivenANewGameHasBeenCreatedWithTheFollowingCharactersAsync(DataTable dataTable)
+        {
+            var turnOrder = dataTable.Rows
+                .Select(row => row["Character Code"])
+                .ToArray();
 
-            _context.ThunderbirdMachineLocations = _context.CurrentGame!.ThunderbirdMachines.ToDictionary(machine => machine.ThunderbirdCode, machine => machine.LocationCode);
+            await CreateGameAsync(turnOrder);
         }
 
         [Given("the player moves {string} to {string}")]
@@ -110,6 +109,20 @@ namespace ThunderbirdsBoardGameEngine.Api.UserJourneys.StepDefinitions
             _context.LastApiResult = result;
         }
 
+        [When("{string} is the active character and ends his turn")]
+        [When("{string} is the active character and ends her turn")]
+        public async Task WhenIsTheActiveCharacterAndEndsHisTurn(string character)
+        {
+            var request = new EndTurnRequestDto
+            {
+                ExpectedActiveCharacterCode = Slugify(character)
+            };
+
+            var result = await _client.EndTurnAsync(_context.GameId, request, TestContext.Current.CancellationToken);
+
+            _context.LastApiResult = result;
+        }
+
         [Then("{string} should be at {string}")]
         public async Task ThenShouldBeAt(string thunderbirdMachine, string location)
         {
@@ -156,12 +169,14 @@ namespace ThunderbirdsBoardGameEngine.Api.UserJourneys.StepDefinitions
         public void ThenAnErrorShouldBeReturnedIndicatingThatTheMoveIsInvalid()
         {
             Assert.False(_context.LastApiResult!.Success);
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, _context.LastApiResult.StatusCode);
         }
 
         [Then("an error should be returned indicating that the transfer is invalid")]
         public void ThenAnErrorShouldBeReturnedIndicatingThatTheTransferIsInvalid()
         {
             Assert.False(_context.LastApiResult!.Success);
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, _context.LastApiResult.StatusCode);
         }
 
 
@@ -180,6 +195,22 @@ namespace ThunderbirdsBoardGameEngine.Api.UserJourneys.StepDefinitions
 
             _context.GameId = game.GameId;
             _context.CurrentGame = game;
+        }
+
+        private async Task<GameStateResponseDto> CreateGameAsync(IReadOnlyList<string> turnOrder)
+        {
+            var request = new CreateGameRequestDto
+            {
+                TurnOrder = turnOrder.ToList()
+            };
+
+            var result = await _client.CreateGameAsync(request, TestContext.Current.CancellationToken);
+
+            UpdateGameContext(result);
+
+            _context.ThunderbirdMachineLocations = _context.CurrentGame!.ThunderbirdMachines.ToDictionary(machine => machine.ThunderbirdCode, machine => machine.LocationCode);
+
+            return _context.CurrentGame;
         }
 
         private async Task<ApiResult<GameStateResponseDto>> MoveThunderbirdAsync(string thunderbirdCode, string destination)
