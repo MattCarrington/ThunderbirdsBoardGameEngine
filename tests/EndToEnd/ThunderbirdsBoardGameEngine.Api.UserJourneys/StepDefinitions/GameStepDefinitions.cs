@@ -1,4 +1,5 @@
 using Reqnroll;
+using System.Net;
 using ThunderbirdsBoardGameEngine.Api.UserJourneys.Support;
 using ThunderbirdsBoardGameEngine.Client.Core;
 using ThunderbirdsBoardGameEngine.GameState.Client.Interfaces.V1;
@@ -168,12 +169,14 @@ namespace ThunderbirdsBoardGameEngine.Api.UserJourneys.StepDefinitions
         public void ThenAnErrorShouldBeReturnedIndicatingThatTheMoveIsInvalid()
         {
             Assert.False(_context.LastApiResult!.Success);
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, _context.LastApiResult.StatusCode);
         }
 
         [Then("an error should be returned indicating that the transfer is invalid")]
         public void ThenAnErrorShouldBeReturnedIndicatingThatTheTransferIsInvalid()
         {
             Assert.False(_context.LastApiResult!.Success);
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, _context.LastApiResult.StatusCode);
         }
 
 
