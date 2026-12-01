@@ -25,5 +25,10 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.Exceptions
                 ?? throw new InvalidOperationException(
                     "A rejected transfer decision must provide a reason."));
         }
+
+        public static CharacterTransferRejectedException OutsideActiveCharacterSpace()
+        {
+            return new(CharacterTransferRejectionReason.OutsideActiveCharacterSpace);
+        }
     }
 }

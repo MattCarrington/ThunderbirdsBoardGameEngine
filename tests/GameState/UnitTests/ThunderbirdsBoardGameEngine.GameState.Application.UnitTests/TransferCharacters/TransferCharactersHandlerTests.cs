@@ -448,6 +448,59 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.TransferCh
                 Arg.Any<CancellationToken>());
         }
 
+        [Fact]
+        public async Task Handle_ShouldThrowCharacterTransferRejectedException_WhenTransferCannotCompleteDueToOutsideActiveCharacterSpace()
+        {
+            // Arrange
+            var gameId = Guid.NewGuid();
+
+            var game = Game.Restore(
+                id: gameId,
+                createdAtUtc: DateTimeOffset.UtcNow,
+                setupVersion: "1.0",
+                stateVersion: 1,
+                machines: new Dictionary<ThunderbirdCode, LocationCode>
+                {
+                    { new ThunderbirdCode("thunderbird-1"), new LocationCode("location-1") },
+                    { new ThunderbirdCode("thunderbird-2"), new LocationCode("location-2") },
+                    { new ThunderbirdCode("thunderbird-3"), new LocationCode("location-2") }
+                },
+                characters: new Dictionary<CharacterCode, ThunderbirdCode>
+                {
+                      { new CharacterCode("character-1"), new ThunderbirdCode("thunderbird-1") },
+                      { new CharacterCode("character-2"), new ThunderbirdCode("thunderbird-2") }
+                },
+                turnOrder: [new("character-1"), new("character-2")],
+                activeTurnIndex: 0);
+
+            var repository = CreateRepository(game);
+
+            var integrityValidator = CreateValidator();
+
+            var decision = CharacterTransferDecision.Permitted();
+
+            var gateway = CreateTransferCharacterGateway(decision);
+
+            var handler = CreateHandler(repository, integrityValidator, gateway);
+
+            var command = new TransferCharactersCommand(
+                GameId: game.Id,
+                CharacterAssignments:
+                [
+                    new CharacterAssignment(
+                        CharacterCode: new CharacterCode("character-2"),
+                        DestinationThunderbirdCode: new ThunderbirdCode("thunderbird-3"))
+                ]
+            );
+
+            // Act & Assert
+            var exception = await Assert.ThrowsAsync<CharacterTransferRejectedException>(() => handler.Handle(command, TestContext.Current.CancellationToken));
+            Assert.Equal(CharacterTransferRejectionReason.OutsideActiveCharacterSpace, exception.Reason);
+
+            integrityValidator.Received(1).Validate(game);
+            await repository.DidNotReceive().UpdateGameSession(Arg.Any<Game>(), Arg.Any<CancellationToken>());
+        }
+
         private static Game CreateGame()
         {
             return Game.Restore(
