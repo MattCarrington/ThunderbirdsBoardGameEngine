@@ -2,6 +2,7 @@
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Application.TransferCharacters;
 using ThunderbirdsBoardGameEngine.GameState.Domain;
+using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using Xunit;
 
@@ -496,6 +497,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.TransferCh
             // Act & Assert
             var exception = await Assert.ThrowsAsync<CharacterTransferRejectedException>(() => handler.Handle(command, TestContext.Current.CancellationToken));
             Assert.Equal(CharacterTransferRejectionReason.OutsideActiveCharacterSpace, exception.Reason);
+            Assert.IsType<CharacterTransferCannotCompleteException>(exception.InnerException);
 
             integrityValidator.Received(1).Validate(game);
             await repository.DidNotReceive().UpdateGameSession(Arg.Any<Game>(), Arg.Any<CancellationToken>());

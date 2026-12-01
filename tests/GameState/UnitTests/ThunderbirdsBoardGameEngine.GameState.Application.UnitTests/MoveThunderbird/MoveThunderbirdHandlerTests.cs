@@ -2,6 +2,7 @@
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Application.MoveThunderbird;
 using ThunderbirdsBoardGameEngine.GameState.Domain;
+using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using Xunit;
 
@@ -100,7 +101,9 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.MoveThunde
             );
 
             // Act & Assert
-            await Assert.ThrowsAsync<ThunderbirdMovementRejectedException>(() => handler.Handle(command, TestContext.Current.CancellationToken));
+            var exception = await Assert.ThrowsAsync<ThunderbirdMovementRejectedException>(() => handler.Handle(command, TestContext.Current.CancellationToken));
+            Assert.Equal("The active character must be aboard to move this Thunderbird Machine.", exception.Reasons.Single());
+            Assert.IsType<ThunderbirdMachineCannotMoveException>(exception.InnerException);
 
             integrityValidator.Received(1).Validate(game);
 
