@@ -30,7 +30,9 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard.C
                 {
                     Assert.Contains("Thunderbird 1", first.TextContent);
                     Assert.Contains("South Pacific", first.TextContent);
-                    Assert.Contains("Scott, Alan", first.TextContent);
+                    Assert.Equal(
+                        new[] { "Scott", "Alan" },
+                        first.QuerySelectorAll("[data-character-code]").Select(character => character.TextContent.Trim()));
                 },
                 second =>
                 {
