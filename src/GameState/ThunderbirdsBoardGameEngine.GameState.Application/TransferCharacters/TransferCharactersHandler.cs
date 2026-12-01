@@ -93,9 +93,9 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.TransferCharacters
             {
                 game.TransferCharacters(request.CharacterAssignments);
             }
-            catch (CharacterTransferCannotCompleteException)
+            catch (CharacterTransferCannotCompleteException exception)
             {
-                throw CharacterTransferRejectedException.OutsideActiveCharacterSpace();
+                throw CharacterTransferRejectedException.OutsideActiveCharacterSpace(exception);
             }
 
             _gameStateIntegrityValidator.Validate(game);

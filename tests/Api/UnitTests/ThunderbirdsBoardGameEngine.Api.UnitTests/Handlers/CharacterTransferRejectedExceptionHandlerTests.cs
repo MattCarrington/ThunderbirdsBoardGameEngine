@@ -102,7 +102,8 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Handlers
         public async Task TryHandleAsync_WhenCharacterTransferRejectedExceptionWithOutsideActiveCharacterSpaceReason_ReturnsTrue()
         {
             // Arrange
-            var exception = CharacterTransferRejectedException.OutsideActiveCharacterSpace();
+            var innerException = new Exception("Inner exception message");
+            var exception = CharacterTransferRejectedException.OutsideActiveCharacterSpace(innerException);
 
             var service = ExceptionHandlerHelper.CreateProblemsDetailService();
 

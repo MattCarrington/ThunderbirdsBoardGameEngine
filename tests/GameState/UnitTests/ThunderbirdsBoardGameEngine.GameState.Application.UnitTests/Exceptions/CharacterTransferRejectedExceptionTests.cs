@@ -30,6 +30,19 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.Exceptions
 
             // Assert
             Assert.Equal(rejectionReason, exception.Reason);
+            Assert.Null(exception.InnerException);
+        }
+
+        [Fact]
+        public void OutsideActiveCharacterSpace_WhenCalledWithInnerException_ShouldReturnExceptionWithCorrectReason()
+        {
+            // Act
+            var innerException = new Exception("Inner exception message");
+            var exception = CharacterTransferRejectedException.OutsideActiveCharacterSpace(innerException);
+
+            // Assert
+            Assert.Equal(CharacterTransferRejectionReason.OutsideActiveCharacterSpace, exception.Reason);
+            Assert.Equal(innerException, exception.InnerException);
         }
     }
 }
