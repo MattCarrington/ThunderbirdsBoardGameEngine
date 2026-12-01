@@ -17,7 +17,8 @@
             <tbody>
                 @foreach (var machine in Machines)
                 {
-                    <tr data-testid="@($"machine-{machine.ThunderbirdCode}")">
+                    <tr data-thunderbird-code="@machine.ThunderbirdCode"
+                        data-testid="@($"machine-{machine.ThunderbirdCode}")">
                         <th scope="row">
                             @machine.ThunderbirdDisplayName
                         </th>

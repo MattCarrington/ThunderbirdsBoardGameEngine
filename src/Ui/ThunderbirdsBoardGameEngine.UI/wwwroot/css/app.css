@@ -1,6 +1,12 @@
 :root {
     --brand-navy: #142b40;
     --transfer-teal: #1d5b59;
+    --game-blue: #2489bd;
+    --game-green: #689e39;
+    --game-yellow: #e4bd16;
+    --game-orange: #df902d;
+    --game-grey: #777b82;
+    --game-pink: #d977a2;
 }
 
 html, body {

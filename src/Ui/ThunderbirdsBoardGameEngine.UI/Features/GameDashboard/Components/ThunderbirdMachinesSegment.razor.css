@@ -1,0 +1,27 @@
+tr[data-thunderbird-code="thunderbird-1"] {
+    --machine-accent: var(--game-blue);
+}
+
+tr[data-thunderbird-code="thunderbird-2"] {
+    --machine-accent: var(--game-green);
+}
+
+tr[data-thunderbird-code="thunderbird-3"] {
+    --machine-accent: var(--game-orange);
+}
+
+tr[data-thunderbird-code="thunderbird-4"] {
+    --machine-accent: var(--game-yellow);
+}
+
+tr[data-thunderbird-code="thunderbird-5"] {
+    --machine-accent: var(--game-grey);
+}
+
+tr[data-thunderbird-code="fab-1"] {
+    --machine-accent: var(--game-pink);
+}
+
+th[scope="row"] {
+    border-inline-start: 4px solid var(--machine-accent, transparent);
+}
