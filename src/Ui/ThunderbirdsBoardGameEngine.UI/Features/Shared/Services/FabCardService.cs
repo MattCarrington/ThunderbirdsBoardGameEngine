@@ -1,10 +1,10 @@
-﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
-using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
+﻿using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.Shared.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.Shared.Services
 {
-    public sealed class FabCardService
+    public sealed class FabCardService : IFabCardService
     {
         private IFabCardDefinitionCatalog _catalog;
 
@@ -21,6 +21,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.Shared.Services
                     c.DisplayName,
                     c.EffectDescription,
                     c.InstructionalText))
+                .OrderBy(c => c.Code, StringComparer.OrdinalIgnoreCase)
                 .ToList();
         }
     }
