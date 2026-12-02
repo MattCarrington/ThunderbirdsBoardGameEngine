@@ -70,7 +70,19 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards
                 return;
             }
 
-            var bonus = await RescueService.GetFabCardBonusAsync(disasterCard);
+            FabCardBonusViewModel? bonus;
+            try
+            {
+                bonus = await RescueService.GetFabCardBonusAsync(disasterCard);
+            }
+            catch (System.Net.Http.HttpRequestException)
+            {
+                return;
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
 
             if (selectionVersion == _disasterSelectionVersion)
             {
