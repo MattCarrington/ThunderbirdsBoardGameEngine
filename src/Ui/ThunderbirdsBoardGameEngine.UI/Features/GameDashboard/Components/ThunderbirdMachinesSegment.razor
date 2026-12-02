@@ -9,6 +9,7 @@
             <thead>
                 <tr>
                     <th scope="col">Machine</th>
+                    <th scope="col">Top Speed</th>
                     <th scope="col">Location</th>
                     <th scope="col">Characters aboard</th>
                     <th scope="col">Actions</th>
@@ -22,6 +23,7 @@
                         <th scope="row">
                             @machine.ThunderbirdDisplayName
                         </th>
+                        <td>@machine.TopSpeed</td>
                         <td>@machine.LocationDisplayName</td>
                         <td>
                             @if (machine.Occupants.Count == 0)
