@@ -43,5 +43,10 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Components
         {
             return machine.Occupants.Any(occupant => occupant.CharacterCode == ActiveCharacterCode);
         }
+
+        private static int GetFreeSlots(ThunderbirdMachinesDashboardViewModel machine)
+        {
+            return Math.Max(0, machine.CharacterCapacity - machine.Occupants.Count);
+        }
     }
 }

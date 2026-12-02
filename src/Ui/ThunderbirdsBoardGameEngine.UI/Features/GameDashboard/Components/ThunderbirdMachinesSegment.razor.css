@@ -30,3 +30,12 @@ th[scope="row"] {
     color: #000;
     background-color: var(--character-accent, #f5f7fa);
 }
+
+.empty-crew-slot {
+    display: inline-block;
+    inline-size: 2rem;
+    block-size: 2rem;
+    background-color: #fff;
+    border: 1px solid #000;
+    border-radius: 0.3rem;
+}

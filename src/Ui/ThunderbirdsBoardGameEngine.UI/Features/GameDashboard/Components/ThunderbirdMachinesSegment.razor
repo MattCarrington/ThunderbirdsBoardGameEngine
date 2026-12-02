@@ -26,19 +26,22 @@
                         <td>@machine.TopSpeed</td>
                         <td>@machine.LocationDisplayName</td>
                         <td>
-                            @if (machine.Occupants.Count == 0)
-                            {
-                                <span class="text-muted">Empty</span>
-                            }
-                            else
-                            {
-                                <div class="d-flex flex-wrap gap-2">
-                                    @foreach (var occupant in machine.Occupants)
-                                    {
-                                        <span class="dashboard-character" data-character-code="@occupant.CharacterCode">@occupant.CharacterDisplayName</span>
-                                    }
-                                </div>
-                            }
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var occupant in machine.Occupants)
+                                {
+                                    <span class="dashboard-character" data-character-code="@occupant.CharacterCode">
+                                        @occupant.CharacterDisplayName
+                                    </span>
+                                }
+
+                                @{
+                                    var freeSlots = GetFreeSlots(machine);
+                                }
+                                @for (var slot = 0; slot < freeSlots; slot++)
+                                {
+                                    <span class="empty-crew-slot" aria-hidden="true"></span>
+                                }
+                            </div>
                         </td>
                         <td>
                             @if (machine.TopSpeed > 0)
