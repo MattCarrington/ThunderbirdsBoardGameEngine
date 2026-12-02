@@ -76,6 +76,36 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.DisasterCards.C
             Assert.False(receivedEvent.Selected);
         }
 
+        [Fact]
+        public void FabCardShouldRenderPlusThreeWhenFabBonusApplied()
+        {
+            // Arrange
+            var cards = CreateSampleCards();
+
+            var fabCardBonus = new FabCardBonusViewModel("fab-card-1", 3);
+
+            // Act
+            var cut = Render<FabCardList>(parameters => parameters
+                .Add(p => p.FabCards, cards)
+                .Add(p => p.FabCardBonus, fabCardBonus));
+
+            // Assert
+            var label1 = cut.Find("label[for='fabcard-fab-card-1']");
+            var card1 = cards.Single(card => card.Key == "fab-card-1");
+
+            Assert.Equal($"{card1.DisplayName} (+3)", label1.TextContent.Trim());
+
+            var label2 = cut.Find("label[for='fabcard-fab-card-2']");
+            var card2 = cards.Single(card => card.Key == "fab-card-2");
+
+            Assert.Equal($"{card2.DisplayName} (+0)", label2.TextContent.Trim());
+
+            var label3 = cut.Find("label[for='fabcard-fab-card-3']");
+            var card3 = cards.Single(card => card.Key == "fab-card-3");
+
+            Assert.Equal($"{card3.DisplayName} (+0)", label3.TextContent.Trim());
+        }
+
         private static IReadOnlyList<CardModifierViewModel> CreateSampleCards()
         {
             return

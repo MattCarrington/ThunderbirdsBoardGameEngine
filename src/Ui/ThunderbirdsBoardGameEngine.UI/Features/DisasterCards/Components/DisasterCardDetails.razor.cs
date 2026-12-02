@@ -38,6 +38,9 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Components
         public IReadOnlyList<CardModifierViewModel> FabCardModifiers { get; set; } = [];
 
         [Parameter]
+        public FabCardBonusViewModel? FabCardBonus { get; set; }
+
+        [Parameter]
         public IReadOnlyList<CardModifierViewModel> EventCardModifiers { get; set; } = [];
 
         [Parameter]

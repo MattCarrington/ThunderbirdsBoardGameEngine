@@ -28,6 +28,8 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards
 
         private string? _selectedCardCode = string.Empty;
         private DisasterCardViewModel? _selectedCard;
+        private FabCardBonusViewModel? _fabCardBonus;
+        private int _disasterSelectionVersion;
         private string? _selectedCharacter = string.Empty;
 
         private HashSet<string> _selectedBonusKeys = new();
@@ -51,15 +53,41 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards
             _eventCardModifiers = CardModifierService.GetEventCards();
         }
 
-        private void OnDisasterCardChanged(string? disasterCard)
+        private async Task OnDisasterCardChanged(string? disasterCard)
         {
+            var selectionVersion = ++_disasterSelectionVersion;
             _selectedCardCode = disasterCard;
             _selectedBonusKeys.Clear();
             _calculationResult = null;
+            _fabCardBonus = null;
 
             _selectedCard = !string.IsNullOrWhiteSpace(disasterCard)
                 ? DisasterCardService.GetByCode(disasterCard)
                 : null;
+
+            if (string.IsNullOrWhiteSpace(disasterCard))
+            {
+                return;
+            }
+
+            FabCardBonusViewModel? bonus;
+            try
+            {
+                bonus = await RescueService.GetFabCardBonusAsync(disasterCard);
+            }
+            catch (System.Net.Http.HttpRequestException)
+            {
+                return;
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+
+            if (selectionVersion == _disasterSelectionVersion)
+            {
+                _fabCardBonus = bonus;
+            }
         }
 
         private void OnBonusToggled(BonusConditionChanged change)
