@@ -41,12 +41,15 @@
                             }
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-primary"
-                                    data-testid="@($"move-{machine.ThunderbirdCode}")"
-                                    disabled="@(!CanMove(machine) || IsMutationPending)"
-                                    @onclick="() => MoveRequested.InvokeAsync(machine)">
-                                Move
-                            </button>
+                            @if (machine.TopSpeed > 0)
+                            {
+                                <button class="btn btn-sm btn-primary"
+                                        data-testid="@($"move-{machine.ThunderbirdCode}")"
+                                        disabled="@(!CanMove(machine) || IsMutationPending)"
+                                        @onclick="() => MoveRequested.InvokeAsync(machine)">
+                                    Move
+                                </button>
+                            }
                             <button class="btn btn-sm btn-transfer"
                                     data-testid="@($"transfer-{machine.ThunderbirdCode}")"
                                     disabled="@(!CanTransferFrom(machine) || IsMutationPending)"
