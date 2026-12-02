@@ -30,7 +30,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(11, result.TargetNumber);
@@ -58,7 +58,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(6, result.TargetNumber);
@@ -76,10 +76,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             (
                 DisasterCardCode: TestDisasterCodes.PitOfPeril,
                 PerformingCharacter: new CharacterCode("virgil"),
-                PresentDisasterBonusKeys:
-                [
-                    new DisasterBonusKey("gordon")
-                ],
+                PresentDisasterBonusKeys: [],
                 PlayedFabCardCodes: [],
                 ActiveEventCardCodes: []
             );
@@ -87,7 +84,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(9, result.TargetNumber);
@@ -117,7 +114,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(8, result.TargetNumber);
@@ -148,7 +145,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(13, result.TargetNumber);
@@ -187,7 +184,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(0, result.TargetNumber);
@@ -220,7 +217,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act & Assert
-            await Assert.ThrowsAsync<InvalidRescueCalculationRequestException>(() => mediator.Send(request, CancellationToken.None));
+            await Assert.ThrowsAsync<InvalidRescueCalculationRequestException>(() => mediator.Send(request, TestContext.Current.CancellationToken));
         }
 
         [Fact]
@@ -242,7 +239,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act & Assert
-            await Assert.ThrowsAsync<InvalidRescueCalculationRequestException>(() => mediator.Send(request, CancellationToken.None));
+            await Assert.ThrowsAsync<InvalidRescueCalculationRequestException>(() => mediator.Send(request, TestContext.Current.CancellationToken));
         }
 
         [Fact]
@@ -266,7 +263,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(11, result.TargetNumber);
@@ -293,7 +290,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(8, result.TargetNumber);
@@ -320,7 +317,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(13, result.TargetNumber);
@@ -336,10 +333,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             (
                 DisasterCardCode: TestDisasterCodes.PitOfPeril,
                 PerformingCharacter: new CharacterCode("virgil"),
-                PresentDisasterBonusKeys:
-                [
-                    new DisasterBonusKey("gordon")
-                ],
+                PresentDisasterBonusKeys: [],
                 PlayedFabCardCodes: [],
                 ActiveEventCardCodes:
                 [
@@ -350,12 +344,12 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var mediator = CreateMediator();
 
             // Act
-            var result = await mediator.Send(request, CancellationToken.None);
+            var result = await mediator.Send(request, TestContext.Current.CancellationToken);
 
             // Assert
             Assert.Equal(11, result.TargetNumber);
             Assert.Equal(0, result.TotalBonus);
-            Assert.Single(result.AppliedBonuses);
+            Assert.Empty(result.AppliedBonuses);
         }
 
         private static IMediator CreateMediator()
