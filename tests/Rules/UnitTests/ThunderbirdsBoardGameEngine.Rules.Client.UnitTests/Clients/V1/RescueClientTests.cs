@@ -236,7 +236,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
         }
 
         [Theory]
-        [InlineData(HttpStatusCode.NotFound, "Thunderbird Not Found")]
+        [InlineData(HttpStatusCode.NotFound, "Disaster Card Not Found")]
         [InlineData(HttpStatusCode.InternalServerError, "Internal Server Error")]
         public async Task DetermineFabCardBonusAsync_WhenApiReturnsError_ReturnsFailure(HttpStatusCode statusCode, string errorMessage)
         {
@@ -258,7 +258,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
 
         [Theory]
         [ClassData(typeof(NullOrWhitespaceStringData))]
-        public async Task DetermineFabCardBonusAsync_WhenThunderbirdCodeIsNullOrEmpty_ThrowsArgumentNullException(string? thunderbirdCode)
+        public async Task DetermineFabCardBonusAsync_WhenDisasterCardCodeIsNullOrEmpty_ThrowsArgumentNullException(string? disasterCardCode)
         {
             // Arrange
             var apiResult = CreateFabCardApiResult();
@@ -266,7 +266,29 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
             var client = CreateRescueClient(apiResult);
 
             // Act & Assert
-            await Assert.ThrowsAnyAsync<ArgumentException>(() => client.DetermineFabCardBonusAsync(thunderbirdCode, TestContext.Current.CancellationToken));
+            await Assert.ThrowsAnyAsync<ArgumentException>(() => client.DetermineFabCardBonusAsync(disasterCardCode, TestContext.Current.CancellationToken));
+        }
+
+        [Theory]
+        [InlineData("they call him", "they%20call%20him")]
+        [InlineData("they/call/him", "they%2Fcall%2Fhim")]
+        [InlineData("they?call#him", "they%3Fcall%23him")]
+        public async Task DetermineFabCardBonusAsync_WhenDisasterCardCodeContainsUnsafeCharacters_EncodesDisasterCardCode(string rawDisasterCardCode, string expectedEncodedCode)
+        {
+            // Arrange
+            var stubHandler = new StubHttpMessageHandler("{}", HttpStatusCode.OK);
+
+            var apiResult = CreateFabCardApiResult();
+
+            var client = CreateRescueClient(stubHandler, apiResult);
+
+            // Act
+            await client.DetermineFabCardBonusAsync(rawDisasterCardCode, TestContext.Current.CancellationToken);
+
+            // Assert
+            Assert.Equal(
+                $"/api/rules/rescue/{expectedEncodedCode}/fab-card-bonus",
+                stubHandler.CapturedRequest?.RequestUri?.AbsolutePath);
         }
 
         private static (string, CalculateRescueTargetRequestDto) CreateRequest()
