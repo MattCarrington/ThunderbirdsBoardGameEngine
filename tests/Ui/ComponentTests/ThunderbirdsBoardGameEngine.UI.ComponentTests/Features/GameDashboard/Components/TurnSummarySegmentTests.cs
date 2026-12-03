@@ -59,11 +59,11 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard.C
                     .Add(component => component.Summary, summary));
 
             // Act
-            var active = cut.Find($"[data-character-code='{summary.ActiveCharacter.CharacterCode}']");
+            var active = cut.Find($"[data-testid='turn-order-character'][data-character-code='{summary.ActiveCharacter.CharacterCode}']");
 
             // Assert
             Assert.Contains("fw-bold", active.ClassList);
-            Assert.Contains("text-primary", active.ClassList);
+            Assert.Equal("true", active.GetAttribute("aria-current"));
         }
 
         [Fact]

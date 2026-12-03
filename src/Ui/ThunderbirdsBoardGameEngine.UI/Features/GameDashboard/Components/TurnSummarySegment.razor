@@ -7,21 +7,23 @@
             Current Turn
         </h2>
 
-        <p class="fs-5 mb-2"
-            data-testid="active-character">
-            <strong>
+        <p class="fs-5 mb-2">
+            <strong class="dashboard-character"
+                    data-testid="active-character"
+                    data-character-code="@Summary.ActiveCharacter.CharacterCode">
                 @Summary.ActiveCharacter.CharacterDisplayName
             </strong>
         </p>
 
         <p class="mb-0">
-            <span class="fw-semibold">Turn order:</span>
+            <span class="fw-semibold">Turn order: </span>
 
             @for (var index = 0;
                   index < Summary.TurnOrder.Count;
                   index++)
             {
                 var character = Summary.TurnOrder[index];
+                var isActive = character.CharacterCode == Summary.ActiveCharacter.CharacterCode;
 
                 @if (index > 0)
                 {
@@ -30,10 +32,8 @@
 
                 <span data-testid="turn-order-character"
                       data-character-code="@character.CharacterCode"
-                        class="@(character.CharacterCode ==
-                               Summary.ActiveCharacter.CharacterCode
-                                   ? "fw-bold text-primary"
-                                   : null)">
+                      aria-current="@(isActive ? "true" : null)"
+                      class="@(isActive ? "fw-bold" : null)">
                     @character.CharacterDisplayName
                 </span>
             }

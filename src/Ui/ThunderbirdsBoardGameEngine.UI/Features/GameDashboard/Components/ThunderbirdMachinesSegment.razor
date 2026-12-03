@@ -17,7 +17,8 @@
             <tbody>
                 @foreach (var machine in Machines)
                 {
-                    <tr data-testid="@($"machine-{machine.ThunderbirdCode}")">
+                    <tr data-thunderbird-code="@machine.ThunderbirdCode"
+                        data-testid="@($"machine-{machine.ThunderbirdCode}")">
                         <th scope="row">
                             @machine.ThunderbirdDisplayName
                         </th>
@@ -29,11 +30,12 @@
                             }
                             else
                             {
-                                @string.Join(
-                                    ", ",
-                                    machine.Occupants.Select(
-                                        occupant =>
-                                            occupant.CharacterDisplayName))
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var occupant in machine.Occupants)
+                                    {
+                                        <span class="dashboard-character" data-character-code="@occupant.CharacterCode">@occupant.CharacterDisplayName</span>
+                                    }
+                                </div>
                             }
                         </td>
                         <td>
@@ -43,7 +45,7 @@
                                     @onclick="() => MoveRequested.InvokeAsync(machine)">
                                 Move
                             </button>
-                            <button class="btn btn-sm btn-secondary"
+                            <button class="btn btn-sm btn-transfer"
                                     data-testid="@($"transfer-{machine.ThunderbirdCode}")"
                                     disabled="@(!CanTransferFrom(machine) || IsMutationPending)"
                                     @onclick="() => TransferRequested.InvokeAsync(machine)">
