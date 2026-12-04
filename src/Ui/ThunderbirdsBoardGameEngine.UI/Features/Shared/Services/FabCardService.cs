@@ -6,7 +6,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.Shared.Services
 {
     public sealed class FabCardService : IFabCardService
     {
-        private IFabCardDefinitionCatalog _catalog;
+        private readonly IFabCardDefinitionCatalog _catalog;
 
         public FabCardService(IFabCardDefinitionCatalog catalog)
         {

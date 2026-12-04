@@ -5,7 +5,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.Shared.Services
 {
     public sealed class EventCardService
     {
-        private IEventCardDefinitionCatalog _catalog;
+        private readonly IEventCardDefinitionCatalog _catalog;
 
         public EventCardService(IEventCardDefinitionCatalog catalog)
         {
