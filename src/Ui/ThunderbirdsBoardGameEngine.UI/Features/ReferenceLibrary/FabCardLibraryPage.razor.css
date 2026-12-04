@@ -1,0 +1,10 @@
+.fab-library {
+    --reference-card-accent: var(--game-pink);
+}
+
+.fab-library ::deep .list-group-item.active {
+    color: #651538;
+    background-color: color-mix(in srgb, var(--reference-card-accent) 20%, white);
+    border-color: var(--reference-card-accent);
+    font-weight: 600;
+}

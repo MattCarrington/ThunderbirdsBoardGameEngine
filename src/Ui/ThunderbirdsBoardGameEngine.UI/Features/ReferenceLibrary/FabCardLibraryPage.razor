@@ -1,0 +1,23 @@
+﻿@page "/reference/fab-cards"
+@using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components
+
+<PageTitle>F.A.B. Card Library</PageTitle>
+
+<h1>F.A.B. Card Library</h1>
+
+@if (_selectedCard is null)
+{
+    <p>No F.A.B. cards are available.</p>
+}
+else
+{
+    <div class="row g-3 fab-library">
+        <div class="col-md-4">
+            <ReferenceCardSelector Cards="_cards" @bind-SelectedCard="_selectedCard" Label="F.A.B. cards" />
+        </div>
+
+        <div class="col-md-8">
+            <ReferenceCardDetails Card="_selectedCard" />
+        </div>
+    </div>
+}

@@ -1,0 +1,15 @@
+﻿<ul class="list-group" aria-label="@Label">
+    @foreach (var card in Cards)
+    {
+        var isSelected = card.Code == SelectedCard?.Code;
+
+        <li class="list-group-item p-0 border-0" @key="card.Code">
+            <button type="button"
+                    class="list-group-item list-group-item-action text-start @(isSelected ? "active" : null)"
+                    aria-pressed="@(isSelected ? "true" : "false")"
+                    @onclick="() => SelectedCardChanged.InvokeAsync(card)">
+                @card.DisplayName
+            </button>
+        </li>
+    }
+</ul>

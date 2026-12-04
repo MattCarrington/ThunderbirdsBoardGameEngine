@@ -1,0 +1,11 @@
+﻿<article class="card" aria-live="polite" aria-atomic="true">
+    <div class="card-body">
+        <h2 class="h4 card-title">@Card.DisplayName</h2>
+        <p class="card-text">@Card.EffectDescription</p>
+
+        @if (!string.IsNullOrWhiteSpace(Card.InstructionalText))
+        {
+            <p class="card-text"><em>@Card.InstructionalText</em></p>
+        }
+    </div>
+</article>
