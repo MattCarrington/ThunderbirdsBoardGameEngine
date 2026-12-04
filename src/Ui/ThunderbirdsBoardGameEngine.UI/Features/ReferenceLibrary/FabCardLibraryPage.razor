@@ -17,17 +17,7 @@ else
         </div>
 
         <div class="col-md-8">
-            <article class="card" aria-live="polite" aria-atomic="true">
-                <div class="card-body">
-                    <h2 class="h4 card-title">@_selectedCard.DisplayName</h2>
-                    <p class="card-text">@_selectedCard.EffectDescription</p>
-
-                    @if (!string.IsNullOrWhiteSpace(_selectedCard.InstructionalText))
-                    {
-                        <p class="card-text"><em>@_selectedCard.InstructionalText</em></p>
-                    }
-                </div>
-            </article>
+            <ReferenceCardDetails Card="_selectedCard" />
         </div>
     </div>
 }
