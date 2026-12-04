@@ -1,0 +1,33 @@
+.bonus-swatch {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-inline-end: 0.25rem;
+    border-radius: 0.1rem;
+    background-color: var(--bonus-accent, var(--game-grey));
+}
+
+.bonus-swatch[data-swatch-key="scott"],
+.bonus-swatch[data-swatch-key="thunderbird-1"] {
+    --bonus-accent: var(--game-blue);
+}
+
+.bonus-swatch[data-swatch-key="virgil"],
+.bonus-swatch[data-swatch-key="thunderbird-2"] {
+    --bonus-accent: var(--game-green);
+}
+
+.bonus-swatch[data-swatch-key="alan"],
+.bonus-swatch[data-swatch-key="thunderbird-3"] {
+    --bonus-accent: var(--game-orange);
+}
+
+.bonus-swatch[data-swatch-key="gordon"],
+.bonus-swatch[data-swatch-key="thunderbird-4"] {
+    --bonus-accent: var(--game-yellow);
+}
+
+.bonus-swatch[data-swatch-key="lady-penelope"],
+.bonus-swatch[data-swatch-key="fab-1"] {
+    --bonus-accent: var(--game-pink);
+}

@@ -1,7 +1,7 @@
 ﻿@using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components;
 
 <div data-testid="details">
-    <div class="card shadow-sm p-3">
+    <div class="card shadow-sm p-3 rescue-details-card">
         <h4>@Card.DisplayName</h4>
         <div class="d-flex flex-wrap gap-3 mb-3">
             <span><strong>Difficulty:</strong> @Card.DifficultyNumber</span>
@@ -21,14 +21,14 @@
             SelectedCharacterCodeChanged="SelectedCharacterCodeChanged"
             CharacterId="characterSelect"/>
 
-        <div class="row g-3">
-            <div class="col-12 col-lg-6">
+        <div class="row g-3 pt-3">
+            <div class="col-12 col-lg-6 fab-card-section">
                 <FabCardList FabCards="@FabCardModifiers"
                              FabCardBonus="@FabCardBonus"
                              SelectedFabCards="@SelectedFabCards"
                              FabCardChanged="FabCardsChanged" />
             </div>
-            <div class="col-12 col-lg-6">
+            <div class="col-12 col-lg-6 event-card-section">
                 <EventCardList EventCards="@EventCardModifiers"
                                SelectedEventCards="@SelectedEventCards"
                                EventCardChanged="EventCardsChanged" />
@@ -44,7 +44,7 @@
 
         @if (CalculationResult is not null)
         {
-            <div class="alert alert-info mt-3"
+            <div class="alert rescue-result mt-3"
                     data-testid="rescue-calculation-result">
                 <p><strong>Target Number:</strong> @CalculationResult.TargetNumber</p>
                 <p><strong>Total Bonus:</strong> @CalculationResult.TotalBonus</p>
