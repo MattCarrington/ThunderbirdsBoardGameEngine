@@ -3,9 +3,11 @@
 <div data-testid="details">
     <div class="card shadow-sm p-3">
         <h4>@Card.DisplayName</h4>
-        <p><strong>Difficulty:</strong> @Card.DifficultyNumber</p>
-        <p><strong>Location:</strong> @Card.Location</p>
-        <p><strong>Rescue Type:</strong> @Card.RescueType</p>
+        <div class="d-flex flex-wrap gap-3 mb-3">
+            <span><strong>Difficulty:</strong> @Card.DifficultyNumber</span>
+            <span><strong>Rescue Type:</strong> @Card.RescueType</span>
+            <span><strong>Location:</strong> @Card.Location</span>
+        </div>
 
         <BonusConditionList BonusConditions="@Card.BonusConditions"
                     SelectedBonusKeys="@SelectedBonusKeys"
@@ -19,14 +21,19 @@
             SelectedCharacterCodeChanged="SelectedCharacterCodeChanged"
             CharacterId="characterSelect"/>
 
-        <FabCardList FabCards="@FabCardModifiers"
-                     FabCardBonus="@FabCardBonus"
-                     SelectedFabCards="@SelectedFabCards"
-                     FabCardChanged="FabCardsChanged" />
-
-        <EventCardList EventCards="@EventCardModifiers"
-                       SelectedEventCards="@SelectedEventCards"
-                       EventCardChanged="EventCardsChanged" />
+        <div class="row g-3">
+            <div class="col-12 col-lg-6">
+                <FabCardList FabCards="@FabCardModifiers"
+                             FabCardBonus="@FabCardBonus"
+                             SelectedFabCards="@SelectedFabCards"
+                             FabCardChanged="FabCardsChanged" />
+            </div>
+            <div class="col-12 col-lg-6">
+                <EventCardList EventCards="@EventCardModifiers"
+                               SelectedEventCards="@SelectedEventCards"
+                               EventCardChanged="EventCardsChanged" />
+            </div>
+        </div>
 
         <button class="btn btn-primary mt-3"
                 data-testid="calculate-button"
