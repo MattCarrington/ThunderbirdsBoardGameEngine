@@ -6,13 +6,13 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.Shared.Components
     public partial class ReferenceCardSelector
     {
         [Parameter]
-        public IReadOnlyList<ReferenceCardViewModel> Cards { get; set; } = Array.Empty<ReferenceCardViewModel>();
+        public IReadOnlyList<SelectionOptionViewModel> Cards { get; set; } = Array.Empty<SelectionOptionViewModel>();
 
         [Parameter]
-        public ReferenceCardViewModel? SelectedCard { get; set; }
+        public string? SelectedCardCode { get; set; }
 
         [Parameter]
-        public EventCallback<ReferenceCardViewModel?> SelectedCardChanged { get; set; }
+        public EventCallback<string> SelectedCardCodeChanged { get; set; }
 
         [Parameter]
         public string Label { get; set; } = string.Empty;

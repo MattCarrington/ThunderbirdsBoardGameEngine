@@ -13,8 +13,9 @@ else
 {
     <div class="row g-3 event-library">
         <div class="col-md-4">            
-               <ReferenceCardSelector Cards="_cards" 
-                   @bind-SelectedCard="_selectedCard" 
+               <ReferenceCardSelector Cards="_tiles"
+                   SelectedCardCode="@_selectedCard?.Code"
+                   SelectedCardCodeChanged="OnCardSelected"
                    Label="Event cards" />
         </div>
 

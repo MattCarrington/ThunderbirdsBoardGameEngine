@@ -13,7 +13,10 @@ else
 {
     <div class="row g-3 fab-library">
         <div class="col-md-4">
-            <ReferenceCardSelector Cards="_cards" @bind-SelectedCard="_selectedCard" Label="F.A.B. cards" />
+            <ReferenceCardSelector Cards="_tiles" 
+                SelectedCardCode="@_selectedCard?.Code"                                   
+                SelectedCardCodeChanged="OnCardSelected" 
+                Label="F.A.B. cards" />
         </div>
 
         <div class="col-md-8">
