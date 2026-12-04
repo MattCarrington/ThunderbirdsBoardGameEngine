@@ -1,0 +1,10 @@
+.event-library {
+    --reference-card-accent: var(--game-purple);
+}
+
+.event-library ::deep .list-group-item.active {
+    color: color-mix(in srgb, var(--reference-card-accent) 40%, black);
+    background-color: color-mix(in srgb, var(--reference-card-accent) 20%, white);
+    border-color: var(--reference-card-accent);
+    font-weight: 600;
+}

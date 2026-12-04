@@ -1,0 +1,25 @@
+﻿@page "/reference/event-cards"
+@using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components
+
+<PageTitle>Event Card Library</PageTitle>
+
+<h1>Event Card Library</h1>
+
+@if (_selectedCard is null)
+{
+    <p>No event cards are available.</p>
+}
+else
+{
+    <div class="row g-3 event-library">
+        <div class="col-md-4">            
+               <ReferenceCardSelector Cards="_cards" 
+                   @bind-SelectedCard="_selectedCard" 
+                   Label="Event cards" />
+        </div>
+
+        <div class="col-md-8">
+            <ReferenceCardDetails Card="_selectedCard" />
+        </div>        
+    </div>
+}
