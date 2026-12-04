@@ -10,22 +10,24 @@
 
 @if (_selectedCard is not null)
 {
-    <DisasterCardDetails 
-        Card="_selectedCard"
-        Characters="_characters"
-        SelectedBonusKeys="_selectedBonusKeys"
-        SelectedCharacterCode="_selectedCharacter"
-        SelectedFabCards="_selectedFabCardKeys"
-        SelectedEventCards="_selectedEventCardKeys"
-        BonusChanged="OnBonusToggled"
-        CalculationResult="_calculationResult"
-        CalculationFailed="_calculationFailed"
-        IsCalculationDisabled="IsCalculateDisabled"
-        CalculateClicked="CalculateRescueTarget"
-        SelectedCharacterCodeChanged="OnCharacterChanged"
-        FabCardModifiers="_fabCardModifiers"
-        FabCardBonus="_fabCardBonus"
-        EventCardModifiers="_eventCardModifiers"
-        FabCardsChanged="OnFabCardChanged"
-        EventCardsChanged="OnEventCardChanged" />        
+    <div class="mt-4">
+        <DisasterCardDetails
+            Card="_selectedCard"
+            Characters="_characters"
+            SelectedBonusKeys="_selectedBonusKeys"
+            SelectedCharacterCode="_selectedCharacter"
+            SelectedFabCards="_selectedFabCardKeys"
+            SelectedEventCards="_selectedEventCardKeys"
+            BonusChanged="OnBonusToggled"
+            CalculationResult="_calculationResult"
+            CalculationFailed="_calculationFailed"
+            IsCalculationDisabled="IsCalculateDisabled"
+            CalculateClicked="CalculateRescueTarget"
+            SelectedCharacterCodeChanged="OnCharacterChanged"
+            FabCardModifiers="_fabCardModifiers"
+            FabCardBonus="_fabCardBonus"
+            EventCardModifiers="_eventCardModifiers"
+            FabCardsChanged="OnFabCardChanged"
+            EventCardsChanged="OnEventCardChanged" />
+    </div>
 }
