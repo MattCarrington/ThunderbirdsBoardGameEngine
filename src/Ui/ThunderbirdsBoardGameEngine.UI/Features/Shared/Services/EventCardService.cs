@@ -1,9 +1,10 @@
 ﻿using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.Shared.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.Shared.Services
 {
-    public sealed class EventCardService
+    public sealed class EventCardService : IEventCardService
     {
         private readonly IEventCardDefinitionCatalog _catalog;
 
