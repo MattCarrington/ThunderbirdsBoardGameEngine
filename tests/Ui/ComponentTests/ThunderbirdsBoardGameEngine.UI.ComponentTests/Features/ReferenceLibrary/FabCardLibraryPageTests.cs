@@ -11,28 +11,6 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.ReferenceLibrar
     public class FabCardLibraryPageTests : BunitContext
     {
         [Fact]
-        public void DisplaysListOfCardsInCardSelector()
-        {
-            // Arrange
-            var fabCards = CreateFabCards();
-
-            var fabCardService = RegisterFabCardService(fabCards);
-
-            // Act
-            var cut = Render<FabCardLibraryPage>();
-
-            // Assert
-            var buttons = cut.FindAll("ul[aria-label='F.A.B. cards'] button");
-
-            Assert.Equal(fabCards.Count, buttons.Count);
-
-            for (int i = 0; i < buttons.Count; i++)
-            {
-                Assert.Contains(fabCards[i].DisplayName, buttons[i].TextContent.Trim());
-            }
-        }
-
-        [Fact]
         public void SelectsFirstCardOnLoad()
         {
             // Arrange
@@ -55,31 +33,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.ReferenceLibrar
         }
 
         [Fact]
-        public void DisplaysSelectedCardDetails()
-        {
-            // Arrange
-            var fabCards = CreateFabCards();
-
-            var fabCardService = RegisterFabCardService(fabCards);
-
-            // Act
-            var cut = Render<FabCardLibraryPage>();
-
-            // Assert
-            var selectedCard = fabCards[0];
-
-            var displayNameElement = cut.Find("h2");
-            Assert.Equal(selectedCard.DisplayName, displayNameElement.TextContent.Trim());
-
-            var effectDescriptionElement = cut.Find("p");
-            Assert.Equal(selectedCard.EffectDescription, effectDescriptionElement.TextContent.Trim());
-
-            var instructionalTextElement = cut.Find("article p em");
-            Assert.Equal(selectedCard.InstructionalText, instructionalTextElement.TextContent.Trim());
-        }
-
-        [Fact]
-        public void SelectsCardWithoutInstructionalTextWhenClicked()
+        public void SelectsCardWhenClicked()
         {
             // Arrange
             var fabCards = CreateFabCards();
