@@ -40,7 +40,8 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Services
         {
             CardCode[] supportedCards =
             [
-                KnownEventCardCodes.TheHoodInterferes
+                KnownEventCardCodes.TheHoodInterferes,
+                KnownEventCardCodes.TheHoodsHypnoticEyes
             ];
 
             return supportedCards
