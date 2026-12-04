@@ -1,4 +1,5 @@
 ﻿@page "/reference/fab-cards"
+@using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components
 
 <PageTitle>F.A.B. Card Library</PageTitle>
 
@@ -13,19 +14,7 @@ else
     <div class="row g-3 fab-library">
         <div class="col-md-4">
             <ul class="list-group" aria-label="F.A.B. cards">
-                @foreach (var card in _cards)
-                {
-                    var isSelected = card.Code == _selectedCard.Code;
-
-                    <li class="list-group-item p-0 border-0" @key="card.Code">
-                        <button type="button"
-                                class="list-group-item list-group-item-action text-start @(isSelected ? "active" : null)"
-                                aria-pressed="@(isSelected ? "true" : "false")"
-                                @onclick="() => _selectedCard = card">
-                            @card.DisplayName
-                        </button>
-                    </li>
-                }
+                <ReferenceCardBrowser Cards="_cards" @bind-SelectedCard="_selectedCard" />
             </ul>
         </div>
 

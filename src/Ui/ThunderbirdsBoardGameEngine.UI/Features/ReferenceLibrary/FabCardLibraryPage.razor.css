@@ -1,4 +1,4 @@
-.fab-library .list-group-item.active {
+.fab-library ::deep .list-group-item.active {
     color: #651538;
     background-color: color-mix(in srgb, var(--game-pink) 20%, white);
     border-color: var(--game-pink);
