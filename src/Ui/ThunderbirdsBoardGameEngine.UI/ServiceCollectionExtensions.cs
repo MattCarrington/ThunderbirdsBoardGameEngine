@@ -18,7 +18,7 @@ namespace ThunderbirdsBoardGameEngine.UI
         {
             services.AddScoped<IDisasterCardService, DisasterCardService>();
             services.AddScoped<ICharacterService, CharacterService>();
-            services.AddScoped<IRescueCalculationModifierService, RescueCalculationModifierService>();
+            services.AddScoped<IRescuePlannerCardOptionsService, RescuePlannerCardOptionsService>();
             services.AddScoped<IRescueClientService, RescueClientService>();
             services.AddScoped<IThunderbirdMovementOptionsService, ThunderbirdMovementOptionsService>();
             services.AddScoped<IMovementClientService, MovementClientService>();

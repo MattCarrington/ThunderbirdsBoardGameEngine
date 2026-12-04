@@ -6,12 +6,12 @@ using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Services
 {
-    public class RescueCalculationModifierService : IRescueCalculationModifierService
+    public class RescuePlannerCardOptionsService : IRescuePlannerCardOptionsService
     {
         private readonly IFabCardDefinitionCatalog _fabCardDefinitionCatalog;
         private readonly IEventCardDefinitionCatalog _eventCardDefinitionCatalog;
 
-        public RescueCalculationModifierService(
+        public RescuePlannerCardOptionsService(
             IFabCardDefinitionCatalog fabCardDefinitionCatalog,
             IEventCardDefinitionCatalog eventCardDefinitionCatalog)
         {

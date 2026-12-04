@@ -2,7 +2,7 @@
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Interfaces
 {
-    public interface IRescueCalculationModifierService
+    public interface IRescuePlannerCardOptionsService
     {
         IReadOnlyList<CardModifierViewModel> GetEventCards();
 
