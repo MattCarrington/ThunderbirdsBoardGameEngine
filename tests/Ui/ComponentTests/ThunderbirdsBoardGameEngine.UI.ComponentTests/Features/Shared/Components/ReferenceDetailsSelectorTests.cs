@@ -17,7 +17,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.Shared.Componen
             // Act
             var cut = Render<ReferenceCardSelector>(parameters => parameters
                 .Add(p => p.Cards, cards)
-                .Add(p => p.SelectedCard, cards[0])
+                .Add(p => p.SelectedCardCode, cards[0].Key)
             );
 
             // Assert
@@ -38,7 +38,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.Shared.Componen
             // Act
             var cut = Render<ReferenceCardSelector>(parameters => parameters
                 .Add(p => p.Cards, cards)
-                .Add(p => p.SelectedCard, cards[2])
+                .Add(p => p.SelectedCardCode, cards[2].Key)
             );
 
             // Assert
@@ -50,34 +50,34 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.Shared.Componen
         }
 
         [Fact]
-        public void ReportsClickedCardThroughSelectedCardChanged()
+        public void ReportsClickedCardCodeThroughSelectedCardCodeChanged()
         {
             // Arrange
             var cards = CreateReferenceCards();
 
-            ReferenceCardViewModel? selectedCard = null;
+            string? selectedCardCode = null;
 
             // Act
             var cut = Render<ReferenceCardSelector>(parameters => parameters
                 .Add(p => p.Cards, cards)
-                .Add(p => p.SelectedCard, cards[0])
-                .Add(p => p.SelectedCardChanged, EventCallback.Factory.Create<ReferenceCardViewModel?>(this, card => selectedCard = card))
+                .Add(p => p.SelectedCardCode, cards[0].Key)
+                .Add(p => p.SelectedCardCodeChanged, EventCallback.Factory.Create<string>(this, code => selectedCardCode = code))
             );
 
             cut.FindAll("button")[2].Click();
 
             // Assert
-            Assert.Equal(cards[2], selectedCard);
+            Assert.Equal(cards[2].Key, selectedCardCode);
         }
 
-        private static List<ReferenceCardViewModel> CreateReferenceCards()
+        private static List<SelectionOptionViewModel> CreateReferenceCards()
         {
             return
             [
-                new("card-1", "Card 1", "Description 1", "some instruction"),
-                new("card-2", "Card 2", "Description 2", null),
-                new("card-3", "Card 3", "Description 3", "some instruction"),
-                new("card-4", "Card 4", "Description 4", null)
+                new("card-1", "Card 1"),
+                new("card-2", "Card 2"),
+                new("card-3", "Card 3"),
+                new("card-4", "Card 4")
             ];
         }
     }
