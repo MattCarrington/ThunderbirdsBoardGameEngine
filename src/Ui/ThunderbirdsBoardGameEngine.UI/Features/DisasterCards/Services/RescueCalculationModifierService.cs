@@ -1,27 +1,53 @@
-﻿using ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Interfaces;
+﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards.Services
 {
     public class RescueCalculationModifierService : IRescueCalculationModifierService
     {
+        private readonly IFabCardDefinitionCatalog _fabCardDefinitionCatalog;
+        private readonly IEventCardDefinitionCatalog _eventCardDefinitionCatalog;
+
+        public RescueCalculationModifierService(
+            IFabCardDefinitionCatalog fabCardDefinitionCatalog,
+            IEventCardDefinitionCatalog eventCardDefinitionCatalog)
+        {
+            _fabCardDefinitionCatalog = fabCardDefinitionCatalog ?? throw new ArgumentNullException(nameof(fabCardDefinitionCatalog));
+            _eventCardDefinitionCatalog = eventCardDefinitionCatalog ?? throw new ArgumentNullException(nameof(eventCardDefinitionCatalog));
+        }
+
         public IReadOnlyList<CardModifierViewModel> GetFabCards()
         {
-            return
+            CardCode[] fabCards =
             [
-                new CardModifierViewModel("remote-control-hover-camera", "Remote Control Hover Camera"),
-                new CardModifierViewModel("personal-hoverjet", "Personal Hoverjet"),
-                new CardModifierViewModel("underwater-sealing-unit", "Underwater Sealing Unit"),
-                new CardModifierViewModel("astronaut-spacewalk", "Astronaut Spacewalk")
+                KnownFabCardCodes.RemoteControlHoverCamera,
+                KnownFabCardCodes.PersonalHoverjet,
+                KnownFabCardCodes.UnderwaterSealingUnit,
+                KnownFabCardCodes.AstronautSpacewalk
             ];
+
+            return fabCards
+                .Select(code => new CardModifierViewModel(
+                    code.Value,
+                    _fabCardDefinitionCatalog.GetByCode(code).DisplayName))
+                .ToArray();
         }
 
         public IReadOnlyList<CardModifierViewModel> GetEventCards()
         {
-            return
+            CardCode[] supportedCards =
             [
-                new CardModifierViewModel("the-hood-interferes", "The Hood Interferes")
+                KnownEventCardCodes.TheHoodInterferes
             ];
+
+            return supportedCards
+                .Select(code => new CardModifierViewModel(
+                    code.Value,
+                    _eventCardDefinitionCatalog.GetByCode(code).DisplayName))
+                .ToArray();
         }
     }
 }
