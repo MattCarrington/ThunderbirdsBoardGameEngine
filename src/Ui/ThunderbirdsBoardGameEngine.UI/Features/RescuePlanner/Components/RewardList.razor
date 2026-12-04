@@ -1,7 +1,10 @@
 ﻿<h5>Rewards</h5>
-<ul>
+<ul class="list-unstyled" role="list">
     @foreach (var reward in Rewards)
     {
-        <li>@reward.Description</li>
+        <li class="reward" data-reward="@reward.Description">
+            <span class="reward-token" aria-hidden="true"></span>
+            @reward.Description
+        </li>
     }
 </ul>

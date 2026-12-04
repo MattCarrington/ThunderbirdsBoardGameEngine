@@ -1,0 +1,29 @@
+.reward-token {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-inline-end: 0.35rem;
+    border-radius: 50%;
+    vertical-align: -0.05em;
+    background-color: var(--reward-colour, var(--game-grey));
+}
+
+.reward[data-reward="Logistics"] {
+    --reward-colour: var(--game-blue);
+}
+
+.reward[data-reward="Technology"] {
+    --reward-colour: var(--game-green);
+}
+
+.reward[data-reward="Determination"] {
+    --reward-colour: var(--game-yellow);
+}
+
+.reward[data-reward="Intelligence"] {
+    --reward-colour: var(--game-pink);
+}
+
+.reward[data-reward="Teamwork"] {
+    --reward-colour: var(--game-orange);
+}

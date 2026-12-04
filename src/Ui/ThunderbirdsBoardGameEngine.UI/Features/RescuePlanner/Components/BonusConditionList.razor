@@ -16,6 +16,7 @@
                        @onchange="e => OnChanged(bonus.Key, e)" />
 
                 <label class="form-check-label" for="@checkboxId">
+                    <span class="bonus-swatch" data-swatch-key="@bonus.Key" aria-hidden="true"></span>
                     @bonus.Description
                 </label>
             </div>
