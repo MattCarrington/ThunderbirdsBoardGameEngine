@@ -12,11 +12,17 @@ using Xunit;
 namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
 {
     [Collection("WireMock")]
-    public class DisasterCardsTests : BunitContext
+    public class RescuePlannerTests : BunitContext
     {
         private readonly WireMockHost _host;
 
-        public DisasterCardsTests(WireMockFixture fixture)
+        private const string DisasterTilesSelector = "ul[aria-label='Disaster cards'] button";
+        private const string CharacterSelector = "#characterSelect";
+        private const string CalculateButtonSelector = "[data-testid='calculate-button']";
+        private const string RescueCalculationResultSelector = "[data-testid='rescue-calculation-result']";
+        private const string RescueCalculationErrorSelector = "[data-testid='rescue-calculation-error']";
+
+        public RescuePlannerTests(WireMockFixture fixture)
         {
             _host = fixture.Host;
             _host.Reset();
@@ -32,30 +38,9 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
                 })
                 .Build();
 
-            // Register reference data runtime (in-memory catalog for disaster cards & characters)
             Services.AddReferenceData();
-
-            // Only register Rules client (for rescue calculations)
             Services.AddRulesClients(configuration);
-
-            // Register UI services
             Services.AddUiServices();
-        }
-
-        [Fact]
-        public void Render_WhenCardsAndCharactersExist_LoadsFromReferenceData()
-        {
-            // Act
-            var cut = Render<DisasterCardsPage>();
-
-            // Assert - disaster cards are loaded
-            var cardOptions = cut
-                .FindAll("#disasterSelect option")
-                .Select(o => o.TextContent.Trim())
-                .ToList();
-
-            Assert.True(cardOptions.Count > 1, "Expected disaster cards to be loaded from reference data");
-            Assert.Equal("-- Select a card --", cardOptions[0]);
         }
 
         [Fact]
@@ -66,45 +51,38 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
             {
                 TargetNumber = 10,
                 TotalBonus = 5,
-                AppliedDisasterBonuses = Array.Empty<AppliedDisasterBonusDto>()
+                AppliedDisasterBonuses = []
             };
 
             _host.RescueStub().RegisterCalculateRescueTargetSuccess(rescueResult);
 
             // Act
-            var cut = Render<DisasterCardsPage>();
-
-            // Select disaster card
-            cut.Find("#disasterSelect").Change("end-of-the-road");
-
-            // Wait for card details
-            cut.WaitForAssertion(() =>
-                Assert.Contains("Disaster Card Details", cut.Markup));
+            var cut = Render<RescuePlannerPage>();
 
             // Select character
-            cut.Find("#characterSelect").Change("gordon");
+            cut.Find(CharacterSelector).Change("gordon");
 
             // Ensure calculate button is enabled
             cut.WaitForAssertion(() =>
-                Assert.False(cut.Find("[data-testid='calculate-button']").HasAttribute("disabled")));
+                Assert.False(cut.Find(CalculateButtonSelector).HasAttribute("disabled")));
 
             // Click calculate
-            cut.Find("[data-testid='calculate-button']").Click();
+            cut.Find(CalculateButtonSelector).Click();
 
             // Assert – result appears (with increased timeout)
             cut.WaitForAssertion(() =>
             {
                 // First check that we're not in loading state anymore
-                var button = cut.Find("[data-testid='calculate-button']");
+                var button = cut.Find(CalculateButtonSelector);
                 Assert.False(button.HasAttribute("disabled"), "Button should not be disabled after calculation completes");
 
                 // Then check for the result
-                var result = cut.Find("[data-testid='rescue-calculation-result']");
+                var result = cut.Find(RescueCalculationResultSelector);
                 Assert.Contains(rescueResult.TargetNumber.ToString(), result.TextContent);
                 Assert.Contains(rescueResult.TotalBonus.ToString(), result.TextContent);
 
                 // Error is NOT visible
-                Assert.Empty(cut.FindAll("[data-testid='rescue-calculation-error']"));
+                Assert.Empty(cut.FindAll(RescueCalculationErrorSelector));
             },
             timeout: TimeSpan.FromSeconds(5));  // Increased timeout for WireMock HTTP call
         }
@@ -116,30 +94,23 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
             _host.RescueStub().RegisterCalculateRescueTargetError();
 
             // Act
-            var cut = Render<DisasterCardsPage>();
-
-            // Select disaster card (loads synchronously)
-            cut.Find("#disasterSelect").Change("end-of-the-road");
-
-            // Wait for card details (ensures selectedCard is set)
-            cut.WaitForAssertion(() =>
-                Assert.Contains("Disaster Card Details", cut.Markup));
+            var cut = Render<RescuePlannerPage>();
 
             // Select character (already loaded synchronously)
-            cut.Find("#characterSelect").Change("gordon");
+            cut.Find(CharacterSelector).Change("gordon");
 
             // Click calculate
-            cut.Find("[data-testid='calculate-button']").Click();
+            cut.Find(CalculateButtonSelector).Click();
 
             // Assert – error appears
             cut.WaitForAssertion(() =>
             {
-                var button = cut.Find("[data-testid='calculate-button']");
+                var button = cut.Find(CalculateButtonSelector);
                 Assert.False(button.HasAttribute("disabled"), "Button should not be disabled after error response");
 
-                cut.Find("[data-testid='rescue-calculation-error']");
+                cut.Find(RescueCalculationErrorSelector);
 
-                Assert.Empty(cut.FindAll("[data-testid='rescue-calculation-result']"));
+                Assert.Empty(cut.FindAll(RescueCalculationResultSelector));
             },
             timeout: TimeSpan.FromSeconds(5));
         }
