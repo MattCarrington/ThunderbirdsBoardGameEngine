@@ -14,6 +14,6 @@
 
 .rescue-result {
     color: var(--brand-navy);
-    background-color: color-mix(in srgb, var(--game-yellow) 20%, white);
-    border-color: var(--game-yellow);
+    background-color: #FBF7ED; 
+    border-color: var(--brand-gold);
 }
