@@ -6,7 +6,7 @@ using ThunderbirdsBoardGameEngine.UI.Features.Shared.Interfaces;
 
 namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures
 {
-    public sealed class DisasterCardPageTestContext
+    public sealed class RescuePlannerPageTestContext
     {
         public IRescueClientService RescueClientService { get; }
             = Substitute.For<IRescueClientService>();
@@ -20,7 +20,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures
         public IRescuePlannerCardOptionsService RescueCalculationModifierService { get; }
             = Substitute.For<IRescuePlannerCardOptionsService>();
 
-        public DisasterCardPageTestContext(BunitContext context)
+        public RescuePlannerPageTestContext(BunitContext context)
         {
             context.Services.AddSingleton(RescueClientService);
             context.Services.AddSingleton(DisasterCardService);

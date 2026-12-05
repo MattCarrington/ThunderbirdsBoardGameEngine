@@ -79,7 +79,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner
             {
                 bonus = await RescueService.GetFabCardBonusAsync(disasterCard);
             }
-            catch (System.Net.Http.HttpRequestException)
+            catch (HttpRequestException)
             {
                 return;
             }
