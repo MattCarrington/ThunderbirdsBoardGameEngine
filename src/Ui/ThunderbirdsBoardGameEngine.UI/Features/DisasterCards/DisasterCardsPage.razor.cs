@@ -19,7 +19,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.DisasterCards
         private IRescueClientService RescueService { get; set; } = null!;
 
         [Inject]
-        private IRescueCalculationModifierService CardModifierService { get; set; } = null!;
+        private IRescuePlannerCardOptionsService CardModifierService { get; set; } = null!;
 
         private IReadOnlyList<DisasterCardSummaryViewModel> _cards = Array.Empty<DisasterCardSummaryViewModel>();
         private IReadOnlyList<SelectionOptionViewModel> _characters = Array.Empty<SelectionOptionViewModel>();

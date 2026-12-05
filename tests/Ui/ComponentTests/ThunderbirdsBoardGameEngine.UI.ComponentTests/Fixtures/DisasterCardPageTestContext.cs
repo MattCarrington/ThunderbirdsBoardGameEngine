@@ -17,8 +17,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures
         public ICharacterService CharacterService { get; }
             = Substitute.For<ICharacterService>();
 
-        public IRescueCalculationModifierService RescueCalculationModifierService { get; }
-            = Substitute.For<IRescueCalculationModifierService>();
+        public IRescuePlannerCardOptionsService RescueCalculationModifierService { get; }
+            = Substitute.For<IRescuePlannerCardOptionsService>();
 
         public DisasterCardPageTestContext(BunitContext context)
         {

@@ -1,4 +1,5 @@
-﻿using ThunderbirdsBoardGameEngine.Rules.Application.Rescue.Exceptions;
+﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
+using ThunderbirdsBoardGameEngine.Rules.Application.Rescue.Exceptions;
 using ThunderbirdsBoardGameEngine.Rules.Application.Rescue.Interfaces;
 using ThunderbirdsBoardGameEngine.Rules.Domain.Rescue.Calculation;
 using ThunderbirdsBoardGameEngine.Rules.Domain.Rescue.Modifiers;
@@ -41,8 +42,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Application.Rescue.CalculateRescueTa
 
             var sources = new List<IRescueModifierSource>
             {
-                disaster,
-                character
+                disaster
             };
 
             foreach (var fabCard in request.PlayedFabCardCodes)
@@ -59,6 +59,11 @@ namespace ThunderbirdsBoardGameEngine.Rules.Application.Rescue.CalculateRescueTa
                 {
                     throw new InvalidRescueCalculationRequestException("Event Card", eventCard.ToString());
                 }
+            }
+
+            if (!request.ActiveEventCardCodes.Contains(KnownEventCardCodes.TheHoodsHypnoticEyes))
+            {
+                sources.Add(character);
             }
 
             var cardCodes = request.PlayedFabCardCodes
