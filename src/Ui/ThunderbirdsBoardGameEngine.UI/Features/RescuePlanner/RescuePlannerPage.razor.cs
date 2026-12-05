@@ -22,9 +22,9 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner
         private IRescuePlannerCardOptionsService CardModifierService { get; set; } = null!;
 
         private IReadOnlyList<SelectionOptionViewModel> _tiles = [];
-        private IReadOnlyList<SelectionOptionViewModel> _characters = Array.Empty<SelectionOptionViewModel>();
-        private IReadOnlyList<CardModifierViewModel> _fabCardModifiers = Array.Empty<CardModifierViewModel>();
-        private IReadOnlyList<CardModifierViewModel> _eventCardModifiers = Array.Empty<CardModifierViewModel>();
+        private IReadOnlyList<SelectionOptionViewModel> _characters = [];
+        private IReadOnlyList<CardModifierViewModel> _fabCardModifiers = [];
+        private IReadOnlyList<CardModifierViewModel> _eventCardModifiers = [];
 
         private string? _selectedCardCode = string.Empty;
         private DisasterCardViewModel? _selectedCard;
@@ -32,9 +32,9 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner
         private int _disasterSelectionVersion;
         private string? _selectedCharacter = string.Empty;
 
-        private HashSet<string> _selectedBonusKeys = new();
-        private HashSet<string> _selectedFabCardKeys = new();
-        private HashSet<string> _selectedEventCardKeys = new();
+        private readonly HashSet<string> _selectedBonusKeys = [];
+        private readonly HashSet<string> _selectedFabCardKeys = [];
+        private readonly HashSet<string> _selectedEventCardKeys = [];
 
         private CalculateRescueTargetResponseDto? _calculationResult;
         private bool _calculationFailed;
