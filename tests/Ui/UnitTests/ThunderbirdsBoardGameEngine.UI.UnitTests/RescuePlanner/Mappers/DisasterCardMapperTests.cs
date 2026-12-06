@@ -1,6 +1,7 @@
 ﻿using NSubstitute;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Enums;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Model;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.ReferenceData.Testing.Builders;
@@ -17,17 +18,17 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
         {
             // Arrange
             var disaster = CreateDisasterDefinition(
-                bonuses: new[]
-                {
+                bonuses:
+                [
                     ReferenceDefinitionFactory.DisasterBonus(
                         key: new DisasterBonusKey("bonus1"),
                         value: 2,
                         location: null)
-                },
-                rewards: new[]
-                {
+                ],
+                rewards:
+                [
                     ReferenceDefinitionFactory.PlayerChoice()
-                }
+                ]
             );
 
             var mapper = CreateMapper();
@@ -49,17 +50,17 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
         public void Map_WhenBonusHasNoLocation_MapsBonusDescriptionWithoutLocation()
         {
             var disaster = CreateDisasterDefinition(
-                bonuses: new[]
-                {
+                bonuses:
+                [
                     ReferenceDefinitionFactory.DisasterBonus(
                         key: new DisasterBonusKey("bonus1"),
                         value: 2,
                         location: null)
-                },
-                rewards: new[]
-                {
+                ],
+                rewards:
+                [
                     ReferenceDefinitionFactory.PlayerChoice()
-                }
+                ]
             );
 
             var mapper = CreateMapper();
@@ -76,17 +77,17 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
         public void Map_WhenBonusHasLocation_MapsBonusDescriptionWithLocation()
         {
             var disaster = CreateDisasterDefinition(
-                bonuses: new[]
-                {
-                ReferenceDefinitionFactory.DisasterBonus(
-                    key: new DisasterBonusKey("bonus1"),
-                    value: 2,
-                    location: new LocationCode("test-location"))
-                },
-                rewards: new[]
-                {
-                ReferenceDefinitionFactory.PlayerChoice()
-                }
+                bonuses:
+                [
+                    ReferenceDefinitionFactory.DisasterBonus(
+                        key: new DisasterBonusKey("bonus1"),
+                        value: 2,
+                        location: new LocationCode("test-location"))
+                ],
+                rewards:
+                [
+                    ReferenceDefinitionFactory.PlayerChoice()
+                ]
             );
 
             var mapper = CreateMapper();
@@ -103,17 +104,17 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
         public void Map_WhenBonusLocationIsGeoStationaryOrbit_MapsLocationAsThunderbird5()
         {
             var disaster = CreateDisasterDefinition(
-                bonuses: new[]
-                {
+                bonuses:
+                [
                 ReferenceDefinitionFactory.DisasterBonus(
                     key: new DisasterBonusKey("bonus1"),
                     value: 2,
                     location: new LocationCode("geo-stationary-orbit"))
-                },
-                rewards: new[]
-                {
+                ],
+                rewards:
+                [
                 ReferenceDefinitionFactory.PlayerChoice()
-                }
+                ]
             );
 
             var mapper = CreateMapper();
@@ -131,17 +132,17 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
         public void Map_WhenRewardIsPlayerChoice_MapsDisplayNameAsPlayerChoice()
         {
             var disaster = CreateDisasterDefinition(
-                bonuses: new[]
-                {
-                ReferenceDefinitionFactory.DisasterBonus(
-                    key: new DisasterBonusKey("bonus1"),
-                    value: 2,
-                    location: new LocationCode("test-location"))
-                },
-                rewards: new[]
-                {
-                ReferenceDefinitionFactory.PlayerChoice()
-                }
+                bonuses:
+                [
+                    ReferenceDefinitionFactory.DisasterBonus(
+                        key: new DisasterBonusKey("bonus1"),
+                        value: 2,
+                        location: new LocationCode("test-location"))
+                ],
+                rewards:
+                [
+                    ReferenceDefinitionFactory.PlayerChoice()
+                ]
             );
 
             var mapper = CreateMapper();
@@ -158,17 +159,17 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
         public void Map_WhenRewardIsSpecificToken_MapsTokenDisplayName()
         {
             var disaster = CreateDisasterDefinition(
-                bonuses: new[]
-                {
+                bonuses:
+                [
                     ReferenceDefinitionFactory.DisasterBonus(
                         key: new DisasterBonusKey("bonus1"),
                         value: 2,
                         location: new LocationCode("test-location"))
-                },
-                rewards: new[]
-                    {
+                ],
+                rewards:
+                [
                     ReferenceDefinitionFactory.SpecificToken(BonusToken.Intelligence)
-                }
+                ]
             );
 
             var mapper = CreateMapper();
@@ -186,7 +187,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
         {
             // Arrange
             var geoStationaryOrbit = ReferenceDefinitionFactory.Location(
-                code: new LocationCode("geo-stationary-orbit"),
+                code: KnownLocationCodes.GeoStationaryOrbit,
                 displayName: "Geo-Stationary Orbit",
                 domain: MovementDomain.Space
             );
@@ -197,25 +198,21 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
                 difficultyNumber: 3,
                 location: geoStationaryOrbit.Code,
                 rescueType: RescueType.Air,
-                bonuses: new[]
-                {
+                bonuses:
+                [
                     ReferenceDefinitionFactory.DisasterBonus(
                         key: new DisasterBonusKey("bonus1"),
                         value: 2,
                         location: null)
-                },
-                rewards: new[]
-                {
+                ],
+                rewards:
+                [
                     ReferenceDefinitionFactory.PlayerChoice()
-                }
+                ]
             );
 
             var locationCatalog = Substitute.For<ILocationDefinitionCatalog>();
-            locationCatalog.TryGetByCode(Arg.Is(geoStationaryOrbit.Code), out Arg.Any<ReferenceLocationDefinition>()).Returns(callInfo =>
-            {
-                callInfo[1] = geoStationaryOrbit;
-                return true;
-            });
+            locationCatalog.GetByCode(Arg.Is(geoStationaryOrbit.Code)).Returns(geoStationaryOrbit);
 
             var disasterBonusKeyCatalog = Substitute.For<IDisasterBonusKeyDefinitionCatalog>();
             disasterBonusKeyCatalog.GetByCode(Arg.Any<DisasterBonusKey>()).Returns(ReferenceDefinitionFactory.DisasterBonusKey(
@@ -247,22 +244,22 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
 
         private static DisasterCardMapper CreateMapper()
         {
-            var locationCatalog = Substitute.For<ILocationDefinitionCatalog>();
-            locationCatalog.TryGetByCode(Arg.Any<LocationCode>(), out Arg.Any<ReferenceLocationDefinition>()).Returns(callInfo =>
-            {
-                callInfo[1] = ReferenceDefinitionFactory.Location(
-                    code: new LocationCode("test-location"),
-                    displayName: "Test Location",
-                    domain: MovementDomain.Earth
-                );
-                return true;
-            });
+            var location = ReferenceDefinitionFactory.Location(
+                code: new LocationCode("test-location"),
+                displayName: "Test Location",
+                domain: MovementDomain.Earth
+            );
 
-            var disasterBonusKeyCatalog = Substitute.For<IDisasterBonusKeyDefinitionCatalog>();
-            disasterBonusKeyCatalog.GetByCode(Arg.Any<DisasterBonusKey>()).Returns(ReferenceDefinitionFactory.DisasterBonusKey(
+            var locationCatalog = Substitute.For<ILocationDefinitionCatalog>();
+            locationCatalog.GetByCode(Arg.Any<LocationCode>()).Returns(location);
+
+            var disasterKey = ReferenceDefinitionFactory.DisasterBonusKey(
                 key: new DisasterBonusKey("bonus1"),
                 displayName: "Bonus 1"
-            ));
+            );
+
+            var disasterBonusKeyCatalog = Substitute.For<IDisasterBonusKeyDefinitionCatalog>();
+            disasterBonusKeyCatalog.GetByCode(Arg.Any<DisasterBonusKey>()).Returns(disasterKey);
 
             return new DisasterCardMapper(locationCatalog, disasterBonusKeyCatalog);
         }

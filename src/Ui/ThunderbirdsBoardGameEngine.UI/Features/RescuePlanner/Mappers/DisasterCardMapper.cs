@@ -1,4 +1,5 @@
 ﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Model;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.ViewModels;
@@ -9,8 +10,6 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers
     {
         private readonly ILocationDefinitionCatalog _locationDefinitionCatalog;
         private readonly IDisasterBonusKeyDefinitionCatalog _disasterBonusKeyDefinitionCatalog;
-
-        private static readonly LocationCode GeoStationaryOrbit = new("geo-stationary-orbit");
 
         public DisasterCardMapper(ILocationDefinitionCatalog locationDefinitionCatalog, IDisasterBonusKeyDefinitionCatalog disasterBonusKeyDefinitionCatalog)
         {
@@ -25,7 +24,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers
                 DisplayName: disaster.DisplayName,
                 DifficultyNumber: disaster.DifficultyNumber,
                 RescueType: disaster.RescueType.ToString(),
-                Location: _locationDefinitionCatalog.TryGetByCode(disaster.Location, out var location) ? location.DisplayName : $"Unknown location '{disaster.Location}'",
+                Location: _locationDefinitionCatalog.GetByCode(disaster.Location).DisplayName,
                 BonusConditions: disaster.Bonuses.Select(MapBonus).ToList(),
                 Rewards: disaster.Rewards.Select(MapReward).ToList()
             );
@@ -54,14 +53,12 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers
 
         private string GetLocationDisplayText(LocationCode locationCode)
         {
-            if (locationCode == GeoStationaryOrbit)
+            if (locationCode == KnownLocationCodes.GeoStationaryOrbit)
             {
                 return "on Thunderbird 5";
             }
 
-            return _locationDefinitionCatalog.TryGetByCode(locationCode, out var location)
-                ? $"in {location.DisplayName}"
-                : $"in unknown location '{locationCode}'";
+            return $"in {_locationDefinitionCatalog.GetByCode(locationCode).DisplayName}";
         }
 
         private static RewardViewModel MapReward(ReferenceDisasterReward reward)
