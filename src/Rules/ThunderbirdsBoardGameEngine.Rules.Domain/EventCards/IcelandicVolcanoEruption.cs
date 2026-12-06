@@ -14,9 +14,9 @@ namespace ThunderbirdsBoardGameEngine.Rules.Domain.EventCards
                 Card: CardCode,
                 BlockedEdges:
                 [
-                    new(new LocationCode("europe"), new LocationCode("north-atlantic")),
-                    new(new LocationCode("africa"), new LocationCode("north-atlantic")),
-                    new(new LocationCode("africa"), new LocationCode("south-atlantic"))
+                    new(KnownLocationCodes.Europe, KnownLocationCodes.NorthAtlantic),
+                    new(KnownLocationCodes.Africa, KnownLocationCodes.NorthAtlantic),
+                    new(KnownLocationCodes.Africa, KnownLocationCodes.SouthAtlantic)
                 ],
                 Message: "Icelandic Volcano Eruption blocks routes between Europe, Africa and the Atlantic.");
         }
