@@ -16,6 +16,9 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner
         private const string CalculateButtonSelector = "[data-testid='calculate-button']";
         private const string RescueCalculationResultSelector = "[data-testid='rescue-calculation-result']";
         private const string RescueCalculationErrorSelector = "[data-testid='rescue-calculation-error']";
+        private const string BonusCheckboxSelector = "[data-testid='bonus-checkbox']";
+        private const string FabCheckboxSelector = "[data-testid='fab-checkbox']";
+        private const string EventCheckboxSelector = "[data-testid='event-checkbox']";
 
         [Fact]
         public void ShouldDisplayNoCardsAvailableMessageWhenNoDisasterCardsAreReturned()
@@ -238,7 +241,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner
 
             // Act
             var bonusCheckbox = cut
-                .FindAll("[data-testid='bonus-checkbox']")
+                .FindAll(BonusCheckboxSelector)
                 .Single(cb => cb.GetAttribute("data-bonus-key") == "bonus2");
 
             bonusCheckbox.Change(true);
@@ -273,7 +276,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner
             });
 
             // Act
-            var fabCheckbox = cut.FindAll("[data-testid='fab-checkbox']")
+            var fabCheckbox = cut.FindAll(FabCheckboxSelector)
                 .First();
             fabCheckbox.Change(true);
 
@@ -308,7 +311,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner
 
             // Act
             var eventCheckbox = cut
-                .FindAll("[data-testid='event-checkbox']")
+                .FindAll(EventCheckboxSelector)
                 .First();
             eventCheckbox.Change(true);
 
@@ -372,6 +375,90 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner
             // Assert
             Assert.Equal("F.A.B. Card 1 (+0)", cut.Find("label[for='fabcard-fab1']").TextContent.Trim());
             Assert.Equal("F.A.B. Card 2 (+5)", cut.Find("label[for='fabcard-fab2']").TextContent.Trim());
+        }
+
+        [Fact]
+        public void ClearsSelectedDisasterBonusesWhenDisasterCardChanges()
+        {
+            // Arrange
+            var context = CreateTestContext();
+
+            var cut = Render<RescuePlannerPage>();
+
+            cut.FindAll(DisasterTilesSelector)[0].Click();
+
+            var bonusCheckbox = cut.FindAll(BonusCheckboxSelector)
+                .Single(cb => cb.GetAttribute("data-bonus-key") == "bonus1");
+            bonusCheckbox.Change(true);
+
+            var updatedBonusCheckbox = cut.FindAll(BonusCheckboxSelector)
+                .Single(cb => cb.GetAttribute("data-bonus-key") == "bonus1");
+            Assert.True(updatedBonusCheckbox.HasAttribute("checked"));
+
+            // Act
+            cut.FindAll(DisasterTilesSelector)[1].Click();
+
+            // Assert
+            cut.WaitForAssertion(() =>
+            {
+                var newBonusCheckbox = cut.FindAll(BonusCheckboxSelector)
+                    .Single(cb => cb.GetAttribute("data-bonus-key") == "bonus1");
+                Assert.False(newBonusCheckbox.HasAttribute("checked"));
+            });
+        }
+
+        [Fact]
+        public void ClearsSelectedFabCardsWhenDisasterCardChanges()
+        {
+            // Arrange
+            var context = CreateTestContext();
+
+            var cut = Render<RescuePlannerPage>();
+
+            cut.FindAll(DisasterTilesSelector)[0].Click();
+
+            var fabCheckbox = cut.FindAll(FabCheckboxSelector)[0];
+            fabCheckbox.Change(true);
+
+            var updatedFabCheckbox = cut.FindAll(FabCheckboxSelector)[0];
+            Assert.True(updatedFabCheckbox.HasAttribute("checked"));
+
+            // Act
+            cut.FindAll(DisasterTilesSelector)[1].Click();
+
+            // Assert
+            cut.WaitForAssertion(() =>
+            {
+                var newFabCheckbox = cut.FindAll(FabCheckboxSelector)[0];
+                Assert.False(newFabCheckbox.HasAttribute("checked"));
+            });
+        }
+
+        [Fact]
+        public void EventCardRemainsSelectedWhenDisasterCardChanges()
+        {
+            // Arrange
+            var context = CreateTestContext();
+
+            var cut = Render<RescuePlannerPage>();
+
+            cut.FindAll(DisasterTilesSelector)[0].Click();
+
+            var eventCheckbox = cut.FindAll(EventCheckboxSelector)[0];
+            eventCheckbox.Change(true);
+
+            var updatedEventCheckbox = cut.FindAll(EventCheckboxSelector)[0];
+            Assert.True(updatedEventCheckbox.HasAttribute("checked"));
+
+            // Act
+            cut.FindAll(DisasterTilesSelector)[1].Click();
+
+            // Assert
+            cut.WaitForAssertion(() =>
+            {
+                var newEventCheckbox = cut.FindAll(EventCheckboxSelector)[0];
+                Assert.True(newEventCheckbox.HasAttribute("checked"));
+            });
         }
 
         private RescuePlannerPageTestContext CreateTestContext()

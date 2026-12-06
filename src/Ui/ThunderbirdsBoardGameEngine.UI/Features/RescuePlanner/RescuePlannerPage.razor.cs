@@ -61,6 +61,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner
             var selectionVersion = ++_disasterSelectionVersion;
             _selectedCardCode = disasterCard;
             _selectedBonusKeys.Clear();
+            _selectedFabCardKeys.Clear();
             _calculationResult = null;
             _fabCardBonus = null;
 
