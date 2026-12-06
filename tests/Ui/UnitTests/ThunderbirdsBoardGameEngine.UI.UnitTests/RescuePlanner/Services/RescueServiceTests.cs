@@ -2,10 +2,13 @@
 using System.Net;
 using ThunderbirdsBoardGameEngine.Client.Core;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.DetermineFabCardBonus.V1;
+using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Services;
+using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.ViewModels;
 using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
@@ -15,19 +18,19 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
         private static string DisasterCardCode => "disaster-card-1";
 
         [Fact]
-        public async Task CalculateRescueTargetAsync_WhenResponseIsSuccessful_ReturnsCalculateRescueTargetResponseDto()
+        public async Task CalculateRescueTargetAsync_WhenResponseIsSuccessful_ReturnsMappedResponse()
         {
             // Arrange
             var parameters = CreateRequestParameters();
 
-            var expectedResponse = new CalculateRescueTargetResponseDto
+            var response = new CalculateRescueTargetResponseDto
             {
                 TargetNumber = 10,
                 TotalBonus = 5,
                 AppliedDisasterBonuses = []
             };
 
-            var apiResult = ApiResult<CalculateRescueTargetResponseDto>.SuccessResult(expectedResponse, HttpStatusCode.OK);
+            var apiResult = ApiResult<CalculateRescueTargetResponseDto>.SuccessResult(response, HttpStatusCode.OK);
 
             var rescueClient = CreateRescueClient(apiResult);
 
@@ -42,14 +45,17 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
                 parameters.ActiveEventCardKeys);
 
             // Assert
-            Assert.NotNull(result);
-            Assert.Equal(expectedResponse, result);
+            var viewModel = Assert.IsType<CalculateRescueTargetResponseViewModel>(result);
+            Assert.Equal(response.TargetNumber, viewModel.TargetNumber);
+            Assert.Equal(response.TotalBonus, viewModel.TotalBonus);
+            Assert.Empty(viewModel.AppliedDisasterBonuses);
 
             var expectedRequest = new CalculateRescueTargetRequestDto
             {
                 PresentDisasterBonusKeys = parameters.PresentBonusKeys,
                 PerformingCharacterKey = parameters.PerformingCharacterKey,
-                PlayedFabCardKeys = parameters.PresentFabCardKeys
+                PlayedFabCardKeys = parameters.PresentFabCardKeys,
+                ActiveEventCardKeys = parameters.ActiveEventCardKeys
             };
 
             await rescueClient.Received(1)
@@ -316,7 +322,14 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
 
         private static RescueClientService CreateRescueService(IRescueClient rescueClient)
         {
-            return new RescueClientService(rescueClient);
+            var disasterBonusKeyCatalog = Substitute.For<IDisasterBonusKeyDefinitionCatalog>();
+            var characterCatalog = Substitute.For<ICharacterDefinitionCatalog>();
+            var fabCardCatalog = Substitute.For<IFabCardDefinitionCatalog>();
+            var eventCardCatalog = Substitute.For<IEventCardDefinitionCatalog>();
+
+            var mapper = new RescueClientMapper(disasterBonusKeyCatalog, characterCatalog, fabCardCatalog, eventCardCatalog);
+
+            return new RescueClientService(rescueClient, mapper);
         }
 
         private record RequestParameters(

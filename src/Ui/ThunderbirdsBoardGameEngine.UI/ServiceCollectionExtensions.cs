@@ -29,6 +29,7 @@ namespace ThunderbirdsBoardGameEngine.UI
             services.AddScoped<IGameService, GameService>();
 
             services.AddSingleton<DisasterCardMapper>();
+            services.AddSingleton<RescueClientMapper>();
             services.AddSingleton<MovementResultMapper>();
             services.AddSingleton<MovementLocationOptionsMapper>();
             services.AddSingleton<GameDashboardMapper>();

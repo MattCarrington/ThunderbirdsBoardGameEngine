@@ -399,25 +399,29 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner
             return context;
         }
 
-        private void SetupRescueClientService(RescuePlannerPageTestContext context, CalculateRescueTargetResponseDto? response)
+        private static void SetupRescueClientService(RescuePlannerPageTestContext context, CalculateRescueTargetResponseViewModel? response)
         {
             context.RescueClientService.CalculateRescueTargetAsync(
-                Arg.Any<string>(),
-                Arg.Any<IReadOnlyCollection<string>>(),
-                Arg.Any<string>(),
-                Arg.Any<IReadOnlyCollection<string>>(),
-                Arg.Any<IReadOnlyCollection<string>>())
+                    Arg.Any<string>(),
+                    Arg.Any<IReadOnlyCollection<string>>(),
+                    Arg.Any<string>(),
+                    Arg.Any<IReadOnlyCollection<string>>(),
+                    Arg.Any<IReadOnlyCollection<string>>())
                 .Returns(response);
         }
 
-        private static CalculateRescueTargetResponseDto CreateRescueCalculationResponse()
+        private static CalculateRescueTargetResponseViewModel CreateRescueCalculationResponse()
         {
-            return new CalculateRescueTargetResponseDto
-            {
-                TargetNumber = 10,
-                TotalBonus = 5,
-                AppliedDisasterBonuses = Array.Empty<AppliedDisasterBonusDto>()
-            };
+            return new CalculateRescueTargetResponseViewModel(
+                TargetNumber: 10,
+                TotalBonus: 5,
+                AppliedDisasterBonuses:
+                [
+                    new(
+                        SourceType: "Disaster",
+                        DisplayName: "extra-points",
+                        BonusAmount: 3)
+                ]);
         }
 
         private static IReadOnlyList<DisasterCardViewModel> CreateDisasterCards()

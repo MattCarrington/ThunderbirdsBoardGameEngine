@@ -137,20 +137,17 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
             // Arrange
             var disasterCard = CreateDisasterCardViewModel("blizzard", "Blizzard", 8, "Air", "Canada");
 
-            var calculationResult = new CalculateRescueTargetResponseDto
-            {
-                TargetNumber = 42,
-                TotalBonus = 5,
-                AppliedDisasterBonuses = new List<AppliedDisasterBonusDto>
-                {
-                    new AppliedDisasterBonusDto
-                    {
-                        BonusKey = "extra-points",
-                        BonusValue = 5,
-                        SourceType = "DisasterCard"
-                    }
-                }
-            };
+            var calculationResult = new CalculateRescueTargetResponseViewModel(
+                TargetNumber: 42,
+                TotalBonus: 5,
+                AppliedDisasterBonuses:
+                [
+                    new(
+                        SourceType: "Disaster",
+                        DisplayName: "extra-points",
+                        BonusAmount: 3)
+                ]
+            );
 
             var cut = Render<DisasterCardDetails>(parameters => parameters
                 .Add(p => p.Card, disasterCard)

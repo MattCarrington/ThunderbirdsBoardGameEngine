@@ -26,7 +26,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Components
         public IReadOnlySet<string> SelectedEventCards { get; set; } = new HashSet<string>();
 
         [Parameter]
-        public CalculateRescueTargetResponseDto? CalculationResult { get; set; }
+        public CalculateRescueTargetResponseViewModel? CalculationResult { get; set; }
 
         [Parameter]
         public bool CalculationFailed { get; set; }

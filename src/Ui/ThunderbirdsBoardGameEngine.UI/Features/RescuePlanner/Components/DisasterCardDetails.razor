@@ -62,8 +62,8 @@
                         {
                             <tr>
                                 <td>@bonus.SourceType</td>
-                                <td>@bonus.BonusKey</td>
-                                <td>@bonus.BonusValue > 0 ? $"+{bonus.BonusValue}" : bonus.BonusValue.ToString()</td>
+                                <td>@bonus.DisplayName</td>
+                                <td>@(bonus.BonusAmount > 0 ? $"+{bonus.BonusAmount}" : bonus.BonusAmount.ToString())</td>
                             </tr>
                         }
                     </tbody>

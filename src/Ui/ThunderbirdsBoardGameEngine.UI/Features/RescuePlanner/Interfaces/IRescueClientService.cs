@@ -5,7 +5,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Interfaces
 {
     public interface IRescueClientService
     {
-        Task<CalculateRescueTargetResponseDto?> CalculateRescueTargetAsync(
+        Task<CalculateRescueTargetResponseViewModel?> CalculateRescueTargetAsync(
             string disasterCardCode,
             IReadOnlyCollection<string> presentBonusKeys,
             string performingCharacterKey,

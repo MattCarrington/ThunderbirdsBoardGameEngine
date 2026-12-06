@@ -36,7 +36,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner
         private readonly HashSet<string> _selectedFabCardKeys = [];
         private readonly HashSet<string> _selectedEventCardKeys = [];
 
-        private CalculateRescueTargetResponseDto? _calculationResult;
+        private CalculateRescueTargetResponseViewModel? _calculationResult;
         private bool _calculationFailed;
         private bool _isCalculating;
 
