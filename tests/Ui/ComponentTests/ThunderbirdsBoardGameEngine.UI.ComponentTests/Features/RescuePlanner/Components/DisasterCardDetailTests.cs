@@ -193,6 +193,56 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
             Assert.NotEmpty(failedMessageElements);
         }
 
+        [Fact]
+        public void RendersBonusTableWhenBonusesPresentInCalculationResult()
+        {
+            // Arrange
+            var disasterCard = CreateDisasterCardViewModel("blizzard", "Blizzard", 8, "Air", "Canada");
+
+            var calculationResult = new CalculateRescueTargetResponseViewModel(
+                TargetNumber: 42,
+                TotalBonus: 5,
+                AppliedDisasterBonuses:
+                [
+                    new(
+                        SourceType: "Disaster",
+                        DisplayName: "extra-points",
+                        BonusAmount: 3)
+                ]
+            );
+
+            var cut = Render<DisasterCardDetails>(parameters => parameters
+                .Add(p => p.Card, disasterCard)
+                .Add(p => p.CalculationResult, calculationResult));
+
+            // Act
+            var bonusTableElements = cut.FindAll("[data-testid='bonus-table']");
+
+            // Assert
+            Assert.NotEmpty(bonusTableElements);
+        }
+
+        [Fact]
+        public void DoesNotRenderBonusTableWhenNoBonusesInCalculationResult()
+        {
+            // Arrange
+            var disasterCard = CreateDisasterCardViewModel("blizzard", "Blizzard", 8, "Air", "Canada");
+            var calculationResult = new CalculateRescueTargetResponseViewModel(
+                TargetNumber: 42,
+                TotalBonus: 5,
+                AppliedDisasterBonuses: []
+            );
+            var cut = Render<DisasterCardDetails>(parameters => parameters
+                .Add(p => p.Card, disasterCard)
+                .Add(p => p.CalculationResult, calculationResult));
+
+            // Act
+            var bonusTableElements = cut.FindAll("[data-testid='bonus-table']");
+
+            // Assert
+            Assert.Empty(bonusTableElements);
+        }
+
         private static DisasterCardViewModel CreateDisasterCardViewModel(string code, string displayName, int difficultyNumber, string rescueType, string location)
         {
             return new DisasterCardViewModel(

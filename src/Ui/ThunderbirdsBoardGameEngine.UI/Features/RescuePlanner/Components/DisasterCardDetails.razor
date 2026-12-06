@@ -49,25 +49,34 @@
                     data-testid="rescue-calculation-result">
                 <p><strong>Target Number:</strong> @CalculationResult.TargetNumber</p>
                 <p><strong>Total Bonus:</strong> @CalculationResult.TotalBonus</p>
-                <table class="table table-sm">
-                    <thead>
-                        <tr>
-                            <th scope="col">Bonus Source</th>
-                            <th scope="col">Bonus Name</th>
-                            <th scope="col">Bonus Value</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var bonus in CalculationResult.AppliedDisasterBonuses)
-                        {
+                @if (CalculationResult.AppliedDisasterBonuses.Any())
+                {
+                    <p><strong>Applied Disaster Bonuses:</strong></p>
+
+                    <table class="table table-sm" data-testid="bonus-table">
+                        <thead>
                             <tr>
-                                <td>@bonus.SourceType</td>
-                                <td>@bonus.DisplayName</td>
-                                <td>@(bonus.BonusAmount > 0 ? $"+{bonus.BonusAmount}" : bonus.BonusAmount.ToString())</td>
+                                <th scope="col">Bonus Source</th>
+                                <th scope="col">Bonus Name</th>
+                                <th scope="col">Bonus Value</th>
                             </tr>
-                        }
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @foreach (var bonus in CalculationResult.AppliedDisasterBonuses)
+                            {
+                                <tr>
+                                    <td>@bonus.SourceType</td>
+                                    <td>@bonus.DisplayName</td>
+                                    <td>@(bonus.BonusAmount > 0 ? $"+{bonus.BonusAmount}" : bonus.BonusAmount.ToString())</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p><strong>No disaster bonuses applied.</strong></p>
+                }
             </div>
         }
 
