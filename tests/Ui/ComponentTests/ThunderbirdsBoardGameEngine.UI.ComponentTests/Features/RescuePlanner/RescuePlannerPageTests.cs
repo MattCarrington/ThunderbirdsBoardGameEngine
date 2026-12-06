@@ -1,6 +1,5 @@
 ﻿using Bunit;
 using NSubstitute;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
 using ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Components;
