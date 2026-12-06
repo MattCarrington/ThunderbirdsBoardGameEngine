@@ -49,6 +49,25 @@
                     data-testid="rescue-calculation-result">
                 <p><strong>Target Number:</strong> @CalculationResult.TargetNumber</p>
                 <p><strong>Total Bonus:</strong> @CalculationResult.TotalBonus</p>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th scope="col">Bonus Source</th>
+                            <th scope="col">Bonus Name</th>
+                            <th scope="col">Bonus Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var bonus in CalculationResult.AppliedDisasterBonuses)
+                        {
+                            <tr>
+                                <td>@bonus.SourceType</td>
+                                <td>@bonus.BonusKey</td>
+                                <td>@bonus.BonusValue > 0 ? $"+{bonus.BonusValue}" : bonus.BonusValue.ToString()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
             </div>
         }
 
