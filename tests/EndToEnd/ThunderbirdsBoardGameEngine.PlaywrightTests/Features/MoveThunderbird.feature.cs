@@ -155,16 +155,16 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
                             "Character Code"});
-                table2.AddRow(new string[] {
+                table1.AddRow(new string[] {
                             "gordon"});
-                table2.AddRow(new string[] {
+                table1.AddRow(new string[] {
                             "virgil"});
-                table2.AddRow(new string[] {
+                table1.AddRow(new string[] {
                             "scott"});
 #line 8
-    await testRunner.GivenAsync("a game has been created with the following characters:", ((string)(null)), table2, "Given ");
+    await testRunner.GivenAsync("a game has been created with the following characters:", ((string)(null)), table1, "Given ");
 #line hidden
 #line 13
     await testRunner.AndAsync("the player has opened its dashboard", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -200,16 +200,16 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             else
             {
                 await this.ScenarioStartAsync();
-                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
                             "Character Code"});
-                table3.AddRow(new string[] {
+                table2.AddRow(new string[] {
                             "gordon"});
-                table3.AddRow(new string[] {
+                table2.AddRow(new string[] {
                             "virgil"});
-                table3.AddRow(new string[] {
+                table2.AddRow(new string[] {
                             "scott"});
 #line 18
-    await testRunner.GivenAsync("a game has been created with the following characters:", ((string)(null)), table3, "Given ");
+    await testRunner.GivenAsync("a game has been created with the following characters:", ((string)(null)), table2, "Given ");
 #line hidden
 #line 23
     await testRunner.AndAsync("the player has opened its dashboard", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
