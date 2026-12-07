@@ -1,6 +1,8 @@
 ﻿Feature: RescuePlanner
 
-A short summary of the feature
+	As a player, 
+	I want to browse disaster cards by rescue type 
+	so that I can plan a rescue from the selected card.
 
 Scenario: Selecting a card shows its details
 	Given I navigate to the rescue planner page
