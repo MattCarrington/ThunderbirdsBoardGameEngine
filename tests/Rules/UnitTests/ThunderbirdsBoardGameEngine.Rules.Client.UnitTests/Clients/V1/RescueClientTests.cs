@@ -84,7 +84,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
             Assert.Equal(apiResult.Data.TargetNumber, result.Data.TargetNumber);
             Assert.Equal(apiResult.Data.TotalBonus, result.Data.TotalBonus);
             Assert.Empty(result.Data.AppliedDisasterBonuses);
-            Assert.Equal(apiResult.Data.Probability, result.Data.Probability);
+            Assert.Equal(apiResult.Data.SuccessProbability, result.Data.SuccessProbability);
         }
 
         [Theory]
@@ -310,7 +310,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
                 AppliedDisasterBonuses = Array.Empty<AppliedDisasterBonusDto>(),
                 TargetNumber = 5,
                 TotalBonus = 0,
-                Probability = 0.654321
+                SuccessProbability = 0.654321
             };
 
             return ApiResult<CalculateRescueTargetResponseDto>.SuccessResult(responseDto, HttpStatusCode.OK);

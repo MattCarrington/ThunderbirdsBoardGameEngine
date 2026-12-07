@@ -508,7 +508,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner
                         DisplayName: "extra-points",
                         BonusAmount: 3)
                 ],
-                Probability: 0.2019);
+                SuccessProbability: 0.2019);
         }
 
         private static IReadOnlyList<DisasterCardViewModel> CreateDisasterCards()

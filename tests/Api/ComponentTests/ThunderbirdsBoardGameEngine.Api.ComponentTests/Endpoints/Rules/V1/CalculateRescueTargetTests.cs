@@ -52,7 +52,7 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.Rules.V1
             Assert.NotNull(target);
             Assert.Equal(4, target.TargetNumber);
             Assert.Equal(4, target.TotalBonus);
-            Assert.Equal(26.0 / 36, target.Probability);
+            Assert.Equal(26.0 / 36, target.SuccessProbability);
 
             var expectedBonuses = new[]
             {
@@ -104,7 +104,7 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.Rules.V1
             Assert.Equal(8, target.TargetNumber);
             Assert.Equal(0, target.TotalBonus);
             Assert.Empty(target.AppliedDisasterBonuses);
-            Assert.Equal(6.0 / 36, target.Probability);
+            Assert.Equal(6.0 / 36, target.SuccessProbability);
         }
 
         [Fact]

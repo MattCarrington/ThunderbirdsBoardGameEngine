@@ -27,7 +27,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
                 TargetNumber = 10,
                 TotalBonus = 5,
                 AppliedDisasterBonuses = [],
-                Probability = 0.54321
+                SuccessProbability = 0.54321
             };
 
             var apiResult = ApiResult<CalculateRescueTargetResponseDto>.SuccessResult(response, HttpStatusCode.OK);

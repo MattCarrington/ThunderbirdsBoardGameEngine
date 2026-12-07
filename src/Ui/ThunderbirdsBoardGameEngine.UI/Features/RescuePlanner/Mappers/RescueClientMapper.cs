@@ -29,7 +29,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers
                 TargetNumber: responseDto.TargetNumber,
                 TotalBonus: responseDto.TotalBonus,
                 AppliedDisasterBonuses: responseDto.AppliedDisasterBonuses.Select(MapAppliedDisasterBonus).ToList(),
-                Probability: responseDto.Probability);
+                SuccessProbability: responseDto.SuccessProbability);
         }
 
         private AppliedDisasterBonusViewModel MapAppliedDisasterBonus(AppliedDisasterBonusDto appliedDisasterBonus)

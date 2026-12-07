@@ -147,7 +147,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
                         DisplayName: "extra-points",
                         BonusAmount: 3)
                 ],
-                Probability: .2017);
+                SuccessProbability: .2017);
 
             var cut = Render<DisasterCardDetails>(parameters => parameters
                 .Add(p => p.Card, disasterCard)
@@ -209,7 +209,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
                         DisplayName: "extra-points",
                         BonusAmount: 3)
                 ],
-                Probability: 0.818);
+                SuccessProbability: 0.818);
 
             var cut = Render<DisasterCardDetails>(parameters => parameters
                 .Add(p => p.Card, disasterCard)
@@ -231,7 +231,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
                 TargetNumber: 42,
                 TotalBonus: 5,
                 AppliedDisasterBonuses: [],
-                Probability: 0.2017);
+                SuccessProbability: 0.2017);
             var cut = Render<DisasterCardDetails>(parameters => parameters
                 .Add(p => p.Card, disasterCard)
                 .Add(p => p.CalculationResult, calculationResult));

@@ -46,7 +46,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Application.Rescue.CalculateRescueTa
                     TargetNumber: calculatedTarget.TargetRoll,
                     TotalBonus: calculatedTarget.TotalBonus,
                     AppliedBonuses: calculatedTarget.AppliedModifiers,
-                    Probability: _probabilityCalculator.CalculateProbability(calculatedTarget.TargetRoll))
+                    SuccessProbability: _probabilityCalculator.CalculateProbability(calculatedTarget.TargetRoll))
             );
         }
     }

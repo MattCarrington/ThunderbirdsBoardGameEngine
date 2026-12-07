@@ -49,7 +49,7 @@
                     data-testid="rescue-calculation-result">
                 <p><strong>Target Number:</strong> @CalculationResult.TargetNumber</p>
                 <p><strong>Total Bonus:</strong> @CalculationResult.TotalBonus</p>
-                <p><strong>Probability:</strong> @CalculationResult.Probability.ToString("0.###%")</p>
+                <p><strong>Success Probability:</strong> @CalculationResult.SuccessProbability.ToString("0.###%")</p>
                 @if (CalculationResult.AppliedDisasterBonuses.Any())
                 {
                     <p><strong>Applied Rescue Modifiers:</strong></p>

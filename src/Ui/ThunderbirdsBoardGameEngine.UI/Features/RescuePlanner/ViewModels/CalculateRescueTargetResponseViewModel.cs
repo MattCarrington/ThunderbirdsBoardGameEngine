@@ -4,5 +4,5 @@
         int TargetNumber,
         int TotalBonus,
         IReadOnlyCollection<AppliedDisasterBonusViewModel> AppliedDisasterBonuses,
-        double Probability);
+        double SuccessProbability);
 }

@@ -47,7 +47,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.ComponentTests.Clients.V1
                 AppliedDisasterBonuses = Array.Empty<AppliedDisasterBonusDto>(),
                 TargetNumber = 7,
                 TotalBonus = 4,
-                Probability = 0.1843
+                SuccessProbability = 0.1843
             };
 
             _host.RescueStub().RegisterCalculateRescueTargetSuccess(dto);

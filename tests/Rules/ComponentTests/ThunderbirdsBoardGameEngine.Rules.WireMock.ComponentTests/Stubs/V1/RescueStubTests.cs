@@ -332,7 +332,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.WireMock.ComponentTests.Stubs.V1
                         SourceType = "disaster-card"
                     }
                 ],
-                Probability = 0.654
+                SuccessProbability = 0.654
             };
         }
 

@@ -6,5 +6,5 @@ namespace ThunderbirdsBoardGameEngine.Rules.Application.Rescue.CalculateRescueTa
         int TargetNumber,
         int TotalBonus,
         IReadOnlyCollection<AppliedRescueModifier> AppliedBonuses,
-        double Probability);
+        double SuccessProbability);
 }

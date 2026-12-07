@@ -26,7 +26,7 @@ namespace ThunderbirdsBoardGameEngine.Api.Mappers.Rules.V1
                 TargetNumber = response.TargetNumber,
                 TotalBonus = response.TotalBonus,
                 AppliedDisasterBonuses = response.AppliedBonuses.Select(b => b.ToDto()).ToList(),
-                Probability = response.Probability
+                SuccessProbability = response.SuccessProbability
             };
         }
 
