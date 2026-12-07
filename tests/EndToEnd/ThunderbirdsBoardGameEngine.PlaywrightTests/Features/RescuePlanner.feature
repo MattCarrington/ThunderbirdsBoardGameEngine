@@ -1,7 +1,11 @@
-﻿Feature: CalculateRescueBonus
+﻿Feature: RescuePlanner
 
-	The rescue target is calculated based on the selected disaster
-	and the player’s selected inputs.
+A short summary of the feature
+
+Scenario: Selecting a card shows its details
+	Given I navigate to the rescue planner page
+	When I select the disaster card "City of Fire"
+    Then the selected card details are displayed
 
 Scenario: Player can calculate a rescue target
 	Given the disaster "Terror in New York City" is selected

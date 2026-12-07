@@ -5,7 +5,7 @@ using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Pages
 {
-    public class DisasterCardsPage
+    public class RescuePlannerPage
     {
         private readonly UiContext _ui;
         private readonly TestSettings _settings;
@@ -18,7 +18,7 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Pages
 
         private ILocator CardTitle => DetailsContainer.Locator("h4");
 
-        public DisasterCardsPage(UiContext uiContext, TestSettings settings)
+        public RescuePlannerPage(UiContext uiContext, TestSettings settings)
         {
             _ui = uiContext ?? throw new ArgumentNullException(nameof(uiContext));
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
@@ -26,14 +26,17 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Pages
 
         public async Task GotoAsync()
         {
-            await Page.GotoAsync($"{_settings.BaseUrl}/disasterCards");
+            await Page.GotoAsync($"{_settings.BaseUrl}/planner/rescue");
             await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-            await Page.WaitForSelectorAsync("h4:text-is('Select a Disaster Card')");
+            await Page.WaitForSelectorAsync("h1:text-is('Rescue Planner')");
         }
 
         public async Task SelectCardAsync(string cardName)
         {
-            await DisasterCardDropdown.SelectOptionAsync(new SelectOptionValue { Label = cardName });
+            var cardButton = Page.GetByRole(AriaRole.List, new() { Name = "Disaster cards", Exact = true })
+                .GetByRole(AriaRole.Button, new() { Name = cardName, Exact = true });
+
+            await cardButton.ClickAsync();
         }
 
         public async Task SelectCharacterAsync(string characterName)
