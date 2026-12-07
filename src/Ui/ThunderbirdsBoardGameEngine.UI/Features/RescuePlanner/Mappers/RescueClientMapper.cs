@@ -28,8 +28,8 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers
             return new CalculateRescueTargetResponseViewModel(
                 TargetNumber: responseDto.TargetNumber,
                 TotalBonus: responseDto.TotalBonus,
-                AppliedDisasterBonuses: responseDto.AppliedDisasterBonuses.Select(MapAppliedDisasterBonus).ToList()
-            );
+                AppliedDisasterBonuses: responseDto.AppliedDisasterBonuses.Select(MapAppliedDisasterBonus).ToList(),
+                Probability: responseDto.Probability);
         }
 
         private AppliedDisasterBonusViewModel MapAppliedDisasterBonus(AppliedDisasterBonusDto appliedDisasterBonus)

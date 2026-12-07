@@ -31,6 +31,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
             Assert.Equal(10, result.TargetNumber);
             Assert.Equal(5, result.TotalBonus);
             Assert.Empty(result.AppliedDisasterBonuses);
+            Assert.Equal(0.2026, result.Probability);
         }
 
         [Fact]
@@ -58,6 +59,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
             Assert.Equal(15, result.TargetNumber);
             Assert.Equal(8, result.TotalBonus);
             Assert.Equal(2, result.AppliedDisasterBonuses.Count);
+            Assert.Equal(0.99999, result.Probability);
 
             var bonus1 = result.AppliedDisasterBonuses.ToList()[0];
             Assert.Equal("Disaster Card", bonus1.SourceType);
@@ -93,6 +95,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
             // Assert
             Assert.Equal(20, result.TargetNumber);
             Assert.Equal(10, result.TotalBonus);
+            Assert.Equal(0.5555, result.Probability);
 
             var bonus = Assert.Single(result.AppliedDisasterBonuses);
             Assert.Equal("Character Ability", bonus.SourceType);
@@ -123,6 +126,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
             // Assert
             Assert.Equal(25, result.TargetNumber);
             Assert.Equal(15, result.TotalBonus);
+            Assert.Equal(0.3333, result.Probability);
 
             var bonus = Assert.Single(result.AppliedDisasterBonuses);
             Assert.Equal("F.A.B. Card", bonus.SourceType);
@@ -153,6 +157,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
             // Assert
             Assert.Equal(30, result.TargetNumber);
             Assert.Equal(20, result.TotalBonus);
+            Assert.Equal(0.1234567, result.Probability);
 
             var bonus = Assert.Single(result.AppliedDisasterBonuses);
             Assert.Equal("Event Card", bonus.SourceType);
