@@ -1,10 +1,8 @@
-﻿using ThunderbirdsBoardGameEngine.Api.Exceptions;
-using ThunderbirdsBoardGameEngine.Api.Mappers.Rules.V1;
+﻿using ThunderbirdsBoardGameEngine.Api.Mappers.Rules.V1;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.Rules.Application.Rescue.CalculateRescueTarget;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
 using ThunderbirdsBoardGameEngine.Rules.Domain.Rescue.Modifiers;
-using ThunderbirdsBoardGameEngine.TestUtils.xUnit.ClassData;
 using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
@@ -146,6 +144,7 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
             Assert.Equal(response.TargetNumber, result.TargetNumber);
             Assert.Equal(response.TotalBonus, result.TotalBonus);
             Assert.Equal(response.AppliedBonuses.Count, result.AppliedDisasterBonuses.Count);
+            Assert.Equal(response.Probability, result.Probability);
 
             var expectedBonus = new List<AppliedDisasterBonusDto>
             {
@@ -182,6 +181,7 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
             // Assert
             Assert.Equal(response.TargetNumber, result.TargetNumber);
             Assert.Equal(response.TotalBonus, result.TotalBonus);
+            Assert.Equal(response.Probability, result.Probability);
 
             var bonus = Assert.Single(result.AppliedDisasterBonuses);
             Assert.Equal("alan", bonus.BonusKey);
@@ -214,6 +214,7 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
             // Assert
             Assert.Equal(response.TargetNumber, result.TargetNumber);
             Assert.Equal(response.TotalBonus, result.TotalBonus);
+            Assert.Equal(response.Probability, result.Probability);
 
             var bonus = Assert.Single(result.AppliedDisasterBonuses);
             Assert.Equal("fab1", bonus.BonusKey);
@@ -246,6 +247,7 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
             // Assert
             Assert.Equal(response.TargetNumber, result.TargetNumber);
             Assert.Equal(response.TotalBonus, result.TotalBonus);
+            Assert.Equal(response.Probability, result.Probability);
 
             var bonus = Assert.Single(result.AppliedDisasterBonuses);
             Assert.Equal("event1", bonus.BonusKey);

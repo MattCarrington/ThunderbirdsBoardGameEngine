@@ -1,10 +1,8 @@
 ﻿using NSubstitute;
 using System.Net;
 using ThunderbirdsBoardGameEngine.Client.Core;
-using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.Rules.Client.Clients.V1;
 using ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Helpers;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.AccessibleLocations.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.DetermineFabCardBonus.V1;
 using ThunderbirdsBoardGameEngine.TestUtils.Stubs;
@@ -86,6 +84,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
             Assert.Equal(apiResult.Data.TargetNumber, result.Data.TargetNumber);
             Assert.Equal(apiResult.Data.TotalBonus, result.Data.TotalBonus);
             Assert.Empty(result.Data.AppliedDisasterBonuses);
+            Assert.Equal(apiResult.Data.Probability, result.Data.Probability);
         }
 
         [Theory]
@@ -310,7 +309,8 @@ namespace ThunderbirdsBoardGameEngine.Rules.Client.UnitTests.Clients.V1
             {
                 AppliedDisasterBonuses = Array.Empty<AppliedDisasterBonusDto>(),
                 TargetNumber = 5,
-                TotalBonus = 0
+                TotalBonus = 0,
+                Probability = 0.654321
             };
 
             return ApiResult<CalculateRescueTargetResponseDto>.SuccessResult(responseDto, HttpStatusCode.OK);

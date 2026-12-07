@@ -18,7 +18,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
             {
                 TargetNumber = 10,
                 TotalBonus = 5,
-                AppliedDisasterBonuses = []
+                AppliedDisasterBonuses = [],
+                Probability = 0.2026
             };
 
             var mapper = CreateMapper();
@@ -44,7 +45,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
                 [
                     new() { SourceType = "disaster-card", BonusKey = "bonus-1", BonusValue = 3 },
                     new() { SourceType = "disaster-card", BonusKey = "bonus-2", BonusValue = 5 }
-                ]
+                ],
+                Probability = 0.99999
             };
 
             var mapper = CreateMapper();
@@ -79,7 +81,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
                 AppliedDisasterBonuses =
                 [
                     new() { SourceType = "character-ability", BonusKey = "char-bonus", BonusValue = 10 }
-                ]
+                ],
+                Probability = 0.5555
             };
 
             var mapper = CreateMapper();
@@ -108,7 +111,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
                 AppliedDisasterBonuses =
                 [
                     new() { SourceType = "fab-card", BonusKey = "fab-bonus", BonusValue = 15 }
-                ]
+                ],
+                Probability = 0.3333
             };
 
             var mapper = CreateMapper();
@@ -137,7 +141,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
                 AppliedDisasterBonuses =
                 [
                     new() { SourceType = "event-card", BonusKey = "event-bonus", BonusValue = 20 }
-                ]
+                ],
+                Probability = 0.1234567
             };
 
             var mapper = CreateMapper();
@@ -166,7 +171,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
                 AppliedDisasterBonuses =
                 [
                     new() { SourceType = "unknown-source", BonusKey = "unknown-bonus", BonusValue = 25 }
-                ]
+                ],
+                Probability = 0.987654321
             };
 
             var mapper = CreateMapper();

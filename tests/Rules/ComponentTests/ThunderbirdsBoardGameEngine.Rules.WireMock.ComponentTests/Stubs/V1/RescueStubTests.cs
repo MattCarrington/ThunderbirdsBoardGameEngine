@@ -331,7 +331,8 @@ namespace ThunderbirdsBoardGameEngine.Rules.WireMock.ComponentTests.Stubs.V1
                         BonusValue = 1,
                         SourceType = "disaster-card"
                     }
-                ]
+                ],
+                Probability = 0.654
             };
         }
 

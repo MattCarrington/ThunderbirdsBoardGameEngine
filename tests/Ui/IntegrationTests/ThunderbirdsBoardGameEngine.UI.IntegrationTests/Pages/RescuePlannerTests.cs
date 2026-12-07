@@ -51,7 +51,8 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
             {
                 TargetNumber = 10,
                 TotalBonus = 5,
-                AppliedDisasterBonuses = []
+                AppliedDisasterBonuses = [],
+                Probability = 0.7122026
             };
 
             _host.RescueStub().RegisterCalculateRescueTargetSuccess(rescueResult);
