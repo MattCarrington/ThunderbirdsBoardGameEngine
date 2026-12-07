@@ -9,7 +9,7 @@ using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.Rules.V1
 {
-    public class RescueEndpointsTests : IClassFixture<ApiComponentWebApplicationFactory>
+    public class CalculateRescueTargetTests : IClassFixture<ApiComponentWebApplicationFactory>
     {
         private readonly HttpClient _client;
 
@@ -21,14 +21,14 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.Rules.V1
         private static readonly CalculateRescueTargetRequestDto _requestDto = new()
         {
             PresentDisasterBonusKeys =
-                [
-                    "mobile-crane",
-                    "domo"
-                ],
+            [
+                "mobile-crane",
+                "domo"
+            ],
             PerformingCharacterKey = "gordon"
         };
 
-        public RescueEndpointsTests(ApiComponentWebApplicationFactory factory)
+        public CalculateRescueTargetTests(ApiComponentWebApplicationFactory factory)
         {
             _client = factory.CreateClient();
         }
