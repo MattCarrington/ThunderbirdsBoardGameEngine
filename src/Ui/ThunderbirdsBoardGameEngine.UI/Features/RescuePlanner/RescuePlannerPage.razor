@@ -13,15 +13,15 @@
 else
 {
     <div class="row g-3 rescue-planner" data-rescue-type="@_selectedCard.RescueType">
-        <div class="col-md-4">            
-               <ReferenceCardSelector 
+        <div class="col-md-4">
+               <ReferenceCardSelector
                    Cards="_tiles"
                    SelectedCardCode="@_selectedCardCode"
                    SelectedCardCodeChanged="OnDisasterCardChanged"
                    Label="Disaster cards" />
         </div>
         <div class="col-md-8">
-            <DisasterCardDetails 
+            <DisasterCardDetails
                 Card="_selectedCard"
                 Characters="_characters"
                 SelectedBonusKeys="_selectedBonusKeys"
@@ -38,7 +38,7 @@ else
                 FabCardBonus="_fabCardBonus"
                 EventCardModifiers="_eventCardModifiers"
                 FabCardsChanged="OnFabCardChanged"
-                EventCardsChanged="OnEventCardChanged" />        
-        </div>        
+                EventCardsChanged="OnEventCardChanged" />
+        </div>
     </div>
 }

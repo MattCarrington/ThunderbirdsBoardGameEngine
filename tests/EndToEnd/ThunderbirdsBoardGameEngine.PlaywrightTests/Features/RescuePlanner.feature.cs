@@ -26,8 +26,8 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Features
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features", "RescuePlanner", "\tAs a player, \r\n\tI want to browse disaster cards by rescue type \r\n\tso that I can " +
-                "plan a rescue from the selected card.", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features", "RescuePlanner", "\tAs a player,\r\n\tI want to browse disaster cards by rescue type\r\n\tso that I can pl" +
+                "an a rescue from the selected card.", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
 #line 1 "RescuePlanner.feature"
 #line hidden
