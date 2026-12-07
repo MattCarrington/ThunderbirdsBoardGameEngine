@@ -136,8 +136,8 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
                         Value = 1,
                         SourceType = SourceType.DisasterCard
                     }
-                ]
-            );
+                ],
+                Probability: 0.2789999);
 
             // Act
             var result = response.ToDto();
@@ -173,8 +173,8 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
                         Value = 2,
                         SourceType = SourceType.CharacterAbility
                     }
-                ]
-            );
+                ],
+                Probability: 0.2789999);
 
             // Act
             var result = response.ToDto();
@@ -205,8 +205,8 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
                         Value = 2,
                         SourceType = SourceType.FabCard
                     }
-                ]
-            );
+                ],
+                Probability: 0.2789999);
 
             // Act
             var result = response.ToDto();
@@ -237,8 +237,8 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
                         Value = 2,
                         SourceType = SourceType.EventCard
                     }
-                ]
-            );
+                ],
+                Probability: 0.2789999);
 
             // Act
             var result = response.ToDto();

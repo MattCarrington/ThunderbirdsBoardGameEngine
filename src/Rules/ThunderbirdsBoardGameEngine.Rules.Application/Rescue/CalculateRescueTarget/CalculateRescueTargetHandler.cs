@@ -19,10 +19,12 @@ namespace ThunderbirdsBoardGameEngine.Rules.Application.Rescue.CalculateRescueTa
     public class CalculateRescueTargetHandler : IRequestHandler<CalculateRescueTargetQuery, CalculateRescueTargetResponse>
     {
         private readonly ICalculateRescueTargetResolutionService _rescueCalculationService;
+        private readonly ProbabilityCalculator _probabilityCalculator;
 
-        public CalculateRescueTargetHandler(ICalculateRescueTargetResolutionService rescueCalculationService)
+        public CalculateRescueTargetHandler(ICalculateRescueTargetResolutionService rescueCalculationService, ProbabilityCalculator probabilityCalculator)
         {
             _rescueCalculationService = rescueCalculationService ?? throw new ArgumentNullException(nameof(rescueCalculationService));
+            _probabilityCalculator = probabilityCalculator ?? throw new ArgumentNullException(nameof(probabilityCalculator));
         }
 
         public Task<CalculateRescueTargetResponse> Handle(CalculateRescueTargetQuery query, CancellationToken cancellationToken)
@@ -43,8 +45,8 @@ namespace ThunderbirdsBoardGameEngine.Rules.Application.Rescue.CalculateRescueTa
                 (
                     TargetNumber: calculatedTarget.TargetRoll,
                     TotalBonus: calculatedTarget.TotalBonus,
-                    AppliedBonuses: calculatedTarget.AppliedModifiers
-                )
+                    AppliedBonuses: calculatedTarget.AppliedModifiers,
+                    Probability: _probabilityCalculator.CalculateProbability(calculatedTarget.TargetRoll))
             );
         }
     }
