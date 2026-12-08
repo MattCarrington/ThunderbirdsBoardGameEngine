@@ -1,0 +1,44 @@
+﻿@page "/planner/rescue"
+@using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Components
+@using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components
+
+<PageTitle>Rescue Planner</PageTitle>
+
+<h1>Rescue Planner</h1>
+
+@if (_selectedCard is null)
+{
+    <p>No Disaster cards are available.</p>
+}
+else
+{
+    <div class="row g-3 rescue-planner" data-rescue-type="@_selectedCard.RescueType">
+        <div class="col-md-4">
+               <ReferenceCardSelector
+                   Cards="_tiles"
+                   SelectedCardCode="@_selectedCardCode"
+                   SelectedCardCodeChanged="OnDisasterCardChanged"
+                   Label="Disaster cards" />
+        </div>
+        <div class="col-md-8">
+            <DisasterCardDetails
+                Card="_selectedCard"
+                Characters="_characters"
+                SelectedBonusKeys="_selectedBonusKeys"
+                SelectedCharacterCode="_selectedCharacter"
+                SelectedFabCards="_selectedFabCardKeys"
+                SelectedEventCards="_selectedEventCardKeys"
+                BonusChanged="OnBonusToggled"
+                CalculationResult="_calculationResult"
+                CalculationFailed="_calculationFailed"
+                IsCalculationDisabled="IsCalculateDisabled"
+                CalculateClicked="CalculateRescueTarget"
+                SelectedCharacterCodeChanged="OnCharacterChanged"
+                FabCardModifiers="_fabCardModifiers"
+                FabCardBonus="_fabCardBonus"
+                EventCardModifiers="_eventCardModifiers"
+                FabCardsChanged="OnFabCardChanged"
+                EventCardsChanged="OnEventCardChanged" />
+        </div>
+    </div>
+}

@@ -1,0 +1,91 @@
+﻿@using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components;
+
+<div data-testid="details">
+    <div class="card shadow-sm p-3 rescue-details-card">
+        <h4>@Card.DisplayName</h4>
+        <div class="d-flex flex-wrap gap-3 mb-3">
+            <span><strong>Difficulty:</strong> @Card.DifficultyNumber</span>
+            <span><strong>Rescue Type:</strong> @Card.RescueType</span>
+            <span><strong>Location:</strong> @Card.Location</span>
+        </div>
+
+        <BonusConditionList BonusConditions="@Card.BonusConditions"
+                    SelectedBonusKeys="@SelectedBonusKeys"
+                    BonusChanged="BonusChanged" />
+
+        <RewardList Rewards="Card.Rewards" />
+
+        <CharacterSelector
+            Characters="@Characters"
+            SelectedCharacterCode="@SelectedCharacterCode"
+            SelectedCharacterCodeChanged="SelectedCharacterCodeChanged"
+            CharacterId="characterSelect"
+            CharacterTitle="Rescue Performer"/>
+
+        <div class="row g-3 pt-3">
+            <div class="col-12 col-lg-6 fab-card-section">
+                <FabCardList FabCards="@FabCardModifiers"
+                             FabCardBonus="@FabCardBonus"
+                             SelectedFabCards="@SelectedFabCards"
+                             FabCardChanged="FabCardsChanged" />
+            </div>
+            <div class="col-12 col-lg-6 event-card-section">
+                <EventCardList EventCards="@EventCardModifiers"
+                               SelectedEventCards="@SelectedEventCards"
+                               EventCardChanged="EventCardsChanged" />
+            </div>
+        </div>
+
+        <button class="btn btn-primary mt-3"
+                data-testid="calculate-button"
+        disabled="@IsCalculationDisabled"
+        @onclick="CalculateClicked">
+            Calculate Rescue Target
+        </button>
+
+        @if (CalculationResult is not null)
+        {
+            <div class="alert rescue-result mt-3"
+                    data-testid="rescue-calculation-result">
+                <p><strong>Target Number:</strong> @CalculationResult.TargetNumber</p>
+                <p><strong>Total Bonus:</strong> @CalculationResult.TotalBonus</p>
+                @if (CalculationResult.AppliedDisasterBonuses.Any())
+                {
+                    <p><strong>Applied Rescue Modifiers:</strong></p>
+
+                    <table class="table table-sm" data-testid="bonus-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Bonus Source</th>
+                                <th scope="col">Bonus Name</th>
+                                <th scope="col">Bonus Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var bonus in CalculationResult.AppliedDisasterBonuses)
+                            {
+                                <tr>
+                                    <td>@bonus.SourceType</td>
+                                    <td>@bonus.DisplayName</td>
+                                    <td>@(bonus.BonusAmount > 0 ? $"+{bonus.BonusAmount}" : bonus.BonusAmount.ToString())</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p><strong>No disaster bonuses applied.</strong></p>
+                }
+            </div>
+        }
+
+        @if (CalculationFailed)
+        {
+            <div class="alert alert-danger mt-3"
+                data-testid="rescue-calculation-error">
+                Unable to calculate rescue target.
+            </div>
+        }
+    </div>
+</div>

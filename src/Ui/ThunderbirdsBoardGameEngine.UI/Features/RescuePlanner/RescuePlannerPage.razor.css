@@ -1,0 +1,26 @@
+.rescue-planner[data-rescue-type="Air"] {
+    --rescue-accent: var(--game-blue);
+}
+
+.rescue-planner[data-rescue-type="Land"] {
+    --rescue-accent: var(--game-green);
+}
+
+.rescue-planner[data-rescue-type="Sea"] {
+    --rescue-accent: var(--game-yellow);
+}
+
+.rescue-planner[data-rescue-type="Space"] {
+    --rescue-accent: var(--game-orange);
+}
+
+.rescue-planner ::deep .list-group-item.active {
+    color: var(--brand-navy);
+    background-color: color-mix(in srgb, var(--rescue-accent, var(--game-grey)) 20%, white);
+    border-color: var(--rescue-accent, var(--game-grey));
+    font-weight: 600;
+}
+
+.rescue-planner ::deep .rescue-details-card {
+    border-block-start: 0.25rem solid var(--rescue-accent, var(--game-grey));
+}

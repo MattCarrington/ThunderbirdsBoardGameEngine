@@ -13,10 +13,18 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.ReferenceLibrary
 
         private ReferenceCardViewModel? _selectedCard;
 
+        private IReadOnlyList<SelectionOptionViewModel> _tiles = Array.Empty<SelectionOptionViewModel>();
+
         protected override void OnInitialized()
         {
             _cards = EventCardService.GetAll();
             _selectedCard = _cards.FirstOrDefault();
+            _tiles = _cards.Select(c => new SelectionOptionViewModel(c.Code, c.DisplayName)).ToList();
+        }
+
+        private void OnCardSelected(string code)
+        {
+            _selectedCard = _cards.First(card => card.Code == code);
         }
     }
 }

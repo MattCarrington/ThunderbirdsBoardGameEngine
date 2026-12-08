@@ -1,0 +1,19 @@
+.fab-card-section {
+    --section-accent: var(--game-pink);
+}
+
+.event-card-section {
+    --section-accent: var(--game-purple);
+}
+
+.fab-card-section ::deep h5,
+.event-card-section ::deep h5 {
+    border-inline-start: 0.25rem solid var(--section-accent);
+    padding-inline-start: 0.5rem;
+}
+
+.rescue-result {
+    color: var(--brand-navy);
+    background-color: #FBF7ED;
+    border-color: var(--brand-gold);
+}

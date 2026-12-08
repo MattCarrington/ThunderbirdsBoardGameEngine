@@ -1,13 +1,13 @@
 ﻿<ul class="list-group" aria-label="@Label">
     @foreach (var card in Cards)
     {
-        var isSelected = card.Code == SelectedCard?.Code;
+        var isSelected = card.Key == SelectedCardCode;
 
-        <li class="list-group-item p-0 border-0" @key="card.Code">
+        <li class="list-group-item p-0 border-0" @key="card.Key">
             <button type="button"
                     class="list-group-item list-group-item-action text-start @(isSelected ? "active" : null)"
                     aria-pressed="@(isSelected ? "true" : "false")"
-                    @onclick="() => SelectedCardChanged.InvokeAsync(card)">
+                    @onclick="() => SelectedCardCodeChanged.InvokeAsync(card.Key)">
                 @card.DisplayName
             </button>
         </li>
