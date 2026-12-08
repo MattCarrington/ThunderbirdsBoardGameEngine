@@ -106,14 +106,14 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Mappers
             var disaster = CreateDisasterDefinition(
                 bonuses:
                 [
-                ReferenceDefinitionFactory.DisasterBonus(
-                    key: new DisasterBonusKey("bonus1"),
-                    value: 2,
-                    location: new LocationCode("geo-stationary-orbit"))
+                    ReferenceDefinitionFactory.DisasterBonus(
+                        key: new DisasterBonusKey("bonus1"),
+                        value: 2,
+                        location: new LocationCode("geo-stationary-orbit"))
                 ],
                 rewards:
                 [
-                ReferenceDefinitionFactory.PlayerChoice()
+                    ReferenceDefinitionFactory.PlayerChoice()
                 ]
             );
 
