@@ -80,6 +80,5 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.StepDefinitions
         {
             await _page.AssertRescueResultDisplayedAsync();
         }
-
     }
 }
