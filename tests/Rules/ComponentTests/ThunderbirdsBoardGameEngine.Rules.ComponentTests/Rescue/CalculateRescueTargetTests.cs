@@ -36,6 +36,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             Assert.Equal(11, result.TargetNumber);
             Assert.Equal(0, result.TotalBonus);
             Assert.Empty(result.AppliedBonuses);
+            Assert.Equal(0, result.SuccessProbability);
         }
 
         [Fact]
@@ -66,6 +67,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             Assert.Equal(2, result.AppliedBonuses.Count);
             Assert.Contains(result.AppliedBonuses, b => b.Key == "scott" && b.Value == 2);
             Assert.Contains(result.AppliedBonuses, b => b.Key == "transmitter-truck" && b.Value == 3);
+            Assert.Equal(15.0 / 36, result.SuccessProbability);
         }
 
         [Fact]
@@ -93,6 +95,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             var modifier = Assert.Single(result.AppliedBonuses);
             Assert.Equal("virgil", modifier.Key);
             Assert.Equal(2, modifier.Value);
+            Assert.Equal(3.0 / 36, result.SuccessProbability);
         }
 
         [Fact]
@@ -119,6 +122,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             // Assert
             Assert.Equal(8, result.TargetNumber);
             Assert.Equal(3, result.TotalBonus);
+            Assert.Equal(6.0 / 36, result.SuccessProbability);
 
             var modifier = Assert.Single(result.AppliedBonuses);
             Assert.Equal("underwater-sealing-unit", modifier.Key);
@@ -150,6 +154,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             // Assert
             Assert.Equal(13, result.TargetNumber);
             Assert.Equal(-2, result.TotalBonus);
+            Assert.Equal(0, result.SuccessProbability);
 
             var modifier = Assert.Single(result.AppliedBonuses);
             Assert.Equal("the-hood-interferes", modifier.Key);
@@ -190,6 +195,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             Assert.Equal(0, result.TargetNumber);
             Assert.Equal(11, result.TotalBonus);
             Assert.Equal(6, result.AppliedBonuses.Count);
+            Assert.Equal(1, result.SuccessProbability);
             Assert.Contains(result.AppliedBonuses, b => b.Key == "thunderbird-4" && b.Value == 2);
             Assert.Contains(result.AppliedBonuses, b => b.Key == "virgil" && b.Value == 2);
             Assert.Contains(result.AppliedBonuses, b => b.Key == "firefly" && b.Value == 3);
@@ -269,6 +275,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             Assert.Equal(11, result.TargetNumber);
             Assert.Equal(0, result.TotalBonus);
             Assert.Empty(result.AppliedBonuses);
+            Assert.Equal(0, result.SuccessProbability);
         }
 
         [Fact]
@@ -296,6 +303,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             Assert.Equal(8, result.TargetNumber);
             Assert.Equal(3, result.TotalBonus);
             Assert.Single(result.AppliedBonuses);
+            Assert.Equal(6.0 / 36, result.SuccessProbability);
         }
 
         [Fact]
@@ -323,6 +331,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             Assert.Equal(13, result.TargetNumber);
             Assert.Equal(-2, result.TotalBonus);
             Assert.Single(result.AppliedBonuses);
+            Assert.Equal(0, result.SuccessProbability);
         }
 
         [Fact]
@@ -350,6 +359,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.ComponentTests.Rescue
             Assert.Equal(11, result.TargetNumber);
             Assert.Equal(0, result.TotalBonus);
             Assert.Empty(result.AppliedBonuses);
+            Assert.Equal(0, result.SuccessProbability);
         }
 
         private static IMediator CreateMediator()
