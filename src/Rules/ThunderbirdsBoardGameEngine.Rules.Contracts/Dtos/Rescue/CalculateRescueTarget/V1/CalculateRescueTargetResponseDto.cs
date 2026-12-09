@@ -20,5 +20,11 @@
         /// Gets the collection of disaster bonuses that have been applied.
         /// </summary>
         public required IReadOnlyCollection<AppliedDisasterBonusDto> AppliedDisasterBonuses { get; init; }
+
+        /// <summary>
+        /// The probability of successfully rescuing the target.
+        /// </summary>
+        /// <remarks>Value is between 0.0 and 1.0, representing the likelihood of success. It is not expressed as a percentage.</remarks>
+        public required double SuccessProbability { get; init; }
     }
 }

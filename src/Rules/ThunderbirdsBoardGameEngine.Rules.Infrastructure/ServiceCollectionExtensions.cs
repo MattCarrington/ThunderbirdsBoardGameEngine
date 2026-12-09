@@ -72,6 +72,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Infrastructure
         private static void RegisterRescueServices(IServiceCollection services)
         {
             services.AddSingleton<RescueTargetCalculator>();
+            services.AddSingleton<ProbabilityCalculator>();
             services.AddSingleton<ICalculateRescueTargetResolutionService, CalculateRescueTargetResolutionService>();
 
             services.AddSingleton<IFabCardRescueModifierSourceRegistry, FabCardRescueModifierSourceRegistry>();

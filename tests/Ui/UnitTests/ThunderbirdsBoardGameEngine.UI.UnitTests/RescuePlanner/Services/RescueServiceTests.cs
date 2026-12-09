@@ -1,7 +1,6 @@
 ﻿using NSubstitute;
 using System.Net;
 using ThunderbirdsBoardGameEngine.Client.Core;
-using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
@@ -27,7 +26,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
             {
                 TargetNumber = 10,
                 TotalBonus = 5,
-                AppliedDisasterBonuses = []
+                AppliedDisasterBonuses = [],
+                SuccessProbability = 0.54321
             };
 
             var apiResult = ApiResult<CalculateRescueTargetResponseDto>.SuccessResult(response, HttpStatusCode.OK);

@@ -1,4 +1,5 @@
 ﻿using Bunit;
+using System.Globalization;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Components;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.ViewModels;
@@ -144,10 +145,10 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
                 [
                     new(
                         SourceType: "Disaster",
-                        DisplayName: "extra-points",
+                        DisplayName: "Extra Points",
                         BonusAmount: 3)
-                ]
-            );
+                ],
+                SuccessProbability: .2017);
 
             var cut = Render<DisasterCardDetails>(parameters => parameters
                 .Add(p => p.Card, disasterCard)
@@ -157,7 +158,42 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
             var result = cut.Find("[data-testid='rescue-calculation-result']");
 
             // Assert
-            Assert.Contains("42", result.InnerHtml);
+            var modifierRow = Assert.Single(result.QuerySelectorAll("[data-testid='bonus-table'] tbody tr"));
+            var cells = modifierRow.QuerySelectorAll("td").Select(cell => cell.TextContent.Trim()).ToArray();
+            Assert.Equal(new[] { "Disaster", "Extra Points", "+3" }, cells);
+        }
+
+        [Theory]
+        [InlineData(0.0, "0%")]
+        [InlineData(1.0, "100%")]
+        [InlineData(1.0 / 36, "2.778%")]
+        [InlineData(0.2017, "20.17%")]
+        public void DisplaysSuccessProbabilityAsFormattedPercentage(double probability, string expected)
+        {
+            var originalCulture = CultureInfo.CurrentCulture;
+
+            try
+            {
+                CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+                var disasterCard = CreateDisasterCardViewModel("blizzard", "Blizzard", 8, "Air", "Canada");
+                var calculationResult = new CalculateRescueTargetResponseViewModel(
+                    TargetNumber: 8,
+                    TotalBonus: 0,
+                    AppliedDisasterBonuses: [],
+                    SuccessProbability: probability);
+
+                var cut = Render<DisasterCardDetails>(parameters => parameters
+                    .Add(p => p.Card, disasterCard)
+                    .Add(p => p.CalculationResult, calculationResult));
+
+                var result = cut.Find("[data-testid='rescue-calculation-result']");
+                Assert.Contains(result.QuerySelectorAll("p"),
+                    paragraph => paragraph.TextContent.Trim() == $"Success Probability: {expected}");
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = originalCulture;
+            }
         }
 
         [Fact]
@@ -208,8 +244,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
                         SourceType: "Disaster",
                         DisplayName: "extra-points",
                         BonusAmount: 3)
-                ]
-            );
+                ],
+                SuccessProbability: 0.818);
 
             var cut = Render<DisasterCardDetails>(parameters => parameters
                 .Add(p => p.Card, disasterCard)
@@ -230,8 +266,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.RescuePlanner.C
             var calculationResult = new CalculateRescueTargetResponseViewModel(
                 TargetNumber: 42,
                 TotalBonus: 5,
-                AppliedDisasterBonuses: []
-            );
+                AppliedDisasterBonuses: [],
+                SuccessProbability: 0.2017);
             var cut = Render<DisasterCardDetails>(parameters => parameters
                 .Add(p => p.Card, disasterCard)
                 .Add(p => p.CalculationResult, calculationResult));
