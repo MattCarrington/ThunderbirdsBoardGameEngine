@@ -17,7 +17,6 @@ namespace ThunderbirdsBoardGameEngine.Rules.Domain.UnitTests.Rescue
         [InlineData(8, 6.0 / 36)]
         [InlineData(9, 3.0 / 36)]
         [InlineData(10, 1.0 / 36)]
-        [InlineData(11, 0)]
         public void CalculateProbability_WhenCalled_ReturnsExpectedResult(int input, double expected)
         {
             // Arrange
@@ -28,6 +27,21 @@ namespace ThunderbirdsBoardGameEngine.Rules.Domain.UnitTests.Rescue
 
             // Assert
             Assert.Equal(expected, result);
+        }
+
+        [Theory]
+        [InlineData(11)]
+        [InlineData(int.MaxValue)]
+        public void CalculateProbability_WhenInputGreaterThan10_ReturnsZero(int input)
+        {
+            // Arrange
+            var probabilityCalculator = new ProbabilityCalculator();
+
+            // Act
+            var result = probabilityCalculator.CalculateProbability(input);
+
+            // Assert
+            Assert.Equal(0, result);
         }
 
         [Theory]
