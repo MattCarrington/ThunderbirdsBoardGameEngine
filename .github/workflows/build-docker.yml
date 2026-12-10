@@ -47,7 +47,8 @@ jobs:
           SHA_TAG="sha-${GITHUB_SHA::7}"
 
           # Build once, with deterministic SHA tag
-          docker build --build-arg GITHUB_PACKAGES_USERNAME="$GITHUB_ACTOR" \
+          docker build --pull \
+                       --build-arg GITHUB_PACKAGES_USERNAME="$GITHUB_ACTOR" \
                        --secret id=github_packages_token,env=GITHUB_PACKAGES_TOKEN \
                        -t "$IMAGE:$SHA_TAG" \
                        -t "$IMAGE:dev" \
