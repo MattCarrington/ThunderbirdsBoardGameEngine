@@ -49,7 +49,7 @@
     <PackageVersion Include="ThunderbirdsBoardGameEngine.ReferenceData.Runtime" Version="6.1.0" />
     <PackageVersion Include="ThunderbirdsBoardGameEngine.ReferenceData.Testing" Version="0.5.1" />
     <PackageVersion Include="ThunderbirdsBoardGameEngine.Rules.Client" Version="0.7.0" />
-    <PackageVersion Include="WireMock.Net" Version="2.30.0" />
+    <PackageVersion Include="WireMock.Net" Version="2.36.0" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
     <PackageVersion Include="xunit.v3" Version="3.2.2" />
     <PackageVersion Include="xunit.v3.assert" Version="3.2.2" />
