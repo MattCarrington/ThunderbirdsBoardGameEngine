@@ -1,0 +1,30 @@
+.movement-planner {
+    --movement-accent: var(--game-grey);
+}
+
+.movement-planner[data-thunderbird-code="thunderbird-1"] {
+    --movement-accent: var(--game-blue);
+}
+
+.movement-planner[data-thunderbird-code="thunderbird-2"] {
+    --movement-accent: var(--game-green);
+}
+
+.movement-planner[data-thunderbird-code="thunderbird-3"] {
+    --movement-accent: var(--game-orange);
+}
+
+.movement-planner[data-thunderbird-code="thunderbird-4"] {
+    --movement-accent: var(--game-yellow);
+}
+
+.movement-planner[data-thunderbird-code="fab-1"] {
+    --movement-accent: var(--game-pink);
+}
+
+.movement-planner ::deep .list-group-item.active {
+    color: var(--brand-navy);
+    background-color: color-mix(in srgb, var(--movement-accent) 20%, white);
+    border-color: var(--movement-accent);
+    font-weight: 600;
+}
