@@ -1,9 +1,9 @@
 ﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Models;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models;
 
-namespace ThunderbirdsBoardGameEngine.UI.Features.Movement.Mappers
+namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers
 {
     public sealed class MovementResultMapper
     {

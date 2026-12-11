@@ -9,11 +9,11 @@ using ThunderbirdsBoardGameEngine.ReferenceData.Testing.Builders;
 using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.AccessibleLocations.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Mappers;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Services;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services;
 using Xunit;
 
-namespace ThunderbirdsBoardGameEngine.UI.UnitTests.Movement.Services
+namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
 {
     public class MovementClientServiceTests
     {

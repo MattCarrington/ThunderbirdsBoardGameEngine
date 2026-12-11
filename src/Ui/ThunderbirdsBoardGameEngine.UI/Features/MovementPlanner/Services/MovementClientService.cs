@@ -1,11 +1,11 @@
 ﻿using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Interfaces;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Mappers;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Models;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
-namespace ThunderbirdsBoardGameEngine.UI.Features.Movement.Services
+namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
 {
     public class MovementClientService : IMovementClientService
     {

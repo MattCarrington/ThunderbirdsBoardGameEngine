@@ -3,7 +3,7 @@ using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 using Xunit;
 
-namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.Movement.Components
+namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner.Components
 {
     public class ThunderbirdSelectorTests : BunitContext
     {

@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Services;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.ViewModels;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.GameDashboard;

@@ -1,9 +1,9 @@
 ﻿using Bunit;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Components;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Models;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Components;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models;
 using Xunit;
 
-namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.Movement.Components
+namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner.Components
 {
     public class MovementResultDetailTests : BunitContext
     {

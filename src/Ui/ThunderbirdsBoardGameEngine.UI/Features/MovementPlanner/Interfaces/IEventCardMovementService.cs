@@ -1,6 +1,6 @@
 ﻿using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
-namespace ThunderbirdsBoardGameEngine.UI.Features.Movement.Interfaces
+namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces
 {
     public interface IEventCardMovementService
     {

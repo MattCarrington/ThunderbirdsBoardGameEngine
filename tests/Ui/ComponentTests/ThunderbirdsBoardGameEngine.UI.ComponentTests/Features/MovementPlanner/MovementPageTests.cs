@@ -1,12 +1,12 @@
 ﻿using Bunit;
 using NSubstitute;
 using ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Models;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 using Xunit;
 
-namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.Movement
+namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner
 {
     public class MovementPageTests : BunitContext
     {

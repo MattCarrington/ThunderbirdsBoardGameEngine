@@ -1,7 +1,7 @@
 ﻿using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
 
 namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures
 {

@@ -7,7 +7,7 @@ using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement
 using ThunderbirdsBoardGameEngine.Rules.WireMock;
 using ThunderbirdsBoardGameEngine.Rules.WireMock.Stubs.V1;
 using ThunderbirdsBoardGameEngine.TestUtils.WireMock.xUnit.Fixtures;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner;
 using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages

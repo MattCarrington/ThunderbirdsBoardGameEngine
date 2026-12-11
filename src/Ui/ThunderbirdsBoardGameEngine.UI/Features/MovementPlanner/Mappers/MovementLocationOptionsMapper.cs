@@ -2,7 +2,7 @@
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
-namespace ThunderbirdsBoardGameEngine.UI.Features.Movement.Mappers
+namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers
 {
     public sealed class MovementLocationOptionsMapper
     {

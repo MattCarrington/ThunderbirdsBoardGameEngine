@@ -4,10 +4,10 @@ using ThunderbirdsBoardGameEngine.ReferenceData.Core.Enums;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.ReferenceData.Testing.Builders;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Services;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services;
 using Xunit;
 
-namespace ThunderbirdsBoardGameEngine.UI.UnitTests.Movement.Services
+namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
 {
     public class ThunderbirdMovementOptionsServiceTests
     {

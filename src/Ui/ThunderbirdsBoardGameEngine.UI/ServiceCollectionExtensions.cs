@@ -1,9 +1,9 @@
 ﻿using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Services;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Interfaces;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Mappers;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Services;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Services;

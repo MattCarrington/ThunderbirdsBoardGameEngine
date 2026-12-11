@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Models;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models;
 
-namespace ThunderbirdsBoardGameEngine.UI.Features.Movement.Components
+namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Components
 {
     public partial class MovementResultDetail
     {

@@ -1,4 +1,4 @@
-﻿namespace ThunderbirdsBoardGameEngine.UI.Features.Movement.Models
+﻿namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models
 {
     public sealed record MovementResultViewModel(
         bool IsValid,
