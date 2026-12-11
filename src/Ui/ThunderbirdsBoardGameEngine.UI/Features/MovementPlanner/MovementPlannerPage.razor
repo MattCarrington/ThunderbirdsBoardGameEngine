@@ -6,7 +6,7 @@
 
 <h1>Movement Planner</h1>
 
-@if (_thunderbirdCode is null)
+@if (_mobileThunderbirds.FirstOrDefault(thunderbird => thunderbird.Key == _thunderbirdCode) is not { } selectedThunderbird)
 {
     <p>No Thunderbirds are available.</p>
 }
@@ -22,6 +22,7 @@ else
         </div>
         <div class="col-md-8">
             <MovementPlannerDetails @key="_thunderbirdCode"
+                                    ThunderbirdName="@selectedThunderbird.DisplayName"
                                     Locations="_movementLocations"
                                     StartLocationCode="@_startLocationCode"
                                     StartLocationChanged="OnStartLocationChanged"

@@ -1,7 +1,9 @@
 @using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components
 
 <div class="card shadow-sm p-3 movement-details">
-    <div class="row g-3 mb-3">
+    <h2 class="h4">@ThunderbirdName</h2>
+
+    <div class="row g-3 mb-3 movement-locations">
         <div class="col-12 col-lg-6">
             <LocationSelector LocationId="startLocation"
                               LocationTitle="Start Location"
@@ -18,9 +20,11 @@
         </div>
     </div>
 
-    <EventCardList EventCards="EventCards"
-                   SelectedEventCards="SelectedEventCards"
-                   EventCardChanged="EventCardChanged" />
+    <div class="event-card-section">
+        <EventCardList EventCards="EventCards"
+                       SelectedEventCards="SelectedEventCards"
+                       EventCardChanged="EventCardChanged" />
+    </div>
 
     <button class="btn btn-primary mt-3"
             type="button"

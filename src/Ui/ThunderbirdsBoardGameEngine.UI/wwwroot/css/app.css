@@ -11,6 +11,12 @@
     --game-purple: #9b5de5;
 }
 
+.planner-result {
+    color: var(--brand-navy);
+    background-color: #FBF7ED;
+    border-color: var(--brand-gold);
+}
+
 .dashboard-character {
     display: inline-block;
     padding: 0.1em 0.45em;

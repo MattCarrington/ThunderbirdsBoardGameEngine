@@ -7,6 +7,9 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Components
     public partial class MovementPlannerDetails
     {
         [Parameter, EditorRequired]
+        public string ThunderbirdName { get; set; } = string.Empty;
+
+        [Parameter, EditorRequired]
         public IReadOnlyList<SelectionOptionViewModel> Locations { get; set; } = [];
 
         [Parameter]
