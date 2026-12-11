@@ -1,4 +1,6 @@
-﻿using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
+﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
+using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers;
@@ -11,15 +13,15 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
     {
         private readonly IMovementClient _client;
         private readonly MovementResultMapper _resultMapper;
-        private readonly MovementLocationOptionsMapper _locationsMapper;
+        private readonly ILocationDefinitionCatalog _locationCatalog;
 
-        private readonly Dictionary<string, IReadOnlyList<SelectionOptionViewModel>> _accessibleLocationsCache = new();
+        private readonly Dictionary<string, IReadOnlyList<SelectionOptionViewModel>> _accessibleLocationsCache = [];
 
-        public MovementClientService(IMovementClient client, MovementResultMapper resultMapper, MovementLocationOptionsMapper locationsMapper)
+        public MovementClientService(IMovementClient client, MovementResultMapper resultMapper, ILocationDefinitionCatalog locationCatalog)
         {
             _client = client;
             _resultMapper = resultMapper;
-            _locationsMapper = locationsMapper;
+            _locationCatalog = locationCatalog;
         }
 
         public async Task<MovementResultViewModel?> ValidateMovementAsync(
@@ -54,10 +56,14 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
                 return [];
             }
 
-            var locations = _locationsMapper.ToViewModel(result.Data.AccessibleLocations);
+            var locations = result.Data.AccessibleLocations
+                .Select(code => _locationCatalog.GetByCode(new LocationCode(code)))
+                .Select(location => new SelectionOptionViewModel(
+                    location.Code.Value,
+                    location.DisplayName))
+                .ToList();
 
             _accessibleLocationsCache[thunderbirdCode] = locations;
-
             return locations;
         }
     }

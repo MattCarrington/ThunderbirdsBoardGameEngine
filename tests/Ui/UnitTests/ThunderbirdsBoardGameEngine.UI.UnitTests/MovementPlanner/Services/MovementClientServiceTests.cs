@@ -158,7 +158,10 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
             _ = await service.GetAccessibleLocationsAsync(ThunderbirdCode);
 
             // Assert
-            await AssertClientCalled(movementClient, ThunderbirdCode, 1);
+            await AssertClientCalled(
+                client: movementClient,
+                thunderbirdCode: ThunderbirdCode,
+                expectedCallCount: 1);
         }
 
         [Fact]
@@ -181,8 +184,15 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
             _ = await service.GetAccessibleLocationsAsync("TB002");
 
             // Assert
-            await AssertClientCalled(movementClient, "TB001", 1);
-            await AssertClientCalled(movementClient, "TB002", 1);
+            await AssertClientCalled(
+                client: movementClient,
+                thunderbirdCode: "TB001",
+                expectedCallCount: 1);
+
+            await AssertClientCalled(
+                client: movementClient,
+                thunderbirdCode: "TB002",
+                expectedCallCount: 1);
         }
 
         [Fact]
@@ -207,7 +217,10 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
             var result2 = await service.GetAccessibleLocationsAsync(ThunderbirdCode);
 
             // Assert
-            await AssertClientCalled(movementClient, ThunderbirdCode, 2);
+            await AssertClientCalled(
+                client: movementClient,
+                thunderbirdCode: ThunderbirdCode,
+                expectedCallCount: 2);
 
             Assert.Empty(result1);
             Assert.NotEmpty(result2);
@@ -235,7 +248,10 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
             var result2 = await service.GetAccessibleLocationsAsync(ThunderbirdCode);
 
             // Assert
-            await AssertClientCalled(movementClient, ThunderbirdCode, 2);
+            await AssertClientCalled(
+                client: movementClient,
+                thunderbirdCode: ThunderbirdCode,
+                expectedCallCount: 2);
 
             Assert.Empty(result1);
             Assert.NotEmpty(result2);
@@ -282,18 +298,17 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
         private static MovementClientService CreateService(IMovementClient movementClient)
         {
             var catalog = Substitute.For<ILocationDefinitionCatalog>();
-            catalog.TryGetByCode(Arg.Any<LocationCode>(), out Arg.Any<ReferenceLocationDefinition>()).Returns(x =>
-            {
-                var code = (LocationCode)x[0];
-                var location = ReferenceDefinitionFactory.Location(code, $"Location {code.Value}", MovementDomain.Earth);
-                x[1] = location;
-                return true;
-            });
+            catalog.GetByCode(Arg.Any<LocationCode>())
+                .Returns(call =>
+                {
+                    var code = call.Arg<LocationCode>();
+                    return ReferenceDefinitionFactory.Location(
+                        code, $"Location {code.Value}", MovementDomain.Earth);
+                });
 
             var resultMapper = new MovementResultMapper(catalog);
-            var locationsMapper = new MovementLocationOptionsMapper(catalog);
 
-            return new MovementClientService(movementClient, resultMapper, locationsMapper);
+            return new MovementClientService(movementClient, resultMapper, catalog);
         }
 
         private static Task<ApiResult<AccessibleLocationsResponseDto>> AssertClientCalled(IMovementClient client, string thunderbirdCode, int expectedCallCount)
