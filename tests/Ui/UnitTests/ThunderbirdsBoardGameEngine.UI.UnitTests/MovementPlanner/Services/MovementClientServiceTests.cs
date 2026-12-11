@@ -3,13 +3,11 @@ using System.Net;
 using ThunderbirdsBoardGameEngine.Client.Core;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Enums;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
-using ThunderbirdsBoardGameEngine.ReferenceData.Core.Model;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.ReferenceData.Testing.Builders;
 using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.AccessibleLocations.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
-using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services;
 using Xunit;
 
@@ -306,9 +304,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
                         code, $"Location {code.Value}", MovementDomain.Earth);
                 });
 
-            var resultMapper = new MovementResultMapper(catalog);
-
-            return new MovementClientService(movementClient, resultMapper, catalog);
+            return new MovementClientService(movementClient, catalog);
         }
 
         private static Task<ApiResult<AccessibleLocationsResponseDto>> AssertClientCalled(IMovementClient client, string thunderbirdCode, int expectedCallCount)

@@ -110,7 +110,7 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
                 SpacesTravelled = 1,
                 ThunderbirdTopSpeed = 1,
                 EffectiveTopSpeed = 1,
-                Route = ["Location A", "Location B", "Location C"],
+                Route = ["europe", "asia"],
                 Messages = []
             };
 

@@ -2,7 +2,6 @@
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Services;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
-using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers;
@@ -30,7 +29,6 @@ namespace ThunderbirdsBoardGameEngine.UI
 
             services.AddSingleton<DisasterCardMapper>();
             services.AddSingleton<RescueClientMapper>();
-            services.AddSingleton<MovementResultMapper>();
             services.AddSingleton<GameDashboardMapper>();
 
             return services;

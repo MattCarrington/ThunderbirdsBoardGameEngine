@@ -3,7 +3,6 @@ using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
-using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
@@ -12,15 +11,13 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
     public class MovementClientService : IMovementClientService
     {
         private readonly IMovementClient _client;
-        private readonly MovementResultMapper _resultMapper;
         private readonly ILocationDefinitionCatalog _locationCatalog;
 
         private readonly Dictionary<string, IReadOnlyList<SelectionOptionViewModel>> _accessibleLocationsCache = [];
 
-        public MovementClientService(IMovementClient client, MovementResultMapper resultMapper, ILocationDefinitionCatalog locationCatalog)
+        public MovementClientService(IMovementClient client, ILocationDefinitionCatalog locationCatalog)
         {
             _client = client;
-            _resultMapper = resultMapper;
             _locationCatalog = locationCatalog;
         }
 
@@ -39,7 +36,22 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
 
             var result = await _client.ValidateMovementAsync(thunderbirdCode, request);
 
-            return result.Success ? _resultMapper.ToViewModel(result.Data!) : null;
+            if (!result.Success || result.Data is null)
+            {
+                return null;
+            }
+
+            var movementResult = new MovementResultViewModel(
+                IsValid: result.Data.IsValid,
+                ActionPointCost: result.Data.ActionPointCost,
+                SpacesTravelled: result.Data.SpacesTravelled,
+                TopSpeed: result.Data.EffectiveTopSpeed ?? 0,
+                Route: result.Data.Route
+                    .Select(code => _locationCatalog.GetByCode(new LocationCode(code)).DisplayName)
+                    .ToList(),
+                Messages: result.Data.Messages.ToList());
+
+            return movementResult;
         }
 
         public async Task<IReadOnlyList<SelectionOptionViewModel>> GetAccessibleLocationsAsync(string thunderbirdCode)
