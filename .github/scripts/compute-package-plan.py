@@ -28,7 +28,7 @@ def check_versions(plan: list, base: str, bump_patches: bool) -> None:
         current = ET.parse(path).getroot().findtext("./PropertyGroup/Version", "").strip()
         previous = None
         if path in previous_paths:
-            previous = ET.fromstring(git("show", f"{base}:{path}")).findtext(
+            previous = ET.fromstring(git("show", f"{base}:{path}", "--")).findtext(
                 "./PropertyGroup/Version", ""
             ).strip()
 

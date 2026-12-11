@@ -1,0 +1,168 @@
+name: Bump package patches
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Dependabot pull request number
+        required: true
+        type: number
+      apply:
+        description: Commit the proposed bumps to the Dependabot PR
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate pull request
+        id: pr
+        uses: actions/github-script@v9
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          APPLY: ${{ inputs.apply }}
+        with:
+          script: |
+            if (process.env.APPLY === "true" && context.ref !== "refs/heads/main") {
+              throw new Error("Run Apply from main.");
+            }
+
+            const pull_number = Number(process.env.PR_NUMBER);
+            if (!Number.isSafeInteger(pull_number) || pull_number < 1) {
+              throw new Error("Enter a positive pull request number.");
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number,
+            });
+
+            if (
+              pr.state !== "open" ||
+              pr.base.ref !== "main" ||
+              pr.user?.login !== "dependabot[bot]" ||
+              pr.head.repo?.id !== pr.base.repo.id ||
+              !pr.head.ref.startsWith("dependabot/")
+            ) {
+              throw new Error("Use an open Dependabot PR from this repository targeting main.");
+            }
+
+            core.setOutput("head_sha", pr.head.sha);
+            core.setOutput("base_sha", pr.base.sha);
+
+      - name: Check out workflow scripts
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: workflow-source
+          persist-credentials: false
+
+      - name: Check out pull request revision
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.pr.outputs.head_sha }}
+          path: pull-request
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Calculate patch bumps
+        id: bumps
+        working-directory: pull-request
+        env:
+          BASE_SHA: ${{ steps.pr.outputs.base_sha }}
+        run: |
+          # Use the branch point to isolate the changes introduced by the PR.
+          pr_base=$(git merge-base "$BASE_SHA" HEAD)
+          python3 ../workflow-source/.github/scripts/compute-package-plan.py --bump-patches-from "$pr_base"
+          python3 ../workflow-source/.github/scripts/compute-package-plan.py --check-base "$pr_base"
+          git diff --check
+
+          {
+            echo '## Proposed package patch bumps'
+            if git diff --quiet; then
+              echo 'No patch bumps needed.'
+            else
+              echo 'has_changes=true' >> "$GITHUB_OUTPUT"
+              echo '```diff'
+              git diff --no-ext-diff --no-textconv --unified=0
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create package bump App token
+        if: inputs.apply && steps.bumps.outputs.has_changes == 'true'
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.PACKAGE_BUMP_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PACKAGE_BUMP_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: read
+
+      - name: Commit patch bumps to the pull request
+        if: inputs.apply && steps.bumps.outputs.has_changes == 'true'
+        uses: actions/github-script@v9
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+          BASE_SHA: ${{ steps.pr.outputs.base_sha }}
+        with:
+          github-token: ${{ steps.app.outputs.token }}
+          script: |
+            const { execFileSync } = require("node:child_process");
+            const { appendFileSync, readFileSync } = require("node:fs");
+            const { join } = require("node:path");
+            const checkout = "pull-request";
+            const paths = execFileSync("git", ["diff", "--name-only", "-z"], {
+              cwd: checkout,
+              encoding: "utf8",
+            }).split("\0").filter(Boolean);
+
+            if (!paths.length || paths.some(path => !path.endsWith(".csproj"))) {
+              throw new Error("Expected only package project file changes.");
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: Number(process.env.PR_NUMBER),
+            });
+            if (
+              pr.state !== "open" ||
+              pr.base.ref !== "main" ||
+              pr.base.sha !== process.env.BASE_SHA ||
+              pr.head.sha !== process.env.HEAD_SHA ||
+              pr.head.repo?.id !== pr.base.repo.id ||
+              !pr.head.ref.startsWith("dependabot/")
+            ) {
+              throw new Error("The pull request changed during this run. Run the workflow again.");
+            }
+
+            const { createCommitOnBranch } = await github.graphql(
+              `mutation ($input: CreateCommitOnBranchInput!) {
+                createCommitOnBranch(input: $input) { commit { url } }
+              }`,
+              {
+                input: {
+                  branch: {
+                    repositoryNameWithOwner: `${context.repo.owner}/${context.repo.repo}`,
+                    branchName: pr.head.ref,
+                  },
+                  expectedHeadOid: process.env.HEAD_SHA,
+                  message: { headline: "chore: Bump affected package patch versions" },
+                  fileChanges: {
+                    additions: paths.map(path => ({
+                      path,
+                      contents: readFileSync(join(checkout, path)).toString("base64"),
+                    })),
+                  },
+                },
+              }
+            );
+
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              `\nApplied patch bumps in [this commit](${createCommitOnBranch.commit.url}).\n`);
