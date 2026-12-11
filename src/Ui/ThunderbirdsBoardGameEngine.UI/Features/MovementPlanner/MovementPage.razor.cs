@@ -15,7 +15,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner
         public IMovementClientService MovementService { get; set; } = null!;
 
         [Inject]
-        public IEventCardMovementService EventCardMovementService { get; set; } = null!;
+        public IMovementPlannerCardOptionsService EventCardMovementService { get; set; } = null!;
 
         private IReadOnlyList<SelectionOptionViewModel> _mobileThunderbirds = Array.Empty<SelectionOptionViewModel>();
         private IReadOnlyList<SelectionOptionViewModel> _movementLocations = Array.Empty<SelectionOptionViewModel>();

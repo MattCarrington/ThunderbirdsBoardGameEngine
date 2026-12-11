@@ -3,7 +3,7 @@ using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
 {
-    public class EventCardMovementService : IEventCardMovementService
+    public class MovementPlannerCardOptionsService : IMovementPlannerCardOptionsService
     {
         public IReadOnlyList<CardModifierViewModel> GetSpeedModificationEventCards()
         {

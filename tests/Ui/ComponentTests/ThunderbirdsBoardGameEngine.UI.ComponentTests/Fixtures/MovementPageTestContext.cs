@@ -13,8 +13,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures
         public IMovementClientService MovementService { get; }
             = Substitute.For<IMovementClientService>();
 
-        public IEventCardMovementService EventCardMovementService { get; }
-            = Substitute.For<IEventCardMovementService>();
+        public IMovementPlannerCardOptionsService EventCardMovementService { get; }
+            = Substitute.For<IMovementPlannerCardOptionsService>();
 
         public MovementPageTestContext(BunitContext context)
         {

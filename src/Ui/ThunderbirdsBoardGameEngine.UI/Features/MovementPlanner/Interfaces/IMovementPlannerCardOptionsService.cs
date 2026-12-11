@@ -2,7 +2,7 @@
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces
 {
-    public interface IEventCardMovementService
+    public interface IMovementPlannerCardOptionsService
     {
         IReadOnlyList<CardModifierViewModel> GetBlockedMovementEventCards();
 

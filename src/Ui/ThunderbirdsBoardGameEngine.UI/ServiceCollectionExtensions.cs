@@ -22,7 +22,7 @@ namespace ThunderbirdsBoardGameEngine.UI
             services.AddScoped<IRescueClientService, RescueClientService>();
             services.AddScoped<IThunderbirdMovementOptionsService, ThunderbirdMovementOptionsService>();
             services.AddScoped<IMovementClientService, MovementClientService>();
-            services.AddScoped<IEventCardMovementService, EventCardMovementService>();
+            services.AddScoped<IMovementPlannerCardOptionsService, MovementPlannerCardOptionsService>();
             services.AddScoped<IFabCardService, FabCardService>();
             services.AddScoped<IEventCardService, EventCardService>();
 
