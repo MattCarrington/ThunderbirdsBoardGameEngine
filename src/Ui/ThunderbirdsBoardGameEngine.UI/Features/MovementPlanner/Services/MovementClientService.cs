@@ -51,7 +51,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
 
             if (!result.Success || result.Data is null)
             {
-                return Array.Empty<SelectionOptionViewModel>();
+                return [];
             }
 
             var locations = _locationsMapper.ToViewModel(result.Data.AccessibleLocations);

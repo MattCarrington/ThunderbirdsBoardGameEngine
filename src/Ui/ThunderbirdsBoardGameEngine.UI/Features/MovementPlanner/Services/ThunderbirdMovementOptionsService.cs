@@ -17,7 +17,8 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
         {
             return _catalog.GetAll()
                 .Where(t => t.TopSpeed > 0)
-                .Select(t => new SelectionOptionViewModel(t.Code.Value, t.DisplayName)).ToList();
+                .Select(t => new SelectionOptionViewModel(t.Code.Value, t.DisplayName))
+                .ToList();
         }
     }
 }
