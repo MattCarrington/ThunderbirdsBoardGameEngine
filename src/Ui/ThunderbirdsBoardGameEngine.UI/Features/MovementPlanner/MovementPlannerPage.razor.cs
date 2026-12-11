@@ -20,7 +20,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner
         private IReadOnlyList<SelectionOptionViewModel> _movementLocations = [];
         private IReadOnlyList<CardModifierViewModel> _eventCardModifiers = [];
 
-        private string? _thunderbirdCode = string.Empty;
+        private string? _thunderbirdCode;
         private string? _startLocationCode = string.Empty;
         private string? _destinationCode = string.Empty;
 
@@ -45,7 +45,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner
 
             _eventCardModifiers = speedModifiers.Concat(blockedMovementModifiers).ToList();
 
-            await OnThunderbirdChanged(_mobileThunderbirds[0]?.Key);
+            await OnThunderbirdChanged(_mobileThunderbirds.FirstOrDefault()?.Key);
         }
 
         private async Task ValidateMovement()

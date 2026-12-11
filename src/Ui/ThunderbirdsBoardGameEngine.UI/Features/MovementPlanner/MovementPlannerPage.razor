@@ -16,48 +16,24 @@ else
         <div class="col-md-4">
             <ReferenceCardSelector 
                 Cards="_mobileThunderbirds"
-                SelectedCardCode="_thunderbirdCode"
+                SelectedCardCode="@_thunderbirdCode"
                 SelectedCardCodeChanged="OnThunderbirdChanged"
                 Label="Thunderbirds"/>
         </div>
         <div class="col-md-8">
-            <LocationSelector LocationId="startLocation"
-                      LocationTitle="Start Location"
-                      Locations="_movementLocations"
-                      SelectedLocationKey="_startLocationCode"
-                      SelectedLocationKeyChanged="OnStartLocationChanged" 
-                      @key="@($"start-{_thunderbirdCode}")" />
-
-            <LocationSelector LocationId="destination"
-                              LocationTitle="Destination"
-                              Locations="_movementLocations"
-                              SelectedLocationKey="_destinationCode"
-                              SelectedLocationKeyChanged="OnDestinationChanged"
-                              @key="@($"destination-{_thunderbirdCode}")" />
-
-            <EventCardList EventCards="@_eventCardModifiers"
-                               SelectedEventCards="@_selectedEventCardKeys"
-                               EventCardChanged="OnEventCardChanged" />
-
-            <button class="btn btn-primary mt-3"
-                    data-testid="calculate-button"
-                    disabled="@IsValidationDisabled"
-                    @onclick="ValidateMovement">
-                Validate Movement
-            </button>
-
-            @if (_validationResult is not null)
-            {
-                <MovementResultDetail MovementResult="_validationResult" />
-            }
-
-            @if (_validationFailed)
-            {
-                <div class="alert alert-danger mt-3"
-                     data-testid="validation-error">            
-                    <p>There was an error validating the movement. Please check the inputs and try again.</p>
-                </div>
-            }
+            <MovementPlannerDetails @key="_thunderbirdCode"
+                                    Locations="_movementLocations"
+                                    StartLocationCode="@_startLocationCode"
+                                    StartLocationChanged="OnStartLocationChanged"
+                                    DestinationCode="@_destinationCode"
+                                    DestinationChanged="OnDestinationChanged"
+                                    EventCards="_eventCardModifiers"
+                                    SelectedEventCards="_selectedEventCardKeys"
+                                    EventCardChanged="OnEventCardChanged"
+                                    IsValidationDisabled="IsValidationDisabled"
+                                    ValidateClicked="ValidateMovement"
+                                    ValidationResult="_validationResult"
+                                    ValidationFailed="_validationFailed" />
         </div>
     </div>
-})
+}

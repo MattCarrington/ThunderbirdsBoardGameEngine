@@ -1,0 +1,44 @@
+@using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components
+
+<div class="card shadow-sm p-3 movement-details">
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-lg-6">
+            <LocationSelector LocationId="startLocation"
+                              LocationTitle="Start Location"
+                              Locations="Locations"
+                              SelectedLocationKey="@StartLocationCode"
+                              SelectedLocationKeyChanged="StartLocationChanged" />
+        </div>
+        <div class="col-12 col-lg-6">
+            <LocationSelector LocationId="destination"
+                              LocationTitle="Destination"
+                              Locations="Locations"
+                              SelectedLocationKey="@DestinationCode"
+                              SelectedLocationKeyChanged="DestinationChanged" />
+        </div>
+    </div>
+
+    <EventCardList EventCards="EventCards"
+                   SelectedEventCards="SelectedEventCards"
+                   EventCardChanged="EventCardChanged" />
+
+    <button class="btn btn-primary mt-3"
+            type="button"
+            data-testid="calculate-button"
+            disabled="@IsValidationDisabled"
+            @onclick="ValidateClicked">
+        Validate Movement
+    </button>
+
+    @if (ValidationResult is not null)
+    {
+        <MovementResultDetail MovementResult="ValidationResult" />
+    }
+
+    @if (ValidationFailed)
+    {
+        <div class="alert alert-danger mt-3" data-testid="validation-error">
+            <p class="mb-0">There was an error validating the movement. Please check the inputs and try again.</p>
+        </div>
+    }
+</div>
