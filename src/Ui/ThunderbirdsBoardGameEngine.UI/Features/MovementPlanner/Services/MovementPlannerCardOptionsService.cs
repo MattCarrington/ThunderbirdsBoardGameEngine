@@ -1,26 +1,48 @@
-﻿using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
+﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services
 {
     public class MovementPlannerCardOptionsService : IMovementPlannerCardOptionsService
     {
+        private readonly IEventCardDefinitionCatalog _eventCardDefinitionCatalog;
+
+        public MovementPlannerCardOptionsService(IEventCardDefinitionCatalog eventCardDefinitionCatalog)
+        {
+            _eventCardDefinitionCatalog = eventCardDefinitionCatalog ?? throw new ArgumentNullException(nameof(eventCardDefinitionCatalog));
+        }
+
         public IReadOnlyList<CardModifierViewModel> GetSpeedModificationEventCards()
         {
-            return
+            CardCode[] eventCards =
             [
-                new CardModifierViewModel("attack-of-the-zombites", "Attack of the Zombites"),
-                new CardModifierViewModel("usn-sentinel-missile-strike", "USN Sentinel Missile Strike"),
-                new CardModifierViewModel("rocket-malfunction", "Rocket Malfunction")
+                KnownEventCardCodes.AttackOfTheZombites,
+                KnownEventCardCodes.UsnSentinelMissileStrike,
+                KnownEventCardCodes.RocketMalfunction
             ];
+
+            return eventCards
+                .Select(code => new CardModifierViewModel(
+                    code.Value,
+                    _eventCardDefinitionCatalog.GetByCode(code).DisplayName))
+                .ToArray();
         }
 
         public IReadOnlyList<CardModifierViewModel> GetBlockedMovementEventCards()
         {
-            return
+            CardCode[] eventCards =
             [
-                new CardModifierViewModel("icelandic-volcano-eruption", "Icelandic Volcano Eruption")
+                KnownEventCardCodes.IcelandicVolcanoEruption
             ];
+
+            return eventCards
+                .Select(code => new CardModifierViewModel(
+                    code.Value,
+                    _eventCardDefinitionCatalog.GetByCode(code).DisplayName))
+                .ToArray();
         }
     }
 }
