@@ -139,7 +139,7 @@ echo "All $PASSED compute-package-plan tests passed."
 
   printf '<PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />\n' > Directory.Packages.props
   write_version "${projects[0]}" 0.1.10
-  write_version "${projects[1]}" 0.1.10
+  write_version "${projects[1]}" 0.2.0
   git commit -qam 'Bump dependency and two packages'
 
   if output=$("$PYTHON_COMMAND" "$PLANNER" --check-base "$base" 2>&1); then
@@ -151,8 +151,19 @@ echo "All $PASSED compute-package-plan tests passed."
     exit 1
   fi
 
-  write_version "${projects[2]}" 0.1.10
+  "$PYTHON_COMMAND" "$PLANNER" --bump-patches-from "$base" >/dev/null
+  if [[ "$(git diff --name-only)" != "${projects[2]}" ]]; then
+    echo "FAIL: patch mode should only edit the package with an unchanged version" >&2
+    exit 1
+  fi
+  if ! grep -Fq '<Version>0.1.10</Version>' "${projects[2]}"; then
+    echo "FAIL: patch mode did not increment the patch exactly once" >&2
+    exit 1
+  fi
+
   git commit -qam 'Bump remaining consumer'
   "$PYTHON_COMMAND" "$PLANNER" --check-base "$base" >/dev/null
-  echo "PASS: PR check requires the downstream version bump"
+  "$PYTHON_COMMAND" "$PLANNER" --bump-patches-from "$base" >/dev/null
+  git diff --exit-code
+  echo "PASS: patch mode bumps the downstream package once and preserves existing bumps"
 )
