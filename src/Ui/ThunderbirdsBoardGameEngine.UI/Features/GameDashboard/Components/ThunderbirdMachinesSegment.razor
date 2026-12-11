@@ -37,9 +37,10 @@
                                 @{
                                     var freeSlots = GetFreeSlots(machine);
                                 }
+                                <span class="visually-hidden">Free crew slots: @freeSlots</span>
                                 @for (var slot = 0; slot < freeSlots; slot++)
                                 {
-                                    <span class="empty-crew-slot" aria-hidden="true"></span>
+                                    <span class="empty-crew-slot" aria-hidden="true">Free</span>
                                 }
                             </div>
                         </td>
