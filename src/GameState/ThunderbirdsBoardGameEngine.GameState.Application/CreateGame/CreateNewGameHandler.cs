@@ -2,7 +2,6 @@
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V3;
-using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 
 namespace ThunderbirdsBoardGameEngine.GameState.Application.CreateGame
 {
@@ -65,10 +64,5 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.CreateGame
 
             return new CreateNewGameResult(game);
         }
-    }
-
-    public interface IPodVehicleLookup
-    {
-        IReadOnlyList<PodVehicleCode> GetAllPodVehicleCodes();
     }
 }
