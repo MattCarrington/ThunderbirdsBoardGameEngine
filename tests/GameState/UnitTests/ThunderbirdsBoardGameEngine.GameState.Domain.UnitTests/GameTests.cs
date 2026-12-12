@@ -158,7 +158,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-1"),
                     new("character-2")
                 ],
-                activeTurnIndex: 0);
+                activeTurnIndex: 0,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var assignments = new List<CharacterAssignment>
             {
@@ -199,7 +200,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-1"),
                     new("character-2")
                 ],
-                activeTurnIndex: 0);
+                activeTurnIndex: 0,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var assignments = new List<CharacterAssignment>
             {
