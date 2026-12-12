@@ -19,15 +19,16 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], encoding="utf-8")
 
 
-def check_versions(plan: list, base: str) -> None:
+def check_versions(plan: list, base: str, bump_patches: bool) -> None:
     previous_paths = set(git("ls-tree", "-r", "--name-only", base).splitlines())
     errors = []
+    updates = []
     for package in plan:
         path = package["project_path"]
         current = ET.parse(path).getroot().findtext("./PropertyGroup/Version", "").strip()
         previous = None
         if path in previous_paths:
-            previous = ET.fromstring(git("show", f"{base}:{path}")).findtext(
+            previous = ET.fromstring(git("show", f"{base}:{path}", "--")).findtext(
                 "./PropertyGroup/Version", ""
             ).strip()
 
@@ -36,16 +37,45 @@ def check_versions(plan: list, base: str) -> None:
         elif previous is not None:
             if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", previous):
                 errors.append(f"{path}: cannot compare with base version {previous!r}.")
-            elif tuple(map(int, current.split("."))) <= tuple(map(int, previous.split("."))):
-                errors.append(f"{path}: bump <Version> above {previous} (found {current}).")
+            else:
+                current_parts = tuple(map(int, current.split(".")))
+                previous_parts = tuple(map(int, previous.split(".")))
+                if current_parts == previous_parts and bump_patches:
+                    major, minor, patch = previous_parts
+                    next_version = f"{major}.{minor}.{patch + 1}"
+                    project = Path(path)
+                    original = project.read_bytes()
+                    replacement, count = re.subn(
+                        rb"(<Version>\s*)" + re.escape(current.encode()) + rb"(\s*</Version>)",
+                        rb"\g<1>" + next_version.encode() + rb"\g<2>",
+                        original,
+                    )
+                    if count != 1 or ET.fromstring(replacement).findtext(
+                        "./PropertyGroup/Version", ""
+                    ).strip() != next_version:
+                        errors.append(f"{path}: expected one editable <Version> element.")
+                    else:
+                        updates.append((project, replacement, current, next_version))
+                elif current_parts <= previous_parts:
+                    errors.append(f"{path}: bump <Version> above {previous} (found {current}).")
 
     if errors:
         fail("Package releases require version bumps:\n  " + "\n  ".join(errors))
 
+    for project, replacement, current, next_version in updates:
+        project.write_bytes(replacement)
+        print(f"{project}: {current} -> {next_version}")
+
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--check-base", help="Check that selected package versions increase from this base commit")
+base_modes = parser.add_mutually_exclusive_group()
+base_modes.add_argument("--check-base", help="Check that selected package versions increase from this base commit")
+base_modes.add_argument(
+    "--bump-patches-from",
+    help="Patch-bump selected packages whose versions are unchanged from this base commit",
+)
 args = parser.parse_args()
+base = args.check_base or args.bump_patches_from
 
 script_directory = Path(__file__).resolve().parent
 catalog_path = Path(
@@ -58,8 +88,8 @@ if not catalog_path.is_file():
 changed_files_path = os.environ.get("CHANGED_FILES_PATH")
 changed_files_value = os.environ.get("CHANGED_FILES")
 
-if args.check_base:
-    changed_files = git("diff", "--name-only", args.check_base, "HEAD", "--").splitlines()
+if base:
+    changed_files = git("diff", "--name-only", base, "HEAD", "--").splitlines()
 elif changed_files_path:
     changed_files = Path(changed_files_path).read_text(encoding="utf-8").splitlines()
 elif changed_files_value is not None:
@@ -71,8 +101,8 @@ package_props_changed = "Directory.Packages.props" in changed_files
 package_props_diff_path = os.environ.get("PACKAGE_PROPS_DIFF_PATH")
 package_props_diff_value = os.environ.get("PACKAGE_PROPS_DIFF")
 
-if args.check_base:
-    package_props_diff = git("diff", "--unified=0", args.check_base, "HEAD", "--", "Directory.Packages.props")
+if base:
+    package_props_diff = git("diff", "--unified=0", base, "HEAD", "--", "Directory.Packages.props")
 elif package_props_diff_path:
     package_props_diff = Path(package_props_diff_path).read_text(encoding="utf-8")
 elif package_props_diff_value is not None:
@@ -136,8 +166,8 @@ if plan:
 else:
     print("  (no packages)")
 
-if args.check_base and plan:
-    check_versions(plan, args.check_base)
+if base and plan:
+    check_versions(plan, base, bump_patches=args.bump_patches_from is not None)
 
 github_output = os.environ.get("GITHUB_OUTPUT")
 if github_output:
