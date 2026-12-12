@@ -1,4 +1,5 @@
-﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+﻿using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
+using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
 using Xunit;
 
@@ -37,14 +38,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
         }
 
         [Fact]
-        public void Construct_WhenAlreadyConstructed_ThrowsInvalidOperationException()
+        public void Construct_WhenAlreadyConstructed_ThrowsPodVehicleAlreadyConstructedException()
         {
             // Arrange
             var podVehicleState = PodVehicleState.Blueprint(PodVehicleCode);
             podVehicleState.Construct();
 
             // Act & Assert
-            Assert.Throws<InvalidOperationException>(() => podVehicleState.Construct());
+            Assert.Throws<PodVehicleAlreadyConstructedException>(() => podVehicleState.Construct());
         }
 
         [Fact]

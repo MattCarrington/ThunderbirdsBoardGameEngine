@@ -1,4 +1,5 @@
-﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+﻿using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
+using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
 
 namespace ThunderbirdsBoardGameEngine.GameState.Domain
@@ -25,7 +26,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
         {
             if (IsConstructed)
             {
-                throw new InvalidOperationException($"Pod vehicle {PodVehicleCode} is already constructed.");
+                throw PodVehicleAlreadyConstructedException.Create(PodVehicleCode);
             }
 
             IsConstructed = true;
