@@ -75,9 +75,19 @@ jobs:
         working-directory: pull-request
         env:
           BASE_SHA: ${{ steps.pr.outputs.base_sha }}
+          APPLY: ${{ inputs.apply }}
         run: |
           # Use the branch point to isolate the changes introduced by the PR.
           pr_base=$(git merge-base "$BASE_SHA" HEAD)
+          if [ "$pr_base" != "$BASE_SHA" ]; then
+            if [ "$APPLY" = "true" ]; then
+              echo "::error::Update the Dependabot PR branch with current main before applying patch bumps."
+              exit 1
+            fi
+            echo "::warning::The Dependabot PR is behind main. This preview uses the branch point."
+            echo '> This PR is behind main. These bumps are based on the branch point. Update the PR from main before applying them.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
           python3 ../workflow-source/.github/scripts/compute-package-plan.py --bump-patches-from "$pr_base"
           python3 ../workflow-source/.github/scripts/compute-package-plan.py --check-base "$pr_base"
           git diff --check
