@@ -3,7 +3,7 @@ using ThunderbirdsBoardGameEngine.GameState.Application.CreateGame;
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Domain;
 using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
-using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V2;
+using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V3;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
 using Xunit;
@@ -18,14 +18,18 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             // Arrange
             var validator = Substitute.For<IGameStateIntegrityValidator>();
             var repository = Substitute.For<IGameRepository>();
+
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(true);
+
+            var podVehicleLookup = CreatePodVehicleLookup();
 
             var handler = new CreateNewGameHandler(
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
+                existenceLookup,
+                podVehicleLookup);
 
             var activeTurnOrder = new List<CharacterCode>
             {
@@ -55,14 +59,18 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             // Arrange
             var validator = Substitute.For<IGameStateIntegrityValidator>();
             var repository = Substitute.For<IGameRepository>();
+
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(true);
+
+            var podVehicleLookup = CreatePodVehicleLookup();
 
             var handler = new CreateNewGameHandler(
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
+                existenceLookup,
+                podVehicleLookup);
 
             var activeTurnOrder = new List<CharacterCode>
             {
@@ -94,16 +102,20 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             // Arrange
             var validator = Substitute.For<IGameStateIntegrityValidator>();
             var repository = Substitute.For<IGameRepository>();
+
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(true);
+
+            var podVehicleLookup = CreatePodVehicleLookup();
 
             var handler = new CreateNewGameHandler(
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
-            var activeTurnOrder = new List<CharacterCode>
+                existenceLookup,
+                podVehicleLookup);
 
+            var activeTurnOrder = new List<CharacterCode>
             {
                 KnownCharacterCodes.Virgil,
             };
@@ -128,11 +140,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(true);
 
+            var podVehicleLookup = CreatePodVehicleLookup();
+
             var handler = new CreateNewGameHandler(
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
+                existenceLookup,
+                podVehicleLookup);
 
             var activeTurnOrder = new List<CharacterCode>
             {
@@ -163,6 +178,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(true);
 
+            var podVehicleLookup = CreatePodVehicleLookup();
+
             validator
                 .When(x => x.Validate(Arg.Any<Game>()))
                 .Do(_ => throw new InvalidOperationException("Invalid game state."));
@@ -171,7 +188,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
+                existenceLookup,
+                podVehicleLookup);
 
             var activeTurnOrder = new List<CharacterCode>
             {
@@ -203,11 +221,19 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(false);
 
+            var podVehicleLookup = Substitute.For<IPodVehicleLookup>();
+            podVehicleLookup.GetAllPodVehicleCodes().Returns(
+            [
+                KnownPodVehicleCodes.Mole,
+                new PodVehicleCode("pod-vehicle-2")
+            ]);
+
             var handler = new CreateNewGameHandler(
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
+                existenceLookup,
+                podVehicleLookup);
 
             var activeTurnOrder = new List<CharacterCode>
             {
@@ -236,11 +262,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(true);
 
+            var podVehicleLookup = CreatePodVehicleLookup();
+
             var handler = new CreateNewGameHandler(
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
+                existenceLookup,
+                podVehicleLookup);
 
             var activeTurnOrder = new List<CharacterCode>
             {
@@ -269,11 +298,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(true);
 
+            var podVehicleLookup = CreatePodVehicleLookup();
+
             var handler = new CreateNewGameHandler(
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
+                existenceLookup,
+                podVehicleLookup);
 
             var activeTurnOrder = new List<CharacterCode>(); // Empty turn order
 
@@ -298,11 +330,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(true);
 
+            var podVehicleLookup = CreatePodVehicleLookup();
+
             var handler = new CreateNewGameHandler(
                 new StandardGameSetupFactory(),
                 validator,
                 repository,
-                existenceLookup);
+                existenceLookup,
+                podVehicleLookup);
 
             List<CharacterCode> activeTurnOrder = null!; // Null turn order
 
@@ -314,6 +349,20 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
                 .CreateNewGameSession(
                     Arg.Any<Game>(),
                     Arg.Any<CancellationToken>());
+        }
+
+        private static IPodVehicleLookup CreatePodVehicleLookup()
+        {
+            var podVehicleCodes = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
+            var podVehicleLookup = Substitute.For<IPodVehicleLookup>();
+            podVehicleLookup.GetAllPodVehicleCodes().Returns(podVehicleCodes);
+
+            return podVehicleLookup;
         }
     }
 }
