@@ -15,7 +15,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V3
         {
             if (!podVehicleCodes.Contains(KnownPodVehicleCodes.Mole))
             {
-                throw new ArgumentException("Pod vehicle codes must contain the Mole");
+                throw new ArgumentException("The standard V3 pod roster must include the Mole.");
             }
 
             var machines = ThunderbirdMachineStartingLocations.GetStartingLocations();
