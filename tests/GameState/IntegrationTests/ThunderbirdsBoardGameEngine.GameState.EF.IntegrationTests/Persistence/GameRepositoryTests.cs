@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Domain;
-using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V2;
+using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V3;
 using ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
@@ -28,16 +28,23 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
             // Arrange
             var options = CreateDbContextOptions();
 
-            var turnOrder = new List<CharacterCode>
-            {
-                KnownCharacterCodes.Gordon,
-                KnownCharacterCodes.LadyPenelope,
-            };
+        var turnOrder = new List<CharacterCode>
+        {
+            KnownCharacterCodes.Gordon,
+            KnownCharacterCodes.LadyPenelope,
+        };
 
-            var game = new StandardGameSetupFactory().Create(
-                Guid.NewGuid(),
-                CreatedAtUtc,
-                turnOrder);
+        var podVehicles = new List<PodVehicleCode>
+        {
+            KnownPodVehicleCodes.Mole,
+            new("pod-vehicle-2")
+        };
+
+        var game = new StandardGameSetupFactory().Create(
+            Guid.NewGuid(),
+            CreatedAtUtc,
+            turnOrder,
+            podVehicles);
 
             try
             {
@@ -113,16 +120,23 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
             // Arrange
             var options = CreateDbContextOptions();
 
-            var turnOrder = new List<CharacterCode>
-            {
-                KnownCharacterCodes.Alan,
-                KnownCharacterCodes.John
-            };
+        var turnOrder = new List<CharacterCode>
+        {
+            KnownCharacterCodes.Alan,
+            KnownCharacterCodes.John
+        };
 
-            var game = new StandardGameSetupFactory().Create(
-                Guid.NewGuid(),
-                CreatedAtUtc,
-                turnOrder);
+        var podVehicles = new List<PodVehicleCode>
+        {
+            KnownPodVehicleCodes.Mole,
+            new("pod-vehicle-2")
+        };
+
+        var game = new StandardGameSetupFactory().Create(
+            Guid.NewGuid(),
+            CreatedAtUtc,
+            turnOrder,
+            podVehicles);
 
             try
             {
@@ -213,16 +227,23 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
         {
             var options = CreateDbContextOptions();
 
-            var turnOrder = new List<CharacterCode>
-            {
-                KnownCharacterCodes.Scott,
-                KnownCharacterCodes.Virgil
-            };
+        var turnOrder = new List<CharacterCode>
+        {
+            KnownCharacterCodes.Scott,
+            KnownCharacterCodes.Virgil
+        };
 
-            var game = new StandardGameSetupFactory().Create(
-                Guid.NewGuid(),
-                CreatedAtUtc,
-                turnOrder);
+        var podVehicles = new List<PodVehicleCode>
+        {
+            KnownPodVehicleCodes.Mole,
+            new("pod-vehicle-2")
+        };
+
+        var game = new StandardGameSetupFactory().Create(
+            Guid.NewGuid(),
+            CreatedAtUtc,
+            turnOrder,
+            podVehicles);
 
             var destination = KnownLocationCodes.Europe;
 
@@ -308,18 +329,25 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
                 context,
                 new GameRecordMapper());
 
-            var turnOrder = new List<CharacterCode>
-            {
-                KnownCharacterCodes.Alan,
-                KnownCharacterCodes.John,
-                KnownCharacterCodes.Scott,
-                KnownCharacterCodes.Virgil
-            };
+        var turnOrder = new List<CharacterCode>
+        {
+            KnownCharacterCodes.Alan,
+            KnownCharacterCodes.John,
+            KnownCharacterCodes.Scott,
+            KnownCharacterCodes.Virgil
+        };
 
-            var nonExistentGame = new StandardGameSetupFactory().Create(
-                nonExistentGameId,
-                CreatedAtUtc,
-                turnOrder);
+        var podVehicles = new List<PodVehicleCode>
+        {
+            KnownPodVehicleCodes.Mole,
+            new("pod-vehicle-2")
+        };
+
+        var nonExistentGame = new StandardGameSetupFactory().Create(
+            nonExistentGameId,
+            CreatedAtUtc,
+            turnOrder,
+            podVehicles);
 
             // Act & Assert
             await Assert.ThrowsAsync<GameNotFoundException>(async () =>
@@ -335,16 +363,23 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
         {
             var options = CreateDbContextOptions();
 
-            var turnOrder = new List<CharacterCode>
-            {
-                KnownCharacterCodes.Gordon,
-                KnownCharacterCodes.LadyPenelope,
-            };
+        var turnOrder = new List<CharacterCode>
+        {
+            KnownCharacterCodes.Gordon,
+            KnownCharacterCodes.LadyPenelope,
+        };
 
-            var originalGame = new StandardGameSetupFactory().Create(
-                Guid.NewGuid(),
-                CreatedAtUtc,
-                turnOrder);
+        var podVehicles = new List<PodVehicleCode>
+        {
+            KnownPodVehicleCodes.Mole,
+            new("pod-vehicle-2")
+        };
+
+        var originalGame = new StandardGameSetupFactory().Create(
+            Guid.NewGuid(),
+            CreatedAtUtc,
+            turnOrder,
+            podVehicles);
 
             try
             {
@@ -444,18 +479,25 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
         {
             var options = CreateDbContextOptions();
 
-            var turnOrder = new List<CharacterCode>
-            {
-                KnownCharacterCodes.Alan,
-                KnownCharacterCodes.Scott,
-                KnownCharacterCodes.Virgil,
-                KnownCharacterCodes.LadyPenelope
-            };
+        var turnOrder = new List<CharacterCode>
+        {
+            KnownCharacterCodes.Alan,
+            KnownCharacterCodes.Scott,
+            KnownCharacterCodes.Virgil,
+            KnownCharacterCodes.LadyPenelope
+        };
 
-            var game = new StandardGameSetupFactory().Create(
-               Guid.NewGuid(),
-               CreatedAtUtc,
-               turnOrder);
+        var podVehicles = new List<PodVehicleCode>
+        {
+            KnownPodVehicleCodes.Mole,
+            new("pod-vehicle-2")
+        };
+
+        var game = new StandardGameSetupFactory().Create(
+           Guid.NewGuid(),
+           CreatedAtUtc,
+           turnOrder,
+           podVehicles);
 
             try
             {
