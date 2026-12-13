@@ -2,56 +2,71 @@
 using NSubstitute;
 using ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Components;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;
 using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner
 {
-    public class MovementPageTests : BunitContext
+    public class MovementPlannerPageTests : BunitContext
     {
+        private const string ThunderbirdTilesSelector = "ul[aria-label='Thunderbirds'] button";
+        private const string StartLocationSelector = "#startLocation";
+        private const string DestinationLocationSelector = "#destination";
+        private const string ValidateMovementButtonSelector = "button[data-testid='calculate-button']";
+
         [Fact]
-        public void CallsThunderbirdServiceOnInitialization()
+        public void DisplaysNoThunderbirdsMessageWhenNoThunderbirdsAvailable()
         {
             // Arrange
             var context = CreateTestContext();
+            context.ThunderbirdService.GetAllMobileVehicles().Returns([]);
 
             // Act
-            _ = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
             // Assert
-            context.ThunderbirdService.Received(1).GetAllMobileVehicles();
+            var noThunderbirdsMessage = cut.Find("p");
+            Assert.Equal("No Thunderbirds are available.", noThunderbirdsMessage.TextContent.Trim());
         }
 
         [Fact]
-        public void CallsMovementServiceWhenThunderbirdSelected()
+        public void ShouldRenderThunderbirdTilesOnInitialLoad()
         {
             // Arrange
             var context = CreateTestContext();
             context.ThunderbirdService.GetAllMobileVehicles().Returns(CreateThunderbirdMovementOptions());
 
-            var cut = Render<MovementPage>();
-
             // Act
-            cut.Find("#thunderbirdSelector").Change("TB2");
+            var cut = Render<MovementPlannerPage>();
 
             // Assert
-            context.MovementService.Received(1).GetAccessibleLocationsAsync(
-                Arg.Is<string>(x => x == "TB2")
-            );
+            var ThunderbirdTiles = cut.FindAll(ThunderbirdTilesSelector);
+
+            Assert.Equal(2, ThunderbirdTiles.Count);
         }
 
         [Fact]
-        public void ValidationButtonIsHiddenWhenThunderbirdNotSelected()
+        public void ShouldRenderSelectedThunderbird()
         {
             // Arrange
             var context = CreateTestContext();
+            context.ThunderbirdService.GetAllMobileVehicles().Returns(CreateThunderbirdMovementOptions());
 
             // Act
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
+
+            var thunderbirdTiles = cut.FindAll(ThunderbirdTilesSelector);
+            thunderbirdTiles[1].Click();
 
             // Assert
-            Assert.DoesNotContain(cut.Markup, "Validate Movement");
+            var details = cut.FindComponent<MovementPlannerDetails>();
+            Assert.Contains("Thunderbird 2", details.Markup);
+
+            context.MovementService.Received(1).GetAccessibleLocationsAsync(
+                Arg.Is<string>(x => x == "TB2")
+            );
         }
 
         [Fact]
@@ -63,14 +78,13 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner
             context.ThunderbirdService.GetAllMobileVehicles().Returns(CreateThunderbirdMovementOptions());
             context.MovementService.GetAccessibleLocationsAsync(Arg.Any<string>()).Returns(CreateMovementLocationOptions());
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
             // Act
-            cut.Find("#thunderbirdSelector").Change("TB2");
-            cut.Find("#destination").Change("L1");
+            cut.Find(DestinationLocationSelector).Change("L1");
 
             // Assert
-            var validateButton = cut.Find("button");
+            var validateButton = cut.Find(ValidateMovementButtonSelector);
             Assert.True(validateButton.HasAttribute("disabled"));
         }
 
@@ -83,14 +97,13 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner
             context.ThunderbirdService.GetAllMobileVehicles().Returns(CreateThunderbirdMovementOptions());
             context.MovementService.GetAccessibleLocationsAsync(Arg.Any<string>()).Returns(CreateMovementLocationOptions());
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
             // Act
-            cut.Find("#thunderbirdSelector").Change("TB2");
-            cut.Find("#startLocation").Change("L1");
+            cut.Find(StartLocationSelector).Change("L1");
 
             // Assert
-            var validateButton = cut.Find("button");
+            var validateButton = cut.Find(ValidateMovementButtonSelector);
             Assert.True(validateButton.HasAttribute("disabled"));
         }
 
@@ -103,42 +116,18 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner
             context.ThunderbirdService.GetAllMobileVehicles().Returns(CreateThunderbirdMovementOptions());
             context.MovementService.GetAccessibleLocationsAsync(Arg.Any<string>()).Returns(CreateMovementLocationOptions());
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
             // Act
-            cut.Find("#thunderbirdSelector").Change("TB2");
-            cut.Find("#startLocation").Change("L1");
-            cut.Find("#destination").Change("L2");
+            cut.Find(StartLocationSelector).Change("L1");
+            cut.Find(DestinationLocationSelector).Change("L2");
 
             // Assert
-            Assert.False(cut.Find("button").HasAttribute("disabled"));
+            Assert.False(cut.Find(ValidateMovementButtonSelector).HasAttribute("disabled"));
         }
 
         [Fact]
-        public async Task CallsMovementServiceOnValidationAsync()
-        {
-            // Arrange
-            var context = CreateTestContext();
-
-            var cut = Render<MovementPage>();
-
-            cut.Find("#thunderbirdSelector").Change("TB2");
-            cut.Find("#startLocation").Change("L1");
-            cut.Find("#destination").Change("L2");
-
-            // Act
-            cut.Find("[data-testid='calculate-button']").Click();
-
-            // Assert
-            await context.MovementService.Received(1).ValidateMovementAsync(
-                Arg.Is<string>(x => x == "TB2"),
-                Arg.Is<string>(x => x == "L1"),
-                Arg.Is<string>(x => x == "L2"),
-                Arg.Is<IReadOnlyList<string>>(x => x.Count == 0));
-        }
-
-        [Fact]
-        public void DisplaysValidationResultWhenResponseIsSuccessful()
+        public async Task DisplaysValidationResultWhenResponseIsSuccessfulAsync()
         {
             // Arrange
             var response = new MovementResultViewModel(
@@ -154,24 +143,29 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner
             context.MovementService.ValidateMovementAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>())
                 .Returns(response);
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
-            cut.Find("#thunderbirdSelector").Change("TB2");
-            cut.Find("#startLocation").Change("L1");
-            cut.Find("#destination").Change("L2");
+            cut.Find(StartLocationSelector).Change("L1");
+            cut.Find(DestinationLocationSelector).Change("L2");
 
             // Act
-            cut.Find("[data-testid='calculate-button']").Click();
+            cut.Find(ValidateMovementButtonSelector).Click();
 
             // Assert
             cut.WaitForAssertion(() =>
             {
                 cut.Find("[data-testid='validation-success']");
             });
+
+            await context.MovementService.Received(1).ValidateMovementAsync(
+                Arg.Is<string>(x => x == "TB1"),
+                Arg.Is<string>(x => x == "L1"),
+                Arg.Is<string>(x => x == "L2"),
+                Arg.Is<IReadOnlyList<string>>(x => x.Count == 0));
         }
 
         [Fact]
-        public void DisplaysValidationFailedWhenResponseIsNull()
+        public async Task DisplaysValidationFailedWhenResponseIsNullAsync()
         {
             // Arrange
             var context = CreateTestContext();
@@ -179,20 +173,25 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner
             context.MovementService.ValidateMovementAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<IReadOnlyList<string>>())
                 .Returns((MovementResultViewModel?)null);
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
-            cut.Find("#thunderbirdSelector").Change("TB2");
-            cut.Find("#startLocation").Change("L1");
-            cut.Find("#destination").Change("L2");
+            cut.Find(StartLocationSelector).Change("L1");
+            cut.Find(DestinationLocationSelector).Change("L2");
 
             // Act
-            cut.Find("[data-testid='calculate-button']").Click();
+            cut.Find(ValidateMovementButtonSelector).Click();
 
             // Assert
             cut.WaitForAssertion(() =>
             {
                 cut.Find("[data-testid='validation-error']");
             });
+
+            await context.MovementService.Received(1).ValidateMovementAsync(
+                Arg.Is<string>(x => x == "TB1"),
+                Arg.Is<string>(x => x == "L1"),
+                Arg.Is<string>(x => x == "L2"),
+                Arg.Is<IReadOnlyList<string>>(x => x.Count == 0));
         }
 
         [Fact]
@@ -213,17 +212,16 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.MovementPlanner
                     new SelectionOptionViewModel("the-sun", "The Sun")
                 ]);
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
             // Act
-            cut.Find("#thunderbirdSelector").Change("TB1");
-
             cut.WaitForAssertion(() =>
                 Assert.Contains("Indian Ocean", cut.Markup));
 
-            cut.Find("#startLocation").Change("indian-ocean");
+            cut.Find(StartLocationSelector).Change("indian-ocean");
 
-            cut.Find("#thunderbirdSelector").Change("TB2");
+            var tiles = cut.FindAll(ThunderbirdTilesSelector);
+            tiles[1].Click();
 
             // Assert
             cut.WaitForAssertion(() =>
