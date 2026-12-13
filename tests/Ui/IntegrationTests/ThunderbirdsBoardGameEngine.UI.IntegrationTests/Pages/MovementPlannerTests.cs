@@ -13,11 +13,15 @@ using Xunit;
 namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
 {
     [Collection("WireMock")]
-    public class MovementPageTests : BunitContext
+    public class MovementPlannerTests : BunitContext
     {
+        private const string StartLocationSelector = "#startLocation";
+        private const string DestinationLocationSelector = "#destination";
+        private const string ValidateMovementButtonSelector = "[data-testid='calculate-button']";
+
         private readonly MovementStub _movementStub;
 
-        public MovementPageTests(WireMockFixture wireMockFixture)
+        public MovementPlannerTests(WireMockFixture wireMockFixture)
         {
             var host = wireMockFixture.Host;
             host.Reset();
@@ -44,20 +48,21 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
             // Arrange
 
             // Act
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
             // Assert
             var cardOptions = cut
-                .FindAll("#thunderbirdSelector option")
+                .FindAll("ul[aria-label='Thunderbirds'] button")
                 .Select(o => o.TextContent.Trim())
                 .ToList();
 
-            Assert.Equal(5, cardOptions.Count - 1); // Subtract 1 for the default "Select a Thunderbird" option
+            Assert.Equal(5, cardOptions.Count);
         }
 
         [Fact]
         public void LoadsMovementLocationsWhenThunderbirdSelected()
         {
+            // Arrange
             var response = new AccessibleLocationsResponseDto
             {
                 AccessibleLocations =
@@ -78,10 +83,10 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
 
             _movementStub.RegisterGetAccessibleLocationsSuccess(response);
 
-            var cut = Render<MovementPage>();
+            // Act
+            var cut = Render<MovementPlannerPage>();
 
-            cut.Find("#thunderbirdSelector").Change("fab-1");
-
+            // Assert
             cut.WaitForAssertion(() =>
             {
                 var locationOptions = cut
@@ -116,14 +121,13 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
 
             _movementStub.RegisterValidateMovementSuccess(response);
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
-            cut.Find("#thunderbirdSelector").Change("fab-1");
-            cut.Find("#startLocation").Change("asia");
-            cut.Find("#destination").Change("europe");
+            cut.Find(StartLocationSelector).Change("asia");
+            cut.Find(DestinationLocationSelector).Change("europe");
 
             // Act
-            cut.Find("[data-testid='calculate-button']").Click();
+            cut.Find(ValidateMovementButtonSelector).Click();
 
             // Assert
             cut.WaitForAssertion(() =>
@@ -155,14 +159,13 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
 
             _movementStub.RegisterValidateMovementSuccess(response);
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
-            cut.Find("#thunderbirdSelector").Change("thunderbird-3");
-            cut.Find("#startLocation").Change("asia");
-            cut.Find("#destination").Change("europe");
+            cut.Find(StartLocationSelector).Change("asia");
+            cut.Find(DestinationLocationSelector).Change("europe");
 
             // Act
-            cut.Find("[data-testid='calculate-button']").Click();
+            cut.Find(ValidateMovementButtonSelector).Click();
 
             // Assert
             cut.WaitForAssertion(() =>
@@ -182,14 +185,13 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
             // Arrange
             _movementStub.RegisterValidateMovementError();
 
-            var cut = Render<MovementPage>();
+            var cut = Render<MovementPlannerPage>();
 
-            cut.Find("#thunderbirdSelector").Change("thunderbird-4");
-            cut.Find("#startLocation").Change("asia");
-            cut.Find("#destination").Change("europe");
+            cut.Find(StartLocationSelector).Change("asia");
+            cut.Find(DestinationLocationSelector).Change("europe");
 
             // Act
-            cut.Find("[data-testid='calculate-button']").Click();
+            cut.Find(ValidateMovementButtonSelector).Click();
 
             // Assert
             cut.WaitForAssertion(() =>
