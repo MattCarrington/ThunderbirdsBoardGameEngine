@@ -17,6 +17,24 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain
             PodVehicleCode = podVehicleCode;
         }
 
+        public static PodVehicleState Restore(PodVehicleCode podVehicleCode, bool isConstructed, LocationCode? currentLocation)
+        {
+            if (isConstructed && currentLocation == null)
+            {
+                throw new ArgumentException("Current location must be provided when the pod vehicle is constructed.");
+            }
+            if (!isConstructed && currentLocation != null)
+            {
+                throw new ArgumentException("Current location must be null when the pod vehicle is not constructed.");
+            }
+
+            return new PodVehicleState(podVehicleCode)
+            {
+                IsConstructed = isConstructed,
+                CurrentLocation = currentLocation
+            };
+        }
+
         public static PodVehicleState Blueprint(PodVehicleCode podVehicleCode)
         {
             return new PodVehicleState(podVehicleCode);
