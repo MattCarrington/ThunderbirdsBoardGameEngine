@@ -221,7 +221,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
             var existenceLookup = Substitute.For<ICharacterExistenceLookup>();
             existenceLookup.Exists(Arg.Any<CharacterCode>()).Returns(false);
 
-            var podVehicleLookup = Substitute.For<IPodVehicleLookup>();
+            var podVehicleLookup = Substitute.For<IPodVehicleCatalogLookup>();
             podVehicleLookup.GetAllPodVehicleCodes().Returns(
             [
                 KnownPodVehicleCodes.Mole,
@@ -351,7 +351,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
                     Arg.Any<CancellationToken>());
         }
 
-        private static IPodVehicleLookup CreatePodVehicleLookup()
+        private static IPodVehicleCatalogLookup CreatePodVehicleLookup()
         {
             var podVehicleCodes = new List<PodVehicleCode>
             {
@@ -359,7 +359,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.CreateGame
                 new("pod-vehicle-2")
             };
 
-            var podVehicleLookup = Substitute.For<IPodVehicleLookup>();
+            var podVehicleLookup = Substitute.For<IPodVehicleCatalogLookup>();
             podVehicleLookup.GetAllPodVehicleCodes().Returns(podVehicleCodes);
 
             return podVehicleLookup;

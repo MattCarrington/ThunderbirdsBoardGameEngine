@@ -11,14 +11,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.CreateGame
         private readonly IGameStateIntegrityValidator _gameStateIntegrityValidator;
         private readonly IGameRepository _gameRepository;
         private readonly ICharacterExistenceLookup _characterExistenceLookup;
-        private readonly IPodVehicleLookup _podVehicleLookup;
+        private readonly IPodVehicleCatalogLookup _podVehicleLookup;
 
         public CreateNewGameHandler(
             StandardGameSetupFactory standardGameSetupFactory,
             IGameStateIntegrityValidator gameStateIntegrityValidator,
             IGameRepository gameRepository,
             ICharacterExistenceLookup characterExistenceLookup,
-            IPodVehicleLookup podVehicleLookup)
+            IPodVehicleCatalogLookup podVehicleLookup)
         {
             _gameFactory = standardGameSetupFactory;
             _gameStateIntegrityValidator = gameStateIntegrityValidator;
