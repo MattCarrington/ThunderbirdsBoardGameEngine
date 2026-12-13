@@ -18,7 +18,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migra
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("game_state")
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -88,6 +88,27 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migra
                     b.ToTable("game_turn_order", "game_state");
                 });
 
+            modelBuilder.Entity("ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Records.PodVehicleStateRecord", b =>
+                {
+                    b.Property<Guid>("GameId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("PodVehicleCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("IsConstructed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LocationCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("GameId", "PodVehicleCode");
+
+                    b.ToTable("game_pod_vehicle_states", "game_state");
+                });
+
             modelBuilder.Entity("ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Records.ThunderbirdMachineStateRecord", b =>
                 {
                     b.Property<Guid>("GameId")
@@ -129,6 +150,17 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migra
                     b.Navigation("Game");
                 });
 
+            modelBuilder.Entity("ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Records.PodVehicleStateRecord", b =>
+                {
+                    b.HasOne("ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Records.GameRecord", "Game")
+                        .WithMany("PodVehicleStates")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+                });
+
             modelBuilder.Entity("ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Records.ThunderbirdMachineStateRecord", b =>
                 {
                     b.HasOne("ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Records.GameRecord", "Game")
@@ -143,6 +175,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migra
             modelBuilder.Entity("ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Records.GameRecord", b =>
                 {
                     b.Navigation("CharacterStates");
+
+                    b.Navigation("PodVehicleStates");
 
                     b.Navigation("ThunderbirdMachineStates");
 
