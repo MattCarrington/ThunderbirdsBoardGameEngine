@@ -2,7 +2,7 @@
 
 namespace ThunderbirdsBoardGameEngine.GameState.Application.CreateGame
 {
-    public interface IPodVehicleLookup
+    public interface IPodVehicleCatalogLookup
     {
         IReadOnlyList<PodVehicleCode> GetAllPodVehicleCodes();
     }
