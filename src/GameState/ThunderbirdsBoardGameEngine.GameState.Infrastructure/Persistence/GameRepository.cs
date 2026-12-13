@@ -36,6 +36,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
                 .Include(game => game.CharacterStates)
                 .Include(game => game.ThunderbirdMachineStates)
                 .Include(game => game.TurnOrderEntries)
+                .Include(game => game.PodVehicleStates)
                 .SingleOrDefaultAsync(
                     game => game.Id == gameId,
                     cancellationToken);
