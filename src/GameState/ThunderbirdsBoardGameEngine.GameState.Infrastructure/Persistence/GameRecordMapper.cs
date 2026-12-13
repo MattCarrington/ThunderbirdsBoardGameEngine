@@ -10,17 +10,43 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
         {
             var characterStates = game.Characters
                 .Select(cs =>
-                    new CharacterStateRecord { GameId = game.Id, CharacterCode = cs.Key.Value, ThunderbirdCode = cs.Value.Value })
+                    new CharacterStateRecord
+                    {
+                        GameId = game.Id,
+                        CharacterCode = cs.Key.Value,
+                        ThunderbirdCode = cs.Value.Value
+                    })
                 .ToList();
 
             var thunderbirdMachineStates = game.Machines
                 .Select(ms =>
-                    new ThunderbirdMachineStateRecord { GameId = game.Id, ThunderbirdCode = ms.Key.Value, LocationCode = ms.Value.Value })
+                    new ThunderbirdMachineStateRecord
+                    {
+                        GameId = game.Id,
+                        ThunderbirdCode = ms.Key.Value,
+                        LocationCode = ms.Value.Value
+                    })
                 .ToList();
 
             var turnOrderEntries = game.TurnOrder
                 .Select((characterCode, index) =>
-                    new GameTurnOrderEntryRecord { GameId = game.Id, Position = index, CharacterCode = characterCode.Value })
+                    new GameTurnOrderEntryRecord
+                    {
+                        GameId = game.Id,
+                        Position = index,
+                        CharacterCode = characterCode.Value
+                    })
+                .ToList();
+
+            var podVehicleStates = game.PodVehicles
+                .Select(pvs =>
+                    new PodVehicleStateRecord
+                    {
+                        GameId = game.Id,
+                        PodVehicleCode = pvs.Key.Value,
+                        IsConstructed = pvs.Value.IsConstructed,
+                        LocationCode = pvs.Value.CurrentLocation?.Value
+                    })
                 .ToList();
 
             var gameRecord = new GameRecord
@@ -32,7 +58,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
                 CharacterStates = characterStates,
                 ThunderbirdMachineStates = thunderbirdMachineStates,
                 ActiveTurnIndex = game.ActiveTurnIndex,
-                TurnOrderEntries = turnOrderEntries
+                TurnOrderEntries = turnOrderEntries,
+                PodVehicleStates = podVehicleStates
             };
 
             return gameRecord;
@@ -55,6 +82,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
                 .Select(entry => new CharacterCode(entry.CharacterCode))
                 .ToList();
 
+            var podVehicles = gameRecord.PodVehicleStates
+                .ToDictionary(
+                    pvs => new PodVehicleCode(pvs.PodVehicleCode),
+                    pvs => PodVehicleState.Restore(
+                        podVehicleCode: new PodVehicleCode(pvs.PodVehicleCode),
+                        isConstructed: pvs.IsConstructed,
+                        currentLocation: pvs.LocationCode != null ? new LocationCode(pvs.LocationCode) : null));
+
             var game = Game.Restore(
                 id: gameRecord.Id,
                 createdAtUtc: gameRecord.CreatedAtUtc,
@@ -64,7 +99,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
                 characters: characters,
                 turnOrder: turnOrder,
                 activeTurnIndex: gameRecord.ActiveTurnIndex,
-                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());    //  TODO: Map pod vehicle states from gameRecord
+                podVehicles: podVehicles);
 
             return game;
         }

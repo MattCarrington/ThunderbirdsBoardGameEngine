@@ -17,5 +17,7 @@
         public int ActiveTurnIndex { get; set; }
 
         public ICollection<GameTurnOrderEntryRecord> TurnOrderEntries { get; set; } = [];
+
+        public ICollection<PodVehicleStateRecord> PodVehicleStates { get; set; } = [];
     }
 }
