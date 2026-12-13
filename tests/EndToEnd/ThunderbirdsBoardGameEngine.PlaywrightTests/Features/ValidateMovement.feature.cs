@@ -17,7 +17,7 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Features
     
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "3.0.0.0")]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public partial class ValidateMovementFeature : object, Xunit.IClassFixture<ValidateMovementFeature.FixtureData>, Xunit.IAsyncLifetime
+    public partial class MovementPlannerFeature : object, Xunit.IClassFixture<MovementPlannerFeature.FixtureData>, Xunit.IAsyncLifetime
     {
         
         private global::Reqnroll.ITestRunner testRunner;
@@ -26,14 +26,13 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Features
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features", "ValidateMovement", "\tThe movement is validated based on the selected Thunderbird and the chosen start" +
-                " and destination locations.\r\n\tVehicles can only travel certain routes, so not al" +
-                "l routes will be valid.", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features", "MovementPlanner", "\tAs a player,\r\n\tI want to use the movement planner,\r\n\tso that I can plan a moveme" +
+                "nt route for a selected Thunderbird.", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
 #line 1 "ValidateMovement.feature"
 #line hidden
         
-        public ValidateMovementFeature(ValidateMovementFeature.FixtureData fixtureData, Xunit.ITestOutputHelper testOutputHelper)
+        public MovementPlannerFeature(MovementPlannerFeature.FixtureData fixtureData, Xunit.ITestOutputHelper testOutputHelper)
         {
             this._testOutputHelper = testOutputHelper;
         }
@@ -136,13 +135,11 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Features
         }
         
         [global::Xunit.FactAttribute(DisplayName="Player can validate movement route is valid")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "ValidateMovement")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "MovementPlanner")]
         [global::Xunit.TraitAttribute("Description", "Player can validate movement route is valid")]
-        [global::Xunit.TraitAttribute("Category", "tag1")]
         public async global::System.Threading.Tasks.Task PlayerCanValidateMovementRouteIsValid()
         {
-            string[] tagsOfScenario = new string[] {
-                    "tag1"};
+            string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "0";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Player can validate movement route is valid", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
@@ -187,12 +184,12 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             
             async System.Threading.Tasks.ValueTask Xunit.IAsyncLifetime.InitializeAsync()
             {
-                await ValidateMovementFeature.FeatureSetupAsync();
+                await MovementPlannerFeature.FeatureSetupAsync();
             }
             
             async System.Threading.Tasks.ValueTask System.IAsyncDisposable.DisposeAsync()
             {
-                await ValidateMovementFeature.FeatureTearDownAsync();
+                await MovementPlannerFeature.FeatureTearDownAsync();
             }
         }
     }

@@ -41,7 +41,7 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.StepDefinitions
 
             services.AddScoped<HomePage>();
             services.AddScoped<GameDashboardPage>();
-            services.AddScoped<MovementPage>();
+            services.AddScoped<MovementPlannerPage>();
             services.AddScoped<RescuePlannerPage>();
             services.AddScoped<FabCardReferenceLibraryPage>();
             services.AddScoped<EventCardReferenceLibraryPage>();

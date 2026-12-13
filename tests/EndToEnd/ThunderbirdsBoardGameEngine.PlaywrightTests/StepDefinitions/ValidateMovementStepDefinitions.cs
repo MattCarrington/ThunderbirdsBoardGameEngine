@@ -6,9 +6,9 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.StepDefinitions
     [Binding]
     public class ValidateMovementStepDefinitions
     {
-        private readonly MovementPage _page;
+        private readonly MovementPlannerPage _page;
 
-        public ValidateMovementStepDefinitions(MovementPage page)
+        public ValidateMovementStepDefinitions(MovementPlannerPage page)
         {
             _page = page ?? throw new ArgumentNullException(nameof(page));
         }

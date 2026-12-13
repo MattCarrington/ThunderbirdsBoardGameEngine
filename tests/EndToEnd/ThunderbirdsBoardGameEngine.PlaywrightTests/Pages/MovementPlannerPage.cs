@@ -3,20 +3,18 @@ using ThunderbirdsBoardGameEngine.PlaywrightTests.Support;
 
 namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Pages
 {
-    public class MovementPage
+    public class MovementPlannerPage
     {
         private readonly UiContext _ui;
         private readonly TestSettings _settings;
 
         private IPage Page => _ui.Page;
 
-        private ILocator ThunderbirdDropdown => Page.Locator("#thunderbirdSelector");
-
         private ILocator StartLocationDropdown => Page.Locator("#startLocation");
 
         private ILocator DestinationDropdown => Page.Locator("#destination");
 
-        public MovementPage(UiContext uiContext, TestSettings testSettings)
+        public MovementPlannerPage(UiContext uiContext, TestSettings testSettings)
         {
             _ui = uiContext ?? throw new ArgumentNullException(nameof(uiContext));
             _settings = testSettings ?? throw new ArgumentNullException(nameof(testSettings));
@@ -24,14 +22,17 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Pages
 
         public async Task GotoAsync()
         {
-            await Page.GotoAsync($"{_settings.BaseUrl}/movement");
+            await Page.GotoAsync($"{_settings.BaseUrl}/planner/movement");
             await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-            await Page.WaitForSelectorAsync("h3:text-is('Movement')");
+            await Page.WaitForSelectorAsync("h1:text-is('Movement Planner')");
         }
 
         public async Task SelectThunderbirdAsync(string thunderbirdName)
         {
-            await ThunderbirdDropdown.SelectOptionAsync(new SelectOptionValue { Label = thunderbirdName });
+            var thunderbirdButton = Page.GetByRole(AriaRole.List, new() { Name = "Thunderbirds", Exact = true })
+                .GetByRole(AriaRole.Button, new() { Name = thunderbirdName, Exact = true });
+
+            await thunderbirdButton.ClickAsync();
         }
 
         public async Task SelectStartLocationAsync(string locationName)

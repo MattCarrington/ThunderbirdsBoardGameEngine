@@ -1,9 +1,9 @@
-﻿Feature: ValidateMovement
+﻿Feature: MovementPlanner
 
-	The movement is validated based on the selected Thunderbird and the chosen start and destination locations.
-	Vehicles can only travel certain routes, so not all routes will be valid.
+	As a player,
+	I want to use the movement planner,
+	so that I can plan a movement route for a selected Thunderbird.
 
-@tag1
 Scenario: Player can validate movement route is valid
 	Given "Thunderbird 4" is selected
 	And "Europe" is selected as the start location
