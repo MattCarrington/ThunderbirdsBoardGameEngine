@@ -83,7 +83,7 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Pages
         public async Task AssertThunderbirdLocationAsync(string thunderbirdName, string expectedLocation)
         {
             var row = GetMachineRow(thunderbirdName);
-            var locationCell = row.GetByRole(AriaRole.Cell).Nth(0);
+            var locationCell = row.GetByRole(AriaRole.Cell).Nth(1);
 
             await Assertions.Expect(locationCell)
                 .ToHaveTextAsync(expectedLocation);
@@ -92,7 +92,7 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Pages
         public async Task AssertCharacterAboardAsync(string characterName, string thunderbirdCode)
         {
             var row = GetMachineRow(thunderbirdCode);
-            var locationCell = row.GetByRole(AriaRole.Cell).Nth(1);
+            var locationCell = row.GetByRole(AriaRole.Cell).Nth(2);
             await Assertions.Expect(locationCell)
                 .ToContainTextAsync(characterName);
         }
