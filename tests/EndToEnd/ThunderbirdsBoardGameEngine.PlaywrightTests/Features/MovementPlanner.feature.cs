@@ -29,7 +29,7 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Features
         private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features", "MovementPlanner", "\tAs a player,\r\n\tI want to use the movement planner,\r\n\tso that I can plan a moveme" +
                 "nt route for a selected Thunderbird.", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
-#line 1 "ValidateMovement.feature"
+#line 1 "MovementPlanner.feature"
 #line hidden
         
         public MovementPlannerFeature(MovementPlannerFeature.FixtureData fixtureData, Xunit.ITestOutputHelper testOutputHelper)
@@ -106,7 +106,7 @@ namespace ThunderbirdsBoardGameEngine.PlaywrightTests.Features
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/ValidateMovement.feature.ndjson", 3);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/MovementPlanner.feature.ndjson", 3);
         }
         
         async System.Threading.Tasks.ValueTask Xunit.IAsyncLifetime.InitializeAsync()

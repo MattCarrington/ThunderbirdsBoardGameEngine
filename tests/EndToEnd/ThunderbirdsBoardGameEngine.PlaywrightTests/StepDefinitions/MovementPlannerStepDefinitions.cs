@@ -4,11 +4,11 @@ using ThunderbirdsBoardGameEngine.PlaywrightTests.Pages;
 namespace ThunderbirdsBoardGameEngine.PlaywrightTests.StepDefinitions
 {
     [Binding]
-    public class ValidateMovementStepDefinitions
+    public class MovementPlannerStepDefinitions
     {
         private readonly MovementPlannerPage _page;
 
-        public ValidateMovementStepDefinitions(MovementPlannerPage page)
+        public MovementPlannerStepDefinitions(MovementPlannerPage page)
         {
             _page = page ?? throw new ArgumentNullException(nameof(page));
         }
