@@ -1,0 +1,40 @@
+﻿@page "/planner/movement"
+@using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Components
+@using ThunderbirdsBoardGameEngine.UI.Features.Shared.Components
+
+<PageTitle>Movement Planner</PageTitle>
+
+<h1>Movement Planner</h1>
+
+@if (_mobileThunderbirds.FirstOrDefault(thunderbird => thunderbird.Key == _thunderbirdCode) is not { } selectedThunderbird)
+{
+    <p>No Thunderbirds are available.</p>
+}
+else
+{
+    <div class="row g-3 movement-planner" data-thunderbird-code="@_thunderbirdCode">
+        <div class="col-md-4">
+            <ReferenceCardSelector 
+                Cards="_mobileThunderbirds"
+                SelectedCardCode="@_thunderbirdCode"
+                SelectedCardCodeChanged="OnThunderbirdChanged"
+                Label="Thunderbirds"/>
+        </div>
+        <div class="col-md-8">
+            <MovementPlannerDetails @key="_thunderbirdCode"
+                                    ThunderbirdName="@selectedThunderbird.DisplayName"
+                                    Locations="_movementLocations"
+                                    StartLocationCode="@_startLocationCode"
+                                    StartLocationChanged="OnStartLocationChanged"
+                                    DestinationCode="@_destinationCode"
+                                    DestinationChanged="OnDestinationChanged"
+                                    EventCards="_eventCardModifiers"
+                                    SelectedEventCards="_selectedEventCardKeys"
+                                    EventCardChanged="OnEventCardChanged"
+                                    IsValidationDisabled="IsValidationDisabled"
+                                    ValidateClicked="ValidateMovement"
+                                    ValidationResult="_validationResult"
+                                    ValidationFailed="_validationFailed" />
+        </div>
+    </div>
+}

@@ -1,7 +1,7 @@
 ﻿using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
 
 namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures
 {
@@ -13,8 +13,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures
         public IMovementClientService MovementService { get; }
             = Substitute.For<IMovementClientService>();
 
-        public IEventCardMovementService EventCardMovementService { get; }
-            = Substitute.For<IEventCardMovementService>();
+        public IMovementPlannerCardOptionsService EventCardMovementService { get; }
+            = Substitute.For<IMovementPlannerCardOptionsService>();
 
         public MovementPageTestContext(BunitContext context)
         {

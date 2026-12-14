@@ -1,9 +1,8 @@
 ﻿using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Services;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Interfaces;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Mappers;
-using ThunderbirdsBoardGameEngine.UI.Features.Movement.Services;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
+using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Services;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Services;
@@ -22,7 +21,7 @@ namespace ThunderbirdsBoardGameEngine.UI
             services.AddScoped<IRescueClientService, RescueClientService>();
             services.AddScoped<IThunderbirdMovementOptionsService, ThunderbirdMovementOptionsService>();
             services.AddScoped<IMovementClientService, MovementClientService>();
-            services.AddScoped<IEventCardMovementService, EventCardMovementService>();
+            services.AddScoped<IMovementPlannerCardOptionsService, MovementPlannerCardOptionsService>();
             services.AddScoped<IFabCardService, FabCardService>();
             services.AddScoped<IEventCardService, EventCardService>();
 
@@ -30,8 +29,6 @@ namespace ThunderbirdsBoardGameEngine.UI
 
             services.AddSingleton<DisasterCardMapper>();
             services.AddSingleton<RescueClientMapper>();
-            services.AddSingleton<MovementResultMapper>();
-            services.AddSingleton<MovementLocationOptionsMapper>();
             services.AddSingleton<GameDashboardMapper>();
 
             return services;

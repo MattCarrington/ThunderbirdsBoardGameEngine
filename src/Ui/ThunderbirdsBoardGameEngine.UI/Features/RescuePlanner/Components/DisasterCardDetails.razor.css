@@ -11,9 +11,3 @@
     border-inline-start: 0.25rem solid var(--section-accent);
     padding-inline-start: 0.5rem;
 }
-
-.rescue-result {
-    color: var(--brand-navy);
-    background-color: #FBF7ED;
-    border-color: var(--brand-gold);
-}
