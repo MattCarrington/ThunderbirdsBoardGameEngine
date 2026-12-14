@@ -609,7 +609,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard
 
                 var destinationRow = cut.Find("[data-testid='machine-thunderbird-2']");
 
-                Assert.Contains("Empty", sourceRow.TextContent);
+                Assert.Contains("Free", sourceRow.TextContent);
                 Assert.Contains("Scott", destinationRow.TextContent);
             });
 
@@ -690,7 +690,7 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard
                 var destinationRow = cut.Find("[data-testid='machine-thunderbird-2']");
 
                 Assert.Contains("Scott", sourceRow.TextContent);
-                Assert.Contains("Empty", destinationRow.TextContent);
+                Assert.Contains("Free", destinationRow.TextContent);
             });
         }
 
