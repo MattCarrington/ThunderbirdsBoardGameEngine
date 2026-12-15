@@ -1,7 +1,5 @@
-﻿using AngleSharp.Css.Dom;
-using AngleSharp.Dom;
+﻿using AngleSharp.Dom;
 using Bunit;
-using System.Text.RegularExpressions;
 using ThunderbirdsBoardGameEngine.UI.ComponentTests.Factories;
 using ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard;

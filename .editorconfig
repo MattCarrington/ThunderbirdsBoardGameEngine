@@ -71,6 +71,14 @@ dotnet_style_prefer_is_null_check_over_reference_equality_method = true:suggesti
 # Prefer simplified Boolean expressions
 dotnet_style_prefer_simplified_boolean_expressions = true:suggestion
 
+# Using directives
+csharp_using_directive_placement = outside_namespace:suggestion
+dotnet_diagnostic.IDE0005.severity = warning
+
+# Using directive ordering
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
 # EF Core generated migrations and model snapshots
 [**/Migrations/*.cs]
 generated_code = true

@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Components;
-using System.Diagnostics.CodeAnalysis;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Services;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.ViewModels;

@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using System.Net;
+﻿using System.Net;
 using ThunderbirdsBoardGameEngine.Client.Core;
 using ThunderbirdsBoardGameEngine.GameState.Client.IntegrationTests.Fixtures;
 using ThunderbirdsBoardGameEngine.GameState.Client.Interfaces.V1;

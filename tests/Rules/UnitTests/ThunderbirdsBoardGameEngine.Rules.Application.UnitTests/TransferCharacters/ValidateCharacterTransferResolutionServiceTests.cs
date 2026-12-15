@@ -4,7 +4,6 @@ using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.Rules.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.Rules.Application.TransferCharacters.Interfaces;
 using ThunderbirdsBoardGameEngine.Rules.Application.TransferCharacters.TransferValidation;
-using ThunderbirdsBoardGameEngine.Rules.Domain.TransferCharacters;
 using ThunderbirdsBoardGameEngine.Rules.Domain.TransferCharacters.Evaluation;
 
 namespace ThunderbirdsBoardGameEngine.Rules.Application.UnitTests.TransferCharacters

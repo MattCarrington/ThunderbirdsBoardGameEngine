@@ -8,7 +8,6 @@ using ThunderbirdsBoardGameEngine.UI.ComponentTests.Factories;
 using ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Components;
-using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Services;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.ViewModels;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;

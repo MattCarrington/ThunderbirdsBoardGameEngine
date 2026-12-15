@@ -1,5 +1,4 @@
-﻿using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
-using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.ViewModels;
+﻿using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.ViewModels;
 
 namespace ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Interfaces
 {
