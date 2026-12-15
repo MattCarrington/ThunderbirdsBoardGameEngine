@@ -45,3 +45,31 @@ dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 
 dotnet_naming_style.underscore_camel_case.required_prefix = _
 dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+
+# Prefer file-scoped namespaces
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Place using directives outside namespaces
+csharp_using_directive_placement = outside_namespace:suggestion
+
+# Prefer language keywords over framework type names
+dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
+dotnet_style_predefined_type_for_member_access = true:suggestion
+
+# Prefer var when the type is apparent
+csharp_style_var_when_type_is_apparent = true:suggestion
+
+# Prefer readonly fields where possible
+dotnet_style_readonly_field = true:suggestion
+
+# Avoid unnecessary this qualification
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
+
+# Prefer null pattern matching over ReferenceEquals
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:suggestion
+
+# Prefer simplified Boolean expressions
+dotnet_style_prefer_simplified_boolean_expressions = true:suggestion
