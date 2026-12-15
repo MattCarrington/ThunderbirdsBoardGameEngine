@@ -1,0 +1,16 @@
+root = true
+
+[*.cs]
+
+# Operator placement
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+
+# Prefer block-bodied methods
+csharp_style_expression_bodied_methods = false:suggestion
+
+# Prefer expression-bodied properties
+csharp_style_expression_bodied_properties = true:suggestion
+
+# Always require braces
+csharp_prefer_braces = true
+dotnet_diagnostic.IDE0011.severity = warning
