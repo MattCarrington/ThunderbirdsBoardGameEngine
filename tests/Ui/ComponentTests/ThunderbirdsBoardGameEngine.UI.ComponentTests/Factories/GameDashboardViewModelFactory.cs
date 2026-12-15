@@ -10,7 +10,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Factories
             string locationCode = "south-pacific",
             string locationDisplayName = "South Pacific",
             IReadOnlyList<OccupantsDashboardViewModel>? occupants = null,
-            int characterCapacity = 1, int topSpeed = 1)
+            int characterCapacity = 1,
+            int topSpeed = 1)
         {
             return new ThunderbirdMachinesDashboardViewModel(
                 ThunderbirdCode: thunderbirdCode,
