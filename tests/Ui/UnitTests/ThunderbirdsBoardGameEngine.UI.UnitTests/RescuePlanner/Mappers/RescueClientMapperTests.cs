@@ -2,7 +2,7 @@
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.ReferenceData.Testing.Builders;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.CalculateRescueTarget;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Mappers;
 using Xunit;
 

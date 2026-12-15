@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.RateLimiting;
 using ThunderbirdsBoardGameEngine.Api.Mappers.Rules.V1;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.Rules.Application.Movement.AccessibleLocations;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.AccessibleLocations.V1;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.AccessibleLocations;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.ValidateMovement;
 
 namespace ThunderbirdsBoardGameEngine.Api.Controllers.Rules.V1
 {

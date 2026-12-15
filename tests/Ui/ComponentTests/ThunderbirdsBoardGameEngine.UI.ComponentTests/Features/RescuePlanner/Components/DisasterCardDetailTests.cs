@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Bunit;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.Components;
 using ThunderbirdsBoardGameEngine.UI.Features.RescuePlanner.ViewModels;

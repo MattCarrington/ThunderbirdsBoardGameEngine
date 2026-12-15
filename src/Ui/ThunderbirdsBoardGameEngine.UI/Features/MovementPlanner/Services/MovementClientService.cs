@@ -1,7 +1,7 @@
 ﻿using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.ValidateMovement;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Interfaces;
 using ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner.Models;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;

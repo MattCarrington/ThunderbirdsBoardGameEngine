@@ -2,8 +2,10 @@
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.DetermineFabCardBonus.V1;
+using System.Net;
+using System.Net.Http.Json;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.CalculateRescueTarget;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.DetermineFabCardBonus;
 using ThunderbirdsBoardGameEngine.Rules.WireMock.Stubs.V1;
 using ThunderbirdsBoardGameEngine.TestUtils.WireMock.xUnit.Fixtures;
 using WireMock.Server;

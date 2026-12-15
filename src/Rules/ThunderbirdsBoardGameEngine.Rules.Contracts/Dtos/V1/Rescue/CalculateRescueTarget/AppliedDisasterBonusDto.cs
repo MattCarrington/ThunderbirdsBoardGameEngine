@@ -1,4 +1,4 @@
-﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1
+﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.CalculateRescueTarget
 {
     /// <summary>
     /// Represents a data transfer object that describes a bonus applied as a result of a disaster resolution calculation.

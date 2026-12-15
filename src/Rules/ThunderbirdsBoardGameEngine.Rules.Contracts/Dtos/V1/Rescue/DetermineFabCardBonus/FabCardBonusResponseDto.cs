@@ -1,4 +1,4 @@
-﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.DetermineFabCardBonus.V1
+﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.DetermineFabCardBonus
 {
     /// <summary>
     /// Represents the appropriate FAB card bonus for a given disaster card. This DTO contains the code of the FAB card and the associated bonus value that can be applied during a rescue operation.

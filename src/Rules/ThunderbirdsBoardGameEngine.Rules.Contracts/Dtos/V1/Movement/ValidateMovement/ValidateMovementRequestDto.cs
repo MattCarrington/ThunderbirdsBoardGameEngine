@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Validation;
 
-namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1
+namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.ValidateMovement
 {
     /// <summary>
     /// Represents the data required to validate a movement action from a starting location to a destination location.

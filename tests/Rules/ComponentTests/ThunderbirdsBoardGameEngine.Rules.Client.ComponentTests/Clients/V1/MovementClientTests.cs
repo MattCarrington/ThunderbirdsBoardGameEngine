@@ -1,8 +1,8 @@
 ﻿using System.Net;
 using Microsoft.Extensions.DependencyInjection;
 using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.AccessibleLocations.V1;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.AccessibleLocations;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.ValidateMovement;
 using ThunderbirdsBoardGameEngine.Rules.WireMock;
 using ThunderbirdsBoardGameEngine.TestUtils.Rules.Factories;
 using ThunderbirdsBoardGameEngine.TestUtils.WireMock.xUnit.Fixtures;
