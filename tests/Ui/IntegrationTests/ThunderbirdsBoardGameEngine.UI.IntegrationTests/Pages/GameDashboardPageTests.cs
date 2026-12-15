@@ -241,14 +241,14 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
                 var thunderbirdOneFreeOccupancySlots = sourceRow.QuerySelectorAll(".empty-crew-slot");
 
                 var destinationRow = cut.Find("[data-testid='machine-thunderbird-2']");
-                var thungbirdTwoFreeOccupancySlots = destinationRow.QuerySelectorAll(".empty-crew-slot");
+                var thunderbirdTwoFreeOccupancySlots = destinationRow.QuerySelectorAll(".empty-crew-slot");
 
                 Assert.DoesNotContain("Scott", sourceRow.TextContent);
                 Assert.Equal(2, thunderbirdOneFreeOccupancySlots.Count);
 
                 Assert.Contains("Virgil", destinationRow.TextContent);
                 Assert.Contains("Scott", destinationRow.TextContent);
-                Assert.Single(thungbirdTwoFreeOccupancySlots);
+                Assert.Single(thunderbirdTwoFreeOccupancySlots);
             });
         }
 
