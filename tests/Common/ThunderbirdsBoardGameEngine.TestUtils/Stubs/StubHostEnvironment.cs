@@ -56,7 +56,9 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             string applicationName)
         {
             if (string.IsNullOrWhiteSpace(contentRootPath))
+            {
                 throw new ArgumentException("Content root path is required.", nameof(contentRootPath));
+            }
 
             ContentRootPath = Path.GetFullPath(contentRootPath);
             ContentRootFileProvider = fileProvider ?? throw new ArgumentNullException(nameof(fileProvider));
@@ -109,7 +111,9 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
         public void Dispose()
         {
             if (_disposeProvider && ContentRootFileProvider is IDisposable d)
+            {
                 d.Dispose();
+            }
         }
     }
 }
