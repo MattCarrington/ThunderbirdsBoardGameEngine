@@ -46,11 +46,8 @@ dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 dotnet_naming_style.underscore_camel_case.required_prefix = _
 dotnet_naming_style.underscore_camel_case.capitalization = camel_case
 
-# Prefer file-scoped namespaces
-csharp_style_namespace_declarations = file_scoped:suggestion
-
-# Place using directives outside namespaces
-csharp_using_directive_placement = outside_namespace:suggestion
+# Prefer block-scoped namespaces
+csharp_style_namespace_declarations = block_scoped:suggestion
 
 # Prefer language keywords over framework type names
 dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
