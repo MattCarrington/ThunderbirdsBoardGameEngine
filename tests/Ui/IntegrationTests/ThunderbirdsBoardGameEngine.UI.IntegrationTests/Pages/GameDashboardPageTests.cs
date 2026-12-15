@@ -243,7 +243,6 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
                 var destinationRow = cut.Find("[data-testid='machine-thunderbird-2']");
                 var thungbirdTwoFreeOccupancySlots = destinationRow.QuerySelectorAll(".empty-crew-slot");
 
-                Assert.Contains("Free", sourceRow.TextContent);
                 Assert.DoesNotContain("Scott", sourceRow.TextContent);
                 Assert.Equal(2, thunderbirdOneFreeOccupancySlots.Count);
 

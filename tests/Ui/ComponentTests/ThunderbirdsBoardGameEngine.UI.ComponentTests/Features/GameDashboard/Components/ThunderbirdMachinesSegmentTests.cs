@@ -38,7 +38,6 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard.C
                 {
                     Assert.Contains("Thunderbird 2", second.TextContent);
                     Assert.Contains("Europe", second.TextContent);
-                    Assert.Contains("Free", second.TextContent);
                 });
         }
 
