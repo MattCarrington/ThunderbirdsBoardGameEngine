@@ -75,12 +75,14 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             string contentRootPath,
             string environmentName = "Development",
             string applicationName = "TestApp")
-            => new(
-                contentRootPath,
-                new NullFileProvider(),
-                disposeProvider: false,
-                environmentName,
-                applicationName);
+        {
+            return new(
+                        contentRootPath,
+                        new NullFileProvider(),
+                        disposeProvider: false,
+                        environmentName,
+                        applicationName);
+        }
 
         /// <summary>
         /// Create a stub with a <see cref="PhysicalFileProvider"/> rooted at the content root.
@@ -90,12 +92,14 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             string contentRootPath,
             string environmentName = "Development",
             string applicationName = "TestApp")
-            => new(
-                contentRootPath,
-                new PhysicalFileProvider(Path.GetFullPath(contentRootPath)),
-                disposeProvider: true,
-                environmentName,
-                applicationName);
+        {
+            return new(
+                        contentRootPath,
+                        new PhysicalFileProvider(Path.GetFullPath(contentRootPath)),
+                        disposeProvider: true,
+                        environmentName,
+                        applicationName);
+        }
 
         /// <summary>
         /// Create a stub with a caller-supplied provider (DIP). Set <paramref name="disposeProvider"/> if you want the stub to dispose it.
@@ -106,7 +110,9 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             bool disposeProvider = false,
             string environmentName = "Development",
             string applicationName = "TestApp")
-            => new(contentRootPath, provider, disposeProvider, environmentName, applicationName);
+        {
+            return new(contentRootPath, provider, disposeProvider, environmentName, applicationName);
+        }
 
         public void Dispose()
         {

@@ -24,7 +24,7 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.MovementPlanner
         private string? _startLocationCode = string.Empty;
         private string? _destinationCode = string.Empty;
 
-        private HashSet<string> _selectedEventCardKeys = [];
+        private readonly HashSet<string> _selectedEventCardKeys = [];
 
         private MovementResultViewModel? _validationResult;
         private bool _isValidating = false;

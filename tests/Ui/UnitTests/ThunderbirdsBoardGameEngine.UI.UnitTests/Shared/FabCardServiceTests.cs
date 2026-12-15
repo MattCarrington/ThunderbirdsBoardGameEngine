@@ -28,7 +28,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.Shared
             );
 
             var catalog = Substitute.For<IFabCardDefinitionCatalog>();
-            catalog.GetAll().Returns(new[] { fabCard1, fabCard2 }.ToImmutableArray());
+            catalog.GetAll().Returns([fabCard1, fabCard2]);
 
             var service = new FabCardService(catalog);
 

@@ -9,7 +9,7 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1
 {
     public class RescueMappingExtensionsTests
     {
-        private static readonly CardCode ValidDisasterCardCode = new CardCode("card-code-123");
+        private static readonly CardCode ValidDisasterCardCode = new("card-code-123");
 
         [Fact]
         public void ToQuery_ValidDto_ReturnsExpectedQuery()

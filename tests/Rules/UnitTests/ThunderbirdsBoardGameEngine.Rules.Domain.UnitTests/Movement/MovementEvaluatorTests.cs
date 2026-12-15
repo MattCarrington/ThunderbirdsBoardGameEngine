@@ -120,7 +120,7 @@ namespace ThunderbirdsBoardGameEngine.Rules.Domain.UnitTests.Movement
 
         private static MovementEvaluationInput CreateMovementInput(int topSpeed)
         {
-            return CreateMovementInput(topSpeed, Enumerable.Empty<CardCode>());
+            return CreateMovementInput(topSpeed, []);
         }
 
         private static MovementEvaluationInput CreateMovementInput(int topSpeed, IEnumerable<CardCode> eventCards)

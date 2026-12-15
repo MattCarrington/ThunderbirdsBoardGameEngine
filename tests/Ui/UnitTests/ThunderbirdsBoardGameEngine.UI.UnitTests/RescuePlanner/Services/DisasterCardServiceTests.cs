@@ -19,7 +19,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
             // Arrange
             var disaster = CreateMinimalDisaster("DC001");
             var disasterCatalog = Substitute.For<IDisasterDefinitionCatalog>();
-            disasterCatalog.GetAll().Returns(new[] { disaster }.ToImmutableArray());
+            disasterCatalog.GetAll().Returns([disaster]);
 
             var mapper = CreateMapper();
 
@@ -66,7 +66,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
             );
 
             var catalog = Substitute.For<IDisasterDefinitionCatalog>();
-            catalog.GetAll().Returns(new[] { disaster1, disaster2, disaster3 }.ToImmutableArray());
+            catalog.GetAll().Returns([disaster1, disaster2, disaster3]);
 
             var mapper = CreateMapper();
 
@@ -87,7 +87,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.RescuePlanner.Services
         {
             // Arrange
             var catalog = Substitute.For<IDisasterDefinitionCatalog>();
-            catalog.GetAll().Returns(ImmutableArray<ReferenceDisasterDefinition>.Empty);
+            catalog.GetAll().Returns([]);
 
             var mapper = CreateMapper();
 

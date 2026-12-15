@@ -28,7 +28,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.Shared
             );
 
             var catalog = Substitute.For<IEventCardDefinitionCatalog>();
-            catalog.GetAll().Returns(new[] { eventCard1, eventCard2 }.ToImmutableArray());
+            catalog.GetAll().Returns([eventCard1, eventCard2]);
 
             var service = new EventCardService(catalog);
 
