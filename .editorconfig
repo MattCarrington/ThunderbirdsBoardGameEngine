@@ -14,3 +14,7 @@ csharp_style_expression_bodied_properties = true:suggestion
 # Always require braces
 csharp_prefer_braces = true
 dotnet_diagnostic.IDE0011.severity = warning
+
+# Prefer traditional constructors over primary constructors
+csharp_style_prefer_primary_constructors = false
+dotnet_diagnostic.IDE0290.severity = none
