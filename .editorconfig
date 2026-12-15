@@ -70,3 +70,7 @@ dotnet_style_prefer_is_null_check_over_reference_equality_method = true:suggesti
 
 # Prefer simplified Boolean expressions
 dotnet_style_prefer_simplified_boolean_expressions = true:suggestion
+
+# EF Core generated migrations and model snapshots
+[**/Migrations/*.cs]
+generated_code = true
