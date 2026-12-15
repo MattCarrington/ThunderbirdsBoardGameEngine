@@ -17,7 +17,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Mappers
         {
             // Arrange
             var thunderbirdCode = new ThunderbirdCode("tb1");
-            var thunderbird = CreateThunderbird(thunderbirdCode.Value, "Thunderbird 1", 3);
+            var thunderbird = CreateThunderbird(thunderbirdCode.Value, "Thunderbird 1", 3, 1);
 
             var locationCode = new LocationCode("loc1");
             var location = CreateLocation(locationCode.Value, "Location 1");
@@ -63,6 +63,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Mappers
             var thunderbirdMachine = Assert.Single(result.ThunderbirdMachines);
             Assert.Equal(thunderbird.DisplayName, thunderbirdMachine.ThunderbirdDisplayName);
             Assert.Equal(location.DisplayName, thunderbirdMachine.LocationDisplayName);
+            Assert.Equal(thunderbird.TopSpeed, thunderbirdMachine.TopSpeed);
+            Assert.Equal(thunderbird.CharacterCapacity, thunderbirdMachine.CharacterCapacity);
 
             var occupant = Assert.Single(thunderbirdMachine.Occupants);
             Assert.Equal(characterOne.DisplayName, occupant.CharacterDisplayName);
@@ -107,7 +109,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Mappers
             };
 
             var thunderbirdCatalog = Substitute.For<IThunderbirdDefinitionCatalog>();
-            thunderbirdCatalog.GetByCode(Arg.Any<ThunderbirdCode>()).Returns(CreateThunderbird("tb1", "Thunderbird 1", 1));
+            thunderbirdCatalog.GetByCode(Arg.Any<ThunderbirdCode>()).Returns(CreateThunderbird("tb1", "Thunderbird 1", 1, 1));
 
             var locationCatalog = Substitute.For<ILocationDefinitionCatalog>();
             locationCatalog.GetByCode(Arg.Any<LocationCode>()).Returns(CreateLocation("loc1", "Location 1"));
@@ -159,8 +161,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Mappers
         public void ToViewModel_WhenMultipleThunderbirds_ShouldResolveAllLists()
         {
             // Arrange
-            var thunderbird1 = CreateThunderbird("tb1", "Thunderbird 1", 1);
-            var thunderbird2 = CreateThunderbird("tb2", "Thunderbird 2", 2);
+            var thunderbird1 = CreateThunderbird("tb1", "Thunderbird 1", 1, 1);
+            var thunderbird2 = CreateThunderbird("tb2", "Thunderbird 2", 2, 2);
 
             var location1 = CreateLocation("loc1", "Location 1");
             var location2 = CreateLocation("loc2", "Location 2");
@@ -262,13 +264,13 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Mappers
             Assert.Throws<InvalidOperationException>(() => mapper.ToViewModel(dto));
         }
 
-        private static ReferenceThunderbirdDefinition CreateThunderbird(string code, string displayName, int characterCapacity)
+        private static ReferenceThunderbirdDefinition CreateThunderbird(string code, string displayName, int characterCapacity, int topSpeed)
         {
             return ReferenceDefinitionFactory.Thunderbird(
                 new ThunderbirdCode(code),
                 displayName,
                 MovementDomain.Earth,
-                topSpeed: 1,
+                topSpeed: topSpeed,
                 characterCapacity: characterCapacity);
         }
 

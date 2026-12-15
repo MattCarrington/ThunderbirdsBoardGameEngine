@@ -10,7 +10,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Factories
             string locationCode = "south-pacific",
             string locationDisplayName = "South Pacific",
             IReadOnlyList<OccupantsDashboardViewModel>? occupants = null,
-            int characterCapacity = 1)
+            int characterCapacity = 1,
+            int topSpeed = 1)
         {
             return new ThunderbirdMachinesDashboardViewModel(
                 ThunderbirdCode: thunderbirdCode,
@@ -18,7 +19,8 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Factories
                 LocationCode: locationCode,
                 LocationDisplayName: locationDisplayName,
                 Occupants: occupants ?? [],
-                CharacterCapacity: characterCapacity);
+                CharacterCapacity: characterCapacity,
+                TopSpeed: topSpeed);
         }
 
         public static OccupantsDashboardViewModel CreateOccupant(

@@ -1,9 +1,9 @@
 ﻿using Bunit;
+using GraphQLParser;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Configuration;
 using ThunderbirdsBoardGameEngine.GameState.Client.Extensions;
 using ThunderbirdsBoardGameEngine.GameState.Contracts.Dtos.V1;
-using ThunderbirdsBoardGameEngine.GameState.Domain;
 using ThunderbirdsBoardGameEngine.GameState.WireMock;
 using ThunderbirdsBoardGameEngine.GameState.WireMock.Stubs.V1;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
@@ -198,7 +198,8 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
                         LocationCode = KnownLocationCodes.SouthPacific.Value,
                         OccupantCharacterCodes = []
                     },
-                    new()                     {
+                    new()
+                    {
                         ThunderbirdCode = KnownThunderbirdCodes.Thunderbird2.Value,
                         LocationCode = KnownLocationCodes.SouthPacific.Value,
                         OccupantCharacterCodes = [
@@ -234,18 +235,20 @@ namespace ThunderbirdsBoardGameEngine.UI.IntegrationTests.Pages
             // Assert
             cut.WaitForAssertion(() =>
             {
-                Assert.Empty(
-                    cut.FindComponents<TransferCharactersDialog>());
+                Assert.Empty(cut.FindComponents<TransferCharactersDialog>());
 
-                var sourceRow =
-                    cut.Find("[data-testid='machine-thunderbird-1']");
+                var sourceRow = cut.Find("[data-testid='machine-thunderbird-1']");
+                var thunderbirdOneFreeOccupancySlots = sourceRow.QuerySelectorAll(".empty-crew-slot");
 
-                var destinationRow =
-                    cut.Find("[data-testid='machine-thunderbird-2']");
+                var destinationRow = cut.Find("[data-testid='machine-thunderbird-2']");
+                var thunderbirdTwoFreeOccupancySlots = destinationRow.QuerySelectorAll(".empty-crew-slot");
 
-                Assert.Contains("Empty", sourceRow.TextContent);
+                Assert.DoesNotContain("Scott", sourceRow.TextContent);
+                Assert.Equal(2, thunderbirdOneFreeOccupancySlots.Count);
+
                 Assert.Contains("Virgil", destinationRow.TextContent);
                 Assert.Contains("Scott", destinationRow.TextContent);
+                Assert.Single(thunderbirdTwoFreeOccupancySlots);
             });
         }
 

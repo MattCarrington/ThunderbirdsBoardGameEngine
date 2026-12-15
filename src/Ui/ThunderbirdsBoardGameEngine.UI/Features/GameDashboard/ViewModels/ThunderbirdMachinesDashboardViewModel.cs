@@ -6,5 +6,6 @@
         string LocationCode,
         string LocationDisplayName,
         IReadOnlyList<OccupantsDashboardViewModel> Occupants,
-        int CharacterCapacity);
+        int CharacterCapacity,
+        int TopSpeed);
 }

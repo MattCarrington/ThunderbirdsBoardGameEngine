@@ -39,7 +39,8 @@ namespace ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Mappers
                 LocationCode: dto.LocationCode,
                 LocationDisplayName: _locationDefinitionCatalog.GetByCode(new LocationCode(dto.LocationCode)).DisplayName,
                 Occupants: dto.OccupantCharacterCodes.Select(MapOccupants).ToList(),
-                CharacterCapacity: thunderbirdDefinition.CharacterCapacity);
+                CharacterCapacity: thunderbirdDefinition.CharacterCapacity,
+                TopSpeed: thunderbirdDefinition.TopSpeed);
         }
 
         private OccupantsDashboardViewModel MapOccupants(string occupant)

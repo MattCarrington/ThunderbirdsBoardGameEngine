@@ -606,10 +606,11 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard
                 Assert.Empty(cut.FindComponents<TransferCharactersDialog>());
 
                 var sourceRow = cut.Find("[data-testid='machine-thunderbird-1']");
+                var freeSlots = sourceRow.QuerySelectorAll(".empty-crew-slot");
 
                 var destinationRow = cut.Find("[data-testid='machine-thunderbird-2']");
 
-                Assert.Contains("Empty", sourceRow.TextContent);
+                Assert.Equal(1, freeSlots.Length);
                 Assert.Contains("Scott", destinationRow.TextContent);
             });
 
@@ -688,9 +689,10 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard
                 var sourceRow = cut.Find("[data-testid='machine-thunderbird-1']");
 
                 var destinationRow = cut.Find("[data-testid='machine-thunderbird-2']");
+                var freeSlots = destinationRow.QuerySelectorAll(".empty-crew-slot");
 
                 Assert.Contains("Scott", sourceRow.TextContent);
-                Assert.Contains("Empty", destinationRow.TextContent);
+                Assert.Equal(1, freeSlots.Length);
             });
         }
 

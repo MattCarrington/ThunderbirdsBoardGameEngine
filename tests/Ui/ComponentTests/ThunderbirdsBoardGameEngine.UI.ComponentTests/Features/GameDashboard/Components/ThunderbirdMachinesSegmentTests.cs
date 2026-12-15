@@ -31,14 +31,74 @@ namespace ThunderbirdsBoardGameEngine.UI.ComponentTests.Features.GameDashboard.C
                     Assert.Contains("Thunderbird 1", first.TextContent);
                     Assert.Contains("South Pacific", first.TextContent);
                     Assert.Equal(
-                        new[] { "Scott", "Alan" },
+                        ["Scott", "Alan"],
                         first.QuerySelectorAll("[data-character-code]").Select(character => character.TextContent.Trim()));
                 },
                 second =>
                 {
                     Assert.Contains("Thunderbird 2", second.TextContent);
                     Assert.Contains("Europe", second.TextContent);
-                    Assert.Contains("Empty", second.TextContent);
+                });
+        }
+
+        [Fact]
+        public void DisplaysCorrectAmountOfFreeOccupancySlots()
+        {
+            // Arrange
+            var machines = new ThunderbirdMachinesDashboardViewModel[]
+            {
+                GameDashboardViewModelFactory.CreateMachine(
+                thunderbirdCode: "thunderbird-1",
+                thunderbirdDisplayName: "Thunderbird 1",
+                characterCapacity: 2,
+                occupants: [
+                    GameDashboardViewModelFactory.CreateOccupant(
+                        characterCode: "scott",
+                        characterDisplayName: "Scott"),
+                    GameDashboardViewModelFactory.CreateOccupant(
+                        characterCode: "alan",
+                        characterDisplayName: "Alan")
+                ]),
+                GameDashboardViewModelFactory.CreateMachine(
+                    thunderbirdCode: "thunderbird-2",
+                    thunderbirdDisplayName: "Thunderbird 2",
+                    characterCapacity: 2,
+                    occupants: []),
+                GameDashboardViewModelFactory.CreateMachine(
+                    thunderbirdCode: "thunderbird-3",
+                    thunderbirdDisplayName: "Thunderbird 3",
+                    characterCapacity: 4,
+                    occupants: [
+                        GameDashboardViewModelFactory.CreateOccupant(
+                            characterCode: "gordon",
+                            characterDisplayName: "Gordon")
+                    ])
+            };
+
+            // Act
+            var cut = Render<ThunderbirdMachinesSegment>(
+                parameters => parameters
+                    .Add(component => component.Machines, machines));
+            var rows = cut.FindAll("tbody tr");
+
+            // Assert
+            Assert.Collection(
+                rows,
+                first =>
+                {
+                    var freeOccupancySlots = first.QuerySelectorAll(".empty-crew-slot");
+                    Assert.Empty(freeOccupancySlots);
+
+                },
+                second =>
+                {
+                    var freeOccupancySlots = second.QuerySelectorAll(".empty-crew-slot");
+                    Assert.Equal(2, freeOccupancySlots.Count);
+                },
+                third =>
+                {
+                    var freeOccupancySlots = third.QuerySelectorAll(".empty-crew-slot");
+                    Assert.Equal(3, freeOccupancySlots.Count);
                 });
         }
 
