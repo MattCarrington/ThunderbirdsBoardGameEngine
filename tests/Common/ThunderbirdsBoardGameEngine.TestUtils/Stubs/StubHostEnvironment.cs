@@ -77,11 +77,11 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             string applicationName = "TestApp")
         {
             return new(
-                        contentRootPath,
-                        new NullFileProvider(),
-                        disposeProvider: false,
-                        environmentName,
-                        applicationName);
+                contentRootPath: contentRootPath,
+                fileProvider: new NullFileProvider(),
+                disposeProvider: false,
+                environmentName: environmentName,
+                applicationName: applicationName);
         }
 
         /// <summary>
@@ -94,11 +94,11 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             string applicationName = "TestApp")
         {
             return new(
-                        contentRootPath,
-                        new PhysicalFileProvider(Path.GetFullPath(contentRootPath)),
-                        disposeProvider: true,
-                        environmentName,
-                        applicationName);
+                contentRootPath: contentRootPath,
+                fileProvider: new PhysicalFileProvider(Path.GetFullPath(contentRootPath)),
+                disposeProvider: true,
+                environmentName: environmentName,
+                applicationName: applicationName);
         }
 
         /// <summary>
