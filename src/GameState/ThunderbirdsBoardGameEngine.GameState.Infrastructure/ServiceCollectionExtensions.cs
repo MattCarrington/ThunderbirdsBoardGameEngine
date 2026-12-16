@@ -9,7 +9,6 @@ using ThunderbirdsBoardGameEngine.GameState.Application.TransferCharacters;
 using ThunderbirdsBoardGameEngine.GameState.Infrastructure.GameStateIntegrity;
 using ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence;
 using ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Configuration;
-using ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migrations;
 using ThunderbirdsBoardGameEngine.GameState.Infrastructure.RulesValidation;
 
 namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure

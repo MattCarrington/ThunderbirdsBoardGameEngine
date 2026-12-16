@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migrations
+namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
 {
     internal sealed class GameStateDatabaseMigrator : IGameStateDatabaseMigrator
     {
