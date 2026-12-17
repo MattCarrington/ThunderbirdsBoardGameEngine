@@ -1,5 +1,5 @@
-﻿using NSubstitute;
-using System.Collections.Immutable;
+﻿using System.Collections.Immutable;
+using NSubstitute;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Enums;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;

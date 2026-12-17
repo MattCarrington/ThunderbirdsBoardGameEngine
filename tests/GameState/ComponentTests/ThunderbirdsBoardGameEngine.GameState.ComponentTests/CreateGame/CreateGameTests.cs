@@ -106,7 +106,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.ComponentTests.CreateGame
             {
                 KnownCharacterCodes.Scott,
                 KnownCharacterCodes.Virgil,
-                new CharacterCode("InvalidCharacter"), // Invalid character
+                new("InvalidCharacter"), // Invalid character
             };
 
             var command = new CreateNewGameCommand(activeTurnOrder);

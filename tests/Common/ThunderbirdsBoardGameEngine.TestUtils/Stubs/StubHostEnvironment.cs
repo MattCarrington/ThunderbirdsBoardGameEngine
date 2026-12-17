@@ -56,7 +56,9 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             string applicationName)
         {
             if (string.IsNullOrWhiteSpace(contentRootPath))
+            {
                 throw new ArgumentException("Content root path is required.", nameof(contentRootPath));
+            }
 
             ContentRootPath = Path.GetFullPath(contentRootPath);
             ContentRootFileProvider = fileProvider ?? throw new ArgumentNullException(nameof(fileProvider));
@@ -73,12 +75,14 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             string contentRootPath,
             string environmentName = "Development",
             string applicationName = "TestApp")
-            => new(
-                contentRootPath,
-                new NullFileProvider(),
+        {
+            return new(
+                contentRootPath: contentRootPath,
+                fileProvider: new NullFileProvider(),
                 disposeProvider: false,
-                environmentName,
-                applicationName);
+                environmentName: environmentName,
+                applicationName: applicationName);
+        }
 
         /// <summary>
         /// Create a stub with a <see cref="PhysicalFileProvider"/> rooted at the content root.
@@ -88,12 +92,14 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             string contentRootPath,
             string environmentName = "Development",
             string applicationName = "TestApp")
-            => new(
-                contentRootPath,
-                new PhysicalFileProvider(Path.GetFullPath(contentRootPath)),
+        {
+            return new(
+                contentRootPath: contentRootPath,
+                fileProvider: new PhysicalFileProvider(Path.GetFullPath(contentRootPath)),
                 disposeProvider: true,
-                environmentName,
-                applicationName);
+                environmentName: environmentName,
+                applicationName: applicationName);
+        }
 
         /// <summary>
         /// Create a stub with a caller-supplied provider (DIP). Set <paramref name="disposeProvider"/> if you want the stub to dispose it.
@@ -104,12 +110,16 @@ namespace ThunderbirdsBoardGameEngine.TestUtils.Stubs
             bool disposeProvider = false,
             string environmentName = "Development",
             string applicationName = "TestApp")
-            => new(contentRootPath, provider, disposeProvider, environmentName, applicationName);
+        {
+            return new(contentRootPath, provider, disposeProvider, environmentName, applicationName);
+        }
 
         public void Dispose()
         {
             if (_disposeProvider && ContentRootFileProvider is IDisposable d)
+            {
                 d.Dispose();
+            }
         }
     }
 }

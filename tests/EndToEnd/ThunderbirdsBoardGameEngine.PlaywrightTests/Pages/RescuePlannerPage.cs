@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using System;
 using ThunderbirdsBoardGameEngine.PlaywrightTests.Support;
 using Xunit;
 

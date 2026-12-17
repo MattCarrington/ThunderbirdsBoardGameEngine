@@ -5,7 +5,6 @@ using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 using ThunderbirdsBoardGameEngine.UI.ComponentTests.Fixtures;
-using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Components;
 using ThunderbirdsBoardGameEngine.UI.Features.Home;
 using ThunderbirdsBoardGameEngine.UI.Features.Home.Components;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.ViewModels;

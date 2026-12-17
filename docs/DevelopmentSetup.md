@@ -1,5 +1,22 @@
 # Development Setup
 
+## C# style
+
+The root [.editorconfig](../.editorconfig) defines the C# style conventions
+for this repository.
+
+- Put operators at the start of continuation lines when wrapping expressions.
+- Use block-bodied methods and expression-bodied properties where applicable.
+- Use block-scoped namespaces and braces for control flow.
+
+After restoring the solution, run the same formatting check as CI from the
+repository root:
+
+    dotnet format ThunderbirdsBoardGameEngine.sln --verify-no-changes --no-restore
+
+Rules configured as suggestions are editor guidance. Leading operator
+placement is a wrapping preference in Visual Studio.
+
 ## Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), meeting the baseline in [`global.json`](../global.json)

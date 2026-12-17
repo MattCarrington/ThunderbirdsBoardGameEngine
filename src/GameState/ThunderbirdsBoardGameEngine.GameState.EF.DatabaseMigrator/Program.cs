@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ThunderbirdsBoardGameEngine.GameState.Infrastructure;
-using ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migrations;
+using ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence;
 
 var builder = Host.CreateApplicationBuilder(args);
 

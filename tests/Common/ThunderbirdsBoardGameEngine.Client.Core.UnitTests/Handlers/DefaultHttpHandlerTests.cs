@@ -146,7 +146,9 @@ namespace ThunderbirdsBoardGameEngine.Client.Core.UnitTests.Handlers
             protected override Task SerializeToStreamAsync(
                 Stream stream,
                 TransportContext? context)
-                => throw new InvalidOperationException("Boom");
+            {
+                throw new InvalidOperationException("Boom");
+            }
 
             protected override bool TryComputeLength(out long length)
             {

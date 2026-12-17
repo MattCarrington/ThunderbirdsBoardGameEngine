@@ -6,7 +6,10 @@ namespace ThunderbirdsBoardGameEngine.Api.Routing
     {
         public string? TransformOutbound(object? value)
         {
-            if (value == null) return null;
+            if (value == null)
+            {
+                return null;
+            }
 
             // DisasterCards -> disaster-cards
             return Regex.Replace(

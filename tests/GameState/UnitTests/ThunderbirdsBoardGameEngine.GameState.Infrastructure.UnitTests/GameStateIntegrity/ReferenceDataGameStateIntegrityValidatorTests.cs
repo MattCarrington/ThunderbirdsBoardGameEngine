@@ -1,11 +1,9 @@
 ﻿using NSubstitute;
-using System.Collections.Immutable;
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Domain;
 using ThunderbirdsBoardGameEngine.GameState.Infrastructure.GameStateIntegrity;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Enums;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
-using ThunderbirdsBoardGameEngine.ReferenceData.Core.Model;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.ReferenceData.Testing.Builders;
 using Xunit;
@@ -324,10 +322,10 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
             var thunderbirdCatalog = Substitute.For<IThunderbirdDefinitionCatalog>();
             thunderbirdCatalog.Exists(thunderbirdOne.Code).Returns(true);
             thunderbirdCatalog.Exists(thunderbirdTwo.Code).Returns(true);
-            thunderbirdCatalog.GetAll().Returns(new[] { thunderbirdOne, thunderbirdTwo }.ToImmutableArray());
+            thunderbirdCatalog.GetAll().Returns([thunderbirdOne, thunderbirdTwo]);
 
             var characterCatalog = Substitute.For<ICharacterDefinitionCatalog>();
-            characterCatalog.GetAll().Returns(new[] { characterOne, characterTwo, characterThree }.ToImmutableArray());
+            characterCatalog.GetAll().Returns([characterOne, characterTwo, characterThree]);
             characterCatalog.GetByCode(characterOne.Code).Returns(characterOne);
             characterCatalog.GetByCode(characterTwo.Code).Returns(characterTwo);
             characterCatalog.GetByCode(characterThree.Code).Returns(characterThree);

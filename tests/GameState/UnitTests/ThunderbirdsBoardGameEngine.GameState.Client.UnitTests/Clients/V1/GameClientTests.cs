@@ -1,5 +1,5 @@
-﻿using NSubstitute;
-using System.Net;
+﻿using System.Net;
+using NSubstitute;
 using ThunderbirdsBoardGameEngine.Client.Core;
 using ThunderbirdsBoardGameEngine.GameState.Client.Clients.V1;
 using ThunderbirdsBoardGameEngine.GameState.Contracts.Dtos.V1;

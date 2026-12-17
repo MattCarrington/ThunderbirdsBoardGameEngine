@@ -1,9 +1,7 @@
-﻿using ThunderbirdsBoardGameEngine.Api.Exceptions;
-using ThunderbirdsBoardGameEngine.Api.Mappers.Rules.V1;
+﻿using ThunderbirdsBoardGameEngine.Api.Mappers.Rules.V1;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.Rules.Application.Movement.MapTraversal;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
-using ThunderbirdsBoardGameEngine.TestUtils.xUnit.ClassData;
 using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.Rules.V1

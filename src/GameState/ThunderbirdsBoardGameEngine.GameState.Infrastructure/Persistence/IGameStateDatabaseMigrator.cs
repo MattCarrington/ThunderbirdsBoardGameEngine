@@ -1,4 +1,4 @@
-﻿namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migrations
+﻿namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
 {
     public interface IGameStateDatabaseMigrator
     {

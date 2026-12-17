@@ -1,5 +1,4 @@
 ﻿using NSubstitute;
-using System.Collections.Immutable;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Enums;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
@@ -37,7 +36,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.MovementPlanner.Services
                 characterCapacity: 3);
 
             var catalog = Substitute.For<IThunderbirdDefinitionCatalog>();
-            catalog.GetAll().Returns(new[] { thunderbird1, thunderbird2, thunderbird3 }.ToImmutableArray());
+            catalog.GetAll().Returns([thunderbird1, thunderbird2, thunderbird3]);
 
             var service = new ThunderbirdMovementOptionsService(catalog);
 

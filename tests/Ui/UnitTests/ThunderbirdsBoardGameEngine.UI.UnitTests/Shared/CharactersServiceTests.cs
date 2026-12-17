@@ -1,7 +1,5 @@
 ﻿using NSubstitute;
-using System.Collections.Immutable;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
-using ThunderbirdsBoardGameEngine.ReferenceData.Core.Model;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.ReferenceData.Testing.Builders;
 using ThunderbirdsBoardGameEngine.UI.Features.Shared.Services;
@@ -16,7 +14,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.Shared
         {
             // Arrange
             var catalog = Substitute.For<ICharacterDefinitionCatalog>();
-            catalog.GetAll().Returns(ImmutableArray<ReferenceCharacterDefinition>.Empty);
+            catalog.GetAll().Returns([]);
 
             var service = new CharacterService(catalog);
 
@@ -48,7 +46,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.Shared
             );
 
             var catalog = Substitute.For<ICharacterDefinitionCatalog>();
-            catalog.GetAll().Returns(new[] { character1, character2, character3 }.ToImmutableArray());
+            catalog.GetAll().Returns([character1, character2, character3]);
 
             var service = new CharacterService(catalog);
 
@@ -64,7 +62,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.Shared
         {
             // Arrange
             var catalog = Substitute.For<ICharacterDefinitionCatalog>();
-            catalog.GetAll().Returns(ImmutableArray<ReferenceCharacterDefinition>.Empty);
+            catalog.GetAll().Returns([]);
 
             var service = new CharacterService(catalog);
 

@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Options;
-using NSubstitute.Core;
 using ThunderbirdsBoardGameEngine.Client.Core.Configuration;
 using ThunderbirdsBoardGameEngine.TestUtils.xUnit.ClassData;
 using Xunit;
