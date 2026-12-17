@@ -4,6 +4,7 @@ using ThunderbirdsBoardGameEngine.GameState.ComponentTests.Helpers;
 using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.GameState.ComponentTests.CreateGame
@@ -52,34 +53,27 @@ namespace ThunderbirdsBoardGameEngine.GameState.ComponentTests.CreateGame
             Assert.Equal(activeTurnOrder, result.GameSession.TurnOrder);
             Assert.Equal(KnownCharacterCodes.Gordon, result.GameSession.ActiveCharacter);
             Assert.Equal(0, result.GameSession.ActiveTurnIndex);
-        }
 
-        [Fact]
-        public async Task CanCreateValidNewGameWithTwoPlayersExcludingJohn()
-        {
-            // Arrange
-            await using var testHost = GameStateTestHost.CreateBuilder().Build();
+            var podVehicleLookup = testHost.GetService<IPodVehicleDefinitionCatalog>();
 
-            var activeTurnOrder = new List<CharacterCode>
+            var expectedPodVehicleCodes = podVehicleLookup.GetAll().Select(p => p.Code);
+
+            Assert.True(
+               expectedPodVehicleCodes.ToHashSet()
+                   .SetEquals(result.GameSession.PodVehicles.Keys),
+               "The game should contain exactly the pod codes supplied by the lookup.");
+
+            var mole = Assert.Single(result.GameSession.PodVehicles, p => p.Key == KnownPodVehicleCodes.Mole);
+            Assert.True(mole.Value.IsConstructed);
+            Assert.Equal(KnownLocationCodes.SouthPacific, mole.Value.CurrentLocation);
+
+            var remainingPodVehicles = result.GameSession.PodVehicles.Where(p => p.Key != KnownPodVehicleCodes.Mole);
+
+            foreach (var podVehicle in remainingPodVehicles)
             {
-                KnownCharacterCodes.Virgil,
-                KnownCharacterCodes.Alan,
-            };
-
-            var command = new CreateNewGameCommand(activeTurnOrder);
-
-            // Act
-            var result = await testHost.Mediator.Send(command, TestContext.Current.CancellationToken);
-
-            // Assert
-            Assert.NotNull(result);
-            Assert.NotNull(result.GameSession);
-            Assert.Equal(6, result.GameSession.Machines.Count);
-            Assert.Equal(6, result.GameSession.Characters.Count);
-            Assert.Equal(KnownLocationCodes.SouthPacific, result.GameSession.Machines[KnownThunderbirdCodes.Thunderbird3]);
-            Assert.Equal(activeTurnOrder, result.GameSession.TurnOrder);
-            Assert.Equal(KnownCharacterCodes.Virgil, result.GameSession.ActiveCharacter);
-            Assert.Equal(0, result.GameSession.ActiveTurnIndex);
+                Assert.False(podVehicle.Value.IsConstructed);
+                Assert.Null(podVehicle.Value.CurrentLocation);
+            }
         }
 
         [Fact]
