@@ -2,7 +2,7 @@
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Http;
 using ThunderbirdsBoardGameEngine.Api.ComponentTests.Factories;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.ValidateMovement;
 using ThunderbirdsBoardGameEngine.TestUtils.xUnit.Assertions;
 using ThunderbirdsBoardGameEngine.TestUtils.xUnit.ClassData;
 using Xunit;

@@ -1,4 +1,4 @@
-﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1
+﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.CalculateRescueTarget
 {
     /// <summary>
     /// Represents the result of calculating a rescue target, including the required target number, total bonus, and

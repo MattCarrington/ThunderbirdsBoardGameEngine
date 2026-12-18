@@ -1,6 +1,6 @@
 ﻿using System.Net.Http.Json;
 using ThunderbirdsBoardGameEngine.Api.ComponentTests.Factories;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.CalculateRescueTarget;
 using ThunderbirdsBoardGameEngine.TestUtils.xUnit.Assertions;
 using Xunit;
 

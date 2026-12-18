@@ -1,4 +1,4 @@
-﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.AccessibleLocations.V1
+﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.AccessibleLocations
 {
     /// <summary>
     /// DTO representing the response for a request to find accessible locations for a given Thunderbird. 

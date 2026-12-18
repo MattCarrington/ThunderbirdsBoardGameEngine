@@ -4,8 +4,8 @@ using ThunderbirdsBoardGameEngine.Client.Core;
 using ThunderbirdsBoardGameEngine.Client.Core.Interfaces;
 using ThunderbirdsBoardGameEngine.Rules.Client.Interfaces.V1;
 using ThunderbirdsBoardGameEngine.Rules.Client.Routing.V1;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1;
-using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.DetermineFabCardBonus.V1;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.CalculateRescueTarget;
+using ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.DetermineFabCardBonus;
 
 namespace ThunderbirdsBoardGameEngine.Rules.Client.Clients.V1
 {

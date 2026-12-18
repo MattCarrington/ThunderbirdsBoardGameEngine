@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using ThunderbirdsBoardGameEngine.Rules.Contracts.Validation;
 
-namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Rescue.CalculateRescueTarget.V1
+namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Rescue.CalculateRescueTarget
 {
     /// <summary>
     /// Represents the data required to calculate a rescue target

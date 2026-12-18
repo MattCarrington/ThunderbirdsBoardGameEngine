@@ -1,4 +1,4 @@
-﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.Movement.ValidateMovement.V1
+﻿namespace ThunderbirdsBoardGameEngine.Rules.Contracts.Dtos.V1.Movement.ValidateMovement
 {
     /// <summary>
     /// Represents the result of validating a movement action, including whether it is valid and any relevant messages or details about the validation outcome.
