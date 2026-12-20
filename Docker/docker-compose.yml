@@ -1,4 +1,12 @@
 services:
+  ui:
+    image: thunderbirds-ui:local
+    ports:
+      - "127.0.0.1:5109:80"
+    configs:
+      - source: ui_appsettings
+        target: /usr/share/nginx/html/appsettings.json
+
   api:
     container_name: thunderbirds-api
     build:
@@ -74,8 +82,23 @@ services:
       timeout: 3s
       retries: 10
       start_period: 5s
+
 volumes:
   game-state-data:
 secrets:
   github_packages_token:
     environment: GITHUB_PACKAGES_TOKEN
+
+configs:
+  ui_appsettings:
+    content: |
+      {
+        "RulesClient": {
+          "EndpointMode": "External",
+          "BaseAddress": "http://localhost:8080/"
+        },
+        "GameStateClient": {
+          "EndpointMode": "External",
+          "BaseAddress": "http://localhost:8080/"
+        }
+      }
