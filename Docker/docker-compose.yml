@@ -17,6 +17,7 @@ services:
       secrets:
         - github_packages_token
     environment:
+      Cors__AllowedOrigins__0: "http://localhost:5109"
       ASPNETCORE_URLS: http://+:8080
       GameState__Persistence__ConnectionString: Host=game-state-db;Port=5432;Database=thunderbirds_game_state;Username=game_state_runtime;GSS Encryption Mode=Disable
       PGPASSWORD: ${GAME_STATE_DB_RUNTIME_PASSWORD:?Set GAME_STATE_DB_RUNTIME_PASSWORD}
