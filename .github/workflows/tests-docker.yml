@@ -17,6 +17,9 @@ on:
       database_provisioner_image_name:
         required: true
         type: string
+      ui_image_name:
+        required: true
+        type: string
       run_integration:
         description: "Run integration tests"
         required: false
@@ -93,6 +96,18 @@ jobs:
         env:
           IMAGE_NAME: ${{ inputs.database_provisioner_image_name }}
         run: docker load -i "$IMAGE_NAME.tar"
+
+      - name: Download UI image
+        if: ${{ inputs.run_integration || inputs.run_playwright }}
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.ui_image_name }}-image
+
+      - name: Load UI image
+        if: ${{ inputs.run_integration || inputs.run_playwright }}
+        env:
+          IMAGE_NAME: ${{ inputs.ui_image_name }}
+        run: docker load -i "$IMAGE_NAME.tar"
         
       - name: Start API env
         if: ${{ inputs.run_integration || inputs.run_playwright }}
@@ -108,6 +123,7 @@ jobs:
           APP_IMAGE_NAME: ${{ inputs.app_image_name }}
           MIGRATOR_IMAGE_NAME: ${{ inputs.database_migrator_image_name }}
           PROVISIONER_IMAGE_NAME: ${{ inputs.database_provisioner_image_name }}
+          UI_IMAGE_NAME: ${{ inputs.ui_image_name }}
 
       - name: Wait for readiness
         if: ${{ inputs.run_integration || inputs.run_playwright }}
@@ -184,7 +200,8 @@ jobs:
       - name: Run Playwright tests
         if: ${{ inputs.run_playwright }}
         env:
-          BASE_URL: ${{ inputs.base_url }}
+          BASE_URL: http://localhost:5109
+          GameStateClient__BaseAddress: ${{ inputs.base_url }}
         run: |
           set -e
           echo "🚀 Running all Playwright Tests..."
