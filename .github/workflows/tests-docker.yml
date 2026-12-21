@@ -225,6 +225,7 @@ jobs:
           APP_IMAGE_NAME: ${{ inputs.app_image_name }}
           MIGRATOR_IMAGE_NAME: ${{ inputs.database_migrator_image_name }}
           PROVISIONER_IMAGE_NAME: ${{ inputs.database_provisioner_image_name }}
+          UI_IMAGE_NAME: ${{ inputs.ui_image_name }}
         run: |
             set -euo pipefail
             unset COMPOSE_FILE
