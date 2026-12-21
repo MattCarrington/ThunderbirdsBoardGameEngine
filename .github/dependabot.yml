@@ -1,12 +1,4 @@
 version: 2
-multi-ecosystem-groups:
-  playwright-smoke:
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    labels:
-      - "dependencies"
-
 updates:
   # NuGet dependencies
   - package-ecosystem: "nuget"
@@ -20,8 +12,6 @@ updates:
     commit-message:
       prefix: "chore"
     ignore:
-      - dependency-name: "Microsoft.Playwright"
-      - dependency-name: "Microsoft.Playwright.Xunit.v3"
       # Avoid surprise breaking changes early on
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -71,21 +61,3 @@ updates:
       - "dependencies"
     commit-message:
       prefix: "chore"
-    ignore:
-      - dependency-name: "playwright/dotnet"
-
-  - package-ecosystem: "nuget"
-    directory: "/"
-    multi-ecosystem-group: "playwright-smoke"
-    patterns:
-      - "Microsoft.Playwright"
-      - "Microsoft.Playwright.Xunit.v3"
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-
-  - package-ecosystem: "docker"
-    directory: "/tests/SmokeTests/ThunderbirdsBoardGameEngine.SmokeTests"
-    multi-ecosystem-group: "playwright-smoke"
-    patterns:
-      - "playwright/dotnet"
