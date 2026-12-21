@@ -10,3 +10,7 @@ services:
   game-state-db-permissions:
     image: ${PROVISIONER_IMAGE_NAME}:${API_IMAGE_TAG}
     build: null
+
+  ui:
+    image: ${UI_IMAGE_NAME}:${API_IMAGE_TAG}
+    build: null
