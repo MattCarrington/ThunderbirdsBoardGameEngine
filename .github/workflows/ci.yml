@@ -22,6 +22,7 @@ env:
   SMOKE_IMAGE_NAME: &smoke_image_name "thunderbirds-smoke-tests"
   MIGRATOR_IMAGE_NAME: &migrator_image_name "thunderbirds-game-state-db-migrator"
   PROVISIONER_IMAGE_NAME: &provisioner_image_name "thunderbirds-game-state-db-provisioner"
+  UI_IMAGE_NAME: &ui_image_name "thunderbirds-ui"
   BASE_URL: &base_url "http://localhost:8080"
   
 jobs:
@@ -74,6 +75,8 @@ jobs:
             dockerfile_path: src/GameState/ThunderbirdsBoardGameEngine.GameState.EF.DatabaseMigrator/Dockerfile
           - image_name: *provisioner_image_name
             dockerfile_path: tools/GameState/ThunderbirdsBoardGameEngine.GameState.DatabaseProvisioner/Dockerfile
+          - image_name: *ui_image_name
+            dockerfile_path: src/Ui/ThunderbirdsBoardGameEngine.UI/Dockerfile
     uses: ./.github/workflows/build-docker.yml
     with:
       image_name: ${{ matrix.image_name }}
