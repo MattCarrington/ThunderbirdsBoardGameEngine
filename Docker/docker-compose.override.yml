@@ -7,3 +7,17 @@ services:
       - "8000:8080"
     volumes:
       - ../TestData:/app/TestData
+
+configs:
+  ui_appsettings:
+    content: |
+      {
+        "RulesClient": {
+          "EndpointMode": "External",
+          "BaseAddress": "http://localhost:8000/"
+        },
+        "GameStateClient": {
+          "EndpointMode": "External",
+          "BaseAddress": "http://localhost:8000/"
+        }
+      }
