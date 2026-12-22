@@ -154,14 +154,16 @@ jobs:
       - compute-version
 
   packages:
-    if: github.event_name == 'push' && needs.compute-version.outputs.release_type != 'none'
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')
     uses: ./.github/workflows/package-release.yml
     with:
       before_sha: ${{ github.event.before }}
       default_branch: ${{ github.event.repository.default_branch }}
     secrets: inherit
     needs:
-      - compute-version
+      - tests
+      - tests-docker
+      - ci-script-tests
 
   release-manifest:
     name: Assemble release manifest
