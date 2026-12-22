@@ -1,5 +1,12 @@
 services:
   ui:
+    build:
+      context: ..
+      dockerfile: src/Ui/ThunderbirdsBoardGameEngine.UI/Dockerfile
+      args:
+        GITHUB_PACKAGES_USERNAME: ${GITHUB_PACKAGES_USERNAME:-}
+      secrets:
+        - github_packages_token
     image: thunderbirds-ui:local
     ports:
       - "127.0.0.1:5109:80"
