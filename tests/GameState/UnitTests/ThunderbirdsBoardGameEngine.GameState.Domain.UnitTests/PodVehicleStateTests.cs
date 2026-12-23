@@ -109,7 +109,6 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
             // Act
             var podVehicleState = PodVehicleState.Restore(
                 podVehicleCode: PodVehicleCode,
-                isConstructed: true,
                 currentLocation: currentLocation);
 
             // Assert
@@ -126,37 +125,12 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
             // Act
             var podVehicleState = PodVehicleState.Restore(
                 podVehicleCode: PodVehicleCode,
-                isConstructed: false,
                 currentLocation: null);
 
             // Assert
             Assert.Equal(PodVehicleCode, podVehicleState.PodVehicleCode);
             Assert.False(podVehicleState.IsConstructed);
             Assert.Null(podVehicleState.CurrentLocation);
-        }
-
-        [Fact]
-        public void Restore_WhenConstructedWithNullLocation_ThrowsArgumentException()
-        {
-            // Arrange
-
-            // Act & Assert
-            Assert.Throws<ArgumentException>(() => PodVehicleState.Restore(
-                podVehicleCode: PodVehicleCode,
-                isConstructed: true,
-                currentLocation: null));
-        }
-
-        [Fact]
-        public void Restore_WhenNotConstructedWithNonNullLocation_ThrowsArgumentException()
-        {
-            // Arrange
-
-            // Act & Assert
-            Assert.Throws<ArgumentException>(() => PodVehicleState.Restore(
-                podVehicleCode: PodVehicleCode,
-                isConstructed: false,
-                currentLocation: KnownLocationCodes.Europe));
         }
     }
 }

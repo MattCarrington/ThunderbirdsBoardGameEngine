@@ -36,11 +36,9 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.Persist
             {
                 { new PodVehicleCode("POD1"), PodVehicleState.Restore(
                     podVehicleCode: new PodVehicleCode("POD1"),
-                    isConstructed: true,
                     currentLocation: new LocationCode("LOC1")) },
                 { new PodVehicleCode("POD2"), PodVehicleState.Restore(
                     podVehicleCode: new PodVehicleCode("POD2"),
-                    isConstructed: false,
                     currentLocation: null) }
             };
 

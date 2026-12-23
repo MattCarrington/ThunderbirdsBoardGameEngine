@@ -87,7 +87,6 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
                     pvs => new PodVehicleCode(pvs.PodVehicleCode),
                     pvs => PodVehicleState.Restore(
                         podVehicleCode: new PodVehicleCode(pvs.PodVehicleCode),
-                        isConstructed: pvs.IsConstructed,
                         currentLocation: pvs.LocationCode != null ? new LocationCode(pvs.LocationCode) : null));
 
             var game = Game.Restore(
