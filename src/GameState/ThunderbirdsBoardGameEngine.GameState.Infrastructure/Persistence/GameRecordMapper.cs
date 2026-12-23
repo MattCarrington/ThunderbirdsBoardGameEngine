@@ -44,7 +44,6 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence
                     {
                         GameId = game.Id,
                         PodVehicleCode = pvs.Key.Value,
-                        IsConstructed = pvs.Value.IsConstructed,
                         LocationCode = pvs.Value.CurrentLocation?.Value
                     })
                 .ToList();

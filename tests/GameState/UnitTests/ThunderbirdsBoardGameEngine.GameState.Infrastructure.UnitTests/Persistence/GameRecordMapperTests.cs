@@ -85,22 +85,20 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.Persist
                 new() {
                     GameId = gameId,
                     PodVehicleCode = "POD1",
-                    IsConstructed = true,
                     LocationCode = "LOC1"
                 },
                 new() {
                     GameId = gameId,
                     PodVehicleCode = "POD2",
-                    IsConstructed = false,
                     LocationCode = null
                 }
             };
 
             Assert.Equal(
                 expectedPodVehicles.Select(pod => (
-                    pod.GameId, pod.PodVehicleCode, pod.IsConstructed, pod.LocationCode)),
+                    pod.GameId, pod.PodVehicleCode, pod.LocationCode)),
                 gameRecord.PodVehicleStates.Select(pod => (
-                    pod.GameId, pod.PodVehicleCode, pod.IsConstructed, pod.LocationCode)));
+                    pod.GameId, pod.PodVehicleCode, pod.LocationCode)));
         }
 
         [Fact]
@@ -135,8 +133,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.Persist
 
             var podVehicleStates = new List<PodVehicleStateRecord>
             {
-                new() { GameId = gameId, PodVehicleCode = "POD1", IsConstructed = true, LocationCode = "LOC1" },
-                new() { GameId = gameId, PodVehicleCode = "POD2", IsConstructed = false, LocationCode = null }
+                new() { GameId = gameId, PodVehicleCode = "POD1", LocationCode = "LOC1" },
+                new() { GameId = gameId, PodVehicleCode = "POD2", LocationCode = null }
             };
 
             var gameRecord = new GameRecord

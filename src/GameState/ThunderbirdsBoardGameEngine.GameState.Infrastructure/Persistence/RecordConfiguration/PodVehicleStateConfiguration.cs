@@ -20,9 +20,6 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Recor
                 .HasMaxLength(100)
                 .IsRequired();
 
-            builder.Property(podVehicle => podVehicle.IsConstructed)
-                .IsRequired();
-
             builder.Property(podVehicle => podVehicle.LocationCode)
                 .HasMaxLength(100);
         }
