@@ -12,7 +12,7 @@ using ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence;
 namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(GameStateDbContext))]
-    [Migration("20261213205812_AddPodVehicleStates")]
+    [Migration("20261223153526_AddPodVehicleStates")]
     partial class AddPodVehicleStates
     {
         /// <inheritdoc />
@@ -99,9 +99,6 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migra
                     b.Property<string>("PodVehicleCode")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
-
-                    b.Property<bool>("IsConstructed")
-                        .HasColumnType("boolean");
 
                     b.Property<string>("LocationCode")
                         .HasMaxLength(100)

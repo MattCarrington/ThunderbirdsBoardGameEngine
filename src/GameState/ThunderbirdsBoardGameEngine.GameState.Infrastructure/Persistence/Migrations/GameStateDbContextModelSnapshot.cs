@@ -97,9 +97,6 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migra
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<bool>("IsConstructed")
-                        .HasColumnType("boolean");
-
                     b.Property<string>("LocationCode")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");

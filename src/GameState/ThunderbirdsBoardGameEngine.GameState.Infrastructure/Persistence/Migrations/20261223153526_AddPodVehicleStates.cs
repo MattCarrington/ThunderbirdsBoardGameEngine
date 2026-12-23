@@ -18,7 +18,6 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Migra
                 {
                     GameId = table.Column<Guid>(type: "uuid", nullable: false),
                     PodVehicleCode = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    IsConstructed = table.Column<bool>(type: "boolean", nullable: false),
                     LocationCode = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true)
                 },
                 constraints: table =>
