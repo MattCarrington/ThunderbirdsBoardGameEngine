@@ -10,7 +10,6 @@ using ThunderbirdsBoardGameEngine.GameState.Contracts.Dtos.V1.TransferCharacters
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Runtime.Interfaces;
 using ThunderbirdsBoardGameEngine.ReferenceData.Testing.Builders;
-using ThunderbirdsBoardGameEngine.TestUtils.xUnit.ClassData;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Mappers;
 using ThunderbirdsBoardGameEngine.UI.Features.GameDashboard.Services;
@@ -165,7 +164,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Services
         }
 
         [Theory]
-        [ClassData(typeof(NullOrWhitespaceStringData))]
+        [MemberData(nameof(CreateWhiteSpaceData))]
+        [InlineData(null)]
         public async Task CreateGameAsync_WhenTurnOrderHasNullOrWhitespacePlayer_ThrowsArgumentException(string? player)
         {
             // Arrange
@@ -355,7 +355,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Services
         }
 
         [Theory]
-        [ClassData(typeof(NullOrWhitespaceStringData))]
+        [MemberData(nameof(CreateWhiteSpaceData))]
+        [InlineData(null)]
         public async Task MoveThunderbirdAsync_WhenDestinationLocationCodeIsNullOrWhitespace_ThrowsArgumentException(string? destinationLocationCode)
         {
             // Arrange
@@ -591,7 +592,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Services
         }
 
         [Theory]
-        [ClassData(typeof(NullOrWhitespaceStringData))]
+        [MemberData(nameof(CreateWhiteSpaceData))]
+        [InlineData(null)]
         public async Task TransferCharactersAsync_WhenCharacterCodeIsNullOrWhitespace_ThrowsArgumentException(string? characterCode)
         {
             // Arrange
@@ -614,7 +616,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Services
         }
 
         [Theory]
-        [ClassData(typeof(NullOrWhitespaceStringData))]
+        [MemberData(nameof(CreateWhiteSpaceData))]
+        [InlineData(null)]
         public async Task TransferCharactersAsync_WhenDestinationThunderbirdCodeIsNullOrWhitespace_ThrowsArgumentException(string? destinationThunderbirdCode)
         {
             // Arrange
@@ -681,7 +684,7 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Services
         }
 
         [Theory]
-        [ClassData(typeof(WhiteSpaceStringData))]
+        [MemberData(nameof(CreateWhiteSpaceData))]
         public async Task TransferCharactersAsync_WhenReturningCharacterCodeIsWhitespace_ThrowsArgumentException(string returningCharacterCode)
         {
             // Arrange
@@ -704,7 +707,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Services
         }
 
         [Theory]
-        [ClassData(typeof(NullOrWhitespaceStringData))]
+        [MemberData(nameof(CreateWhiteSpaceData))]
+        [InlineData(null)]
         public async Task TransferCharactersAsync_WhenSourceThunderbirdCodeIsNullOrWhitespace_ThrowsArgumentException(string? sourceThunderbirdCode)
         {
             // Arrange
@@ -820,7 +824,8 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Services
         }
 
         [Theory]
-        [ClassData(typeof(NullOrWhitespaceStringData))]
+        [MemberData(nameof(CreateWhiteSpaceData))]
+        [InlineData(null)]
         public async Task EndTurnAsync_WhenActiveCharacterCodeIsNullOrWhitespace_ThrowsArgumentException(string? activeCharacterCode)
         {
             // Arrange
@@ -859,6 +864,22 @@ namespace ThunderbirdsBoardGameEngine.UI.UnitTests.GameDashboard.Services
             var mapper = new GameDashboardMapper(thunderbirdCatalog, locationCatalog, characterCatalog);
 
             return new GameService(client, mapper);
+        }
+
+        public static TheoryData<string> CreateWhiteSpaceData()
+        {
+            var data = new TheoryData<string>
+            {
+                string.Empty,
+                " ",
+                "\t",
+                "\n",
+                new string(' ', 100),
+                "\r",
+                "\r\n"
+            };
+
+            return data;
         }
     }
 }

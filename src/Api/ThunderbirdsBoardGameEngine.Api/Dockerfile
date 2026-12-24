@@ -30,8 +30,9 @@ COPY ["src/GameState/ThunderbirdsBoardGameEngine.GameState.Client/ThunderbirdsBo
 COPY ["src/Common/ThunderbirdsBoardGameEngine.Client.Core/ThunderbirdsBoardGameEngine.Client.Core.csproj", "Common/ThunderbirdsBoardGameEngine.Client.Core/"]
 
 RUN --mount=type=secret,id=github_packages_token,required=true \
-    NuGetPackageSourceCredentials_GitHub="Username=${GITHUB_PACKAGES_USERNAME};Password=$(cat /run/secrets/github_packages_token);ValidAuthenticationTypes=Basic" \
-    dotnet restore "./Api/ThunderbirdsBoardGameEngine.Api/ThunderbirdsBoardGameEngine.Api.csproj"
+    export NuGetPackageSourceCredentials_GitHub="Username=${GITHUB_PACKAGES_USERNAME};Password=$(cat /run/secrets/github_packages_token);ValidAuthenticationTypes=Basic" && \
+    dotnet restore "./Api/ThunderbirdsBoardGameEngine.Api/ThunderbirdsBoardGameEngine.Api.csproj" && \
+    dotnet restore "./Ui/ThunderbirdsBoardGameEngine.UI/ThunderbirdsBoardGameEngine.UI.csproj"
 
 COPY src/ .
 

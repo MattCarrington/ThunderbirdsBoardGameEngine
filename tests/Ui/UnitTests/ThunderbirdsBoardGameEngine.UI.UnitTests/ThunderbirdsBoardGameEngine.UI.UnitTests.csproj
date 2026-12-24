@@ -18,7 +18,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\src\Ui\ThunderbirdsBoardGameEngine.UI\ThunderbirdsBoardGameEngine.UI.csproj" />
-    <ProjectReference Include="..\..\..\Common\ThunderbirdsBoardGameEngine.TestUtils.xUnit\ThunderbirdsBoardGameEngine.TestUtils.xUnit.csproj" />
   </ItemGroup>
 
 </Project>
