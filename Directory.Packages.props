@@ -48,8 +48,8 @@
     <PackageVersion Include="ThunderbirdsBoardGameEngine.GameState.Client" Version="0.5.0" />
     <PackageVersion Include="ThunderbirdsBoardGameEngine.GameState.WireMock" Version="0.5.0" />
     <PackageVersion Include="ThunderbirdsBoardGameEngine.ReferenceData.Core" Version="4.2.0" />
-    <PackageVersion Include="ThunderbirdsBoardGameEngine.ReferenceData.Runtime" Version="6.1.0" />
-    <PackageVersion Include="ThunderbirdsBoardGameEngine.ReferenceData.Testing" Version="0.5.1" />
+    <PackageVersion Include="ThunderbirdsBoardGameEngine.ReferenceData.Runtime" Version="6.2.0" />
+    <PackageVersion Include="ThunderbirdsBoardGameEngine.ReferenceData.Testing" Version="0.6.0" />
     <PackageVersion Include="ThunderbirdsBoardGameEngine.Rules.Client" Version="0.10.0" />
     <PackageVersion Include="ThunderbirdsBoardGameEngine.Rules.WireMock" Version="0.10.0" />
     <PackageVersion Include="WireMock.Net" Version="2.30.0" />
