@@ -37,7 +37,13 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.GameState.V1
                 },
                 turnOrder: turnOrder,
                 activeTurnIndex: 1,
-                stateVersion: 1724);
+                stateVersion: 1724,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>
+                {
+                      {new("POD1"), PodVehicleState.Restore(new("POD1"), new("LOC1"))},
+                      {new("POD2"), PodVehicleState.Restore(new("POD2"), null)}
+                }
+            );
 
             // Act
             var dto = game.ToDto();
@@ -59,6 +65,12 @@ namespace ThunderbirdsBoardGameEngine.Api.UnitTests.Mappers.GameState.V1
             var tb3Dto = dto.ThunderbirdMachines.First(m => m.ThunderbirdCode == "TB3");
             Assert.Equal("LOC2", tb3Dto.LocationCode);
             Assert.Empty(tb3Dto.OccupantCharacterCodes);
+
+            var pod1Dto = dto.PodVehicles.First(p => p.PodVehicleCode == "POD1");
+            Assert.True(pod1Dto.IsConstructed);
+
+            var pod2Dto = dto.PodVehicles.First(p => p.PodVehicleCode == "POD2");
+            Assert.False(pod2Dto.IsConstructed);
         }
     }
 }

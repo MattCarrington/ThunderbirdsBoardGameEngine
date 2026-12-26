@@ -35,6 +35,11 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence.Recor
                 .WithOne(character => character.Game)
                 .HasForeignKey(character => character.GameId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasMany(game => game.PodVehicleStates)
+                .WithOne(podVehicle => podVehicle.Game)
+                .HasForeignKey(podVehicle => podVehicle.GameId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

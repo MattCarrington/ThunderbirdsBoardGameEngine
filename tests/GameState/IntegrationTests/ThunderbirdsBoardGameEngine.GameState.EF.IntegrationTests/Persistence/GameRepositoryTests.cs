@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Domain;
-using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V2;
+using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V3;
 using ThunderbirdsBoardGameEngine.GameState.Infrastructure.Persistence;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
@@ -34,10 +34,17 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
                 KnownCharacterCodes.LadyPenelope,
             };
 
+            var podVehicles = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
             var game = new StandardGameSetupFactory().Create(
                 Guid.NewGuid(),
                 CreatedAtUtc,
-                turnOrder);
+                turnOrder,
+                podVehicles);
 
             try
             {
@@ -119,10 +126,17 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
                 KnownCharacterCodes.John
             };
 
+            var podVehicles = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
             var game = new StandardGameSetupFactory().Create(
                 Guid.NewGuid(),
                 CreatedAtUtc,
-                turnOrder);
+                turnOrder,
+                podVehicles);
 
             try
             {
@@ -219,10 +233,17 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
                 KnownCharacterCodes.Virgil
             };
 
+            var podVehicles = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
             var game = new StandardGameSetupFactory().Create(
                 Guid.NewGuid(),
                 CreatedAtUtc,
-                turnOrder);
+                turnOrder,
+                podVehicles);
 
             var destination = KnownLocationCodes.Europe;
 
@@ -316,10 +337,17 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
                 KnownCharacterCodes.Virgil
             };
 
+            var podVehicles = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
             var nonExistentGame = new StandardGameSetupFactory().Create(
                 nonExistentGameId,
                 CreatedAtUtc,
-                turnOrder);
+                turnOrder,
+                podVehicles);
 
             // Act & Assert
             await Assert.ThrowsAsync<GameNotFoundException>(async () =>
@@ -341,10 +369,17 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
                 KnownCharacterCodes.LadyPenelope,
             };
 
+            var podVehicles = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
             var originalGame = new StandardGameSetupFactory().Create(
                 Guid.NewGuid(),
                 CreatedAtUtc,
-                turnOrder);
+                turnOrder,
+                podVehicles);
 
             try
             {
@@ -452,10 +487,17 @@ namespace ThunderbirdsBoardGameEngine.GameState.EF.IntegrationTests.Persistence
                 KnownCharacterCodes.LadyPenelope
             };
 
+            var podVehicles = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
             var game = new StandardGameSetupFactory().Create(
                Guid.NewGuid(),
                CreatedAtUtc,
-               turnOrder);
+               turnOrder,
+               podVehicles);
 
             try
             {
