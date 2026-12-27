@@ -63,7 +63,10 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.GameState.V1
             Assert.True(mole.IsConstructed);
 
             var podVehicles = result.PodVehicles.Where(p => p.PodVehicleCode != KnownPodVehicleCodes.Mole.Value).ToList();
-            Assert.False(podVehicles.All(p => p.IsConstructed));
+            Assert.All(podVehicles, podVehicle =>
+            {
+                Assert.False(podVehicle.IsConstructed);
+            });
 
             var expectedLocation = GameStateRoutes.GetGame(result.GameId);
             Assert.NotNull(response.Headers.Location);
