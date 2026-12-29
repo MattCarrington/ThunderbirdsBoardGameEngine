@@ -44,6 +44,7 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure
         {
             services.AddSingleton<IGameStateIntegrityValidator, ReferenceDataGameStateIntegrityValidator>();
             services.AddSingleton<ICharacterExistenceLookup, CharacterExistenceLookup>();
+            services.AddSingleton<IPodVehicleCatalogLookup, PodVehicleCatalogLookup>();
 
             return services;
         }

@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using ThunderbirdsBoardGameEngine.GameState.Application.Exceptions;
 using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
-using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V2;
+using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V3;
 
 namespace ThunderbirdsBoardGameEngine.GameState.Application.CreateGame
 {
@@ -11,17 +11,20 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.CreateGame
         private readonly IGameStateIntegrityValidator _gameStateIntegrityValidator;
         private readonly IGameRepository _gameRepository;
         private readonly ICharacterExistenceLookup _characterExistenceLookup;
+        private readonly IPodVehicleCatalogLookup _podVehicleLookup;
 
         public CreateNewGameHandler(
             StandardGameSetupFactory standardGameSetupFactory,
             IGameStateIntegrityValidator gameStateIntegrityValidator,
             IGameRepository gameRepository,
-            ICharacterExistenceLookup characterExistenceLookup)
+            ICharacterExistenceLookup characterExistenceLookup,
+            IPodVehicleCatalogLookup podVehicleLookup)
         {
             _gameFactory = standardGameSetupFactory;
             _gameStateIntegrityValidator = gameStateIntegrityValidator;
             _gameRepository = gameRepository;
             _characterExistenceLookup = characterExistenceLookup;
+            _podVehicleLookup = podVehicleLookup;
         }
 
         public async Task<CreateNewGameResult> Handle(CreateNewGameCommand request, CancellationToken cancellationToken)
@@ -51,7 +54,9 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.CreateGame
                 }
             }
 
-            var game = _gameFactory.Create(Guid.NewGuid(), DateTimeOffset.UtcNow, request.TurnOrder);
+            var podVehicles = _podVehicleLookup.GetAllPodVehicleCodes();
+
+            var game = _gameFactory.Create(Guid.NewGuid(), DateTimeOffset.UtcNow, request.TurnOrder, podVehicles);
 
             _gameStateIntegrityValidator.Validate(game);
 

@@ -43,7 +43,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-2"), new("thunderbird-2") },
                     { new("character-3"), new("thunderbird-1") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -71,7 +72,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-3"), new("thunderbird-1") },
                     { new("character-4"), new("thunderbird-2") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -97,7 +99,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-1"), new("thunderbird-1") },
                     { new("character-2"), new("thunderbird-2") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -123,7 +126,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-1"), new("thunderbird-1") },
                     { new("character-2"), new("thunderbird-2") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -154,7 +158,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                 [
                     new("character-1"),
                     unknownCharacter
-                ]);
+                ],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -181,7 +186,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-2"), new("thunderbird-x") }, // character-2 is assigned to a non-existent thunderbird
                     { new("character-3"), new("thunderbird-1") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -206,7 +212,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-2"), new("thunderbird-2") },
                     { new("character-3"), new("thunderbird-1") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -232,7 +239,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-2"), new("thunderbird-2") },
                     { new("character-3"), new("thunderbird-1") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -258,7 +266,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-2"), new("thunderbird-2") },
                     { new("character-3"), new("thunderbird-1") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             Assert.Throws<InvalidGameStateException>(() => validator.Validate(game));
@@ -285,7 +294,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Infrastructure.UnitTests.GameSta
                     { new("character-2"), new("thunderbird-2") },
                     { new("character-3"), new("thunderbird-1") }
                 },
-                turnOrder: [new("character-1"), new("character-2")]);
+                turnOrder: [new("character-1"), new("character-2")],
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             // Act & Assert
             var exception = Record.Exception(() => validator.Validate(game));

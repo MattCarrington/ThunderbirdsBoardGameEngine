@@ -27,10 +27,20 @@ namespace ThunderbirdsBoardGameEngine.Api.Mappers.GameState.V1
                 })
                 .ToList();
 
+            var podVehicles = game.PodVehicles
+                .OrderBy(pod => pod.Key.Value)
+                .Select(pod => new PodVehicleStateDto
+                {
+                    PodVehicleCode = pod.Key.Value,
+                    IsConstructed = pod.Value.CurrentLocation is not null
+                })
+                .ToList();
+
             return new GameStateResponseDto
             {
                 GameId = game.Id,
                 ThunderbirdMachines = machines,
+                PodVehicles = podVehicles,
                 TurnOrder = game.TurnOrder.Select(code => code.Value).ToList(),
                 ActiveCharacterCode = game.ActiveCharacter.Value
             };

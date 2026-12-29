@@ -32,7 +32,18 @@ namespace ThunderbirdsBoardGameEngine.GameState.Application.UnitTests.GetGame
 
             var turnOrder = new List<CharacterCode> { new("CHAR1"), new("CHAR2") };
 
-            var game = Game.Restore(gameId, createdAtUtc, setupVersion, stateVersion, machines, characters, turnOrder, 0);
+            var podVehicles = new Dictionary<PodVehicleCode, PodVehicleState>();
+
+            var game = Game.Restore(
+                gameId,
+                createdAtUtc,
+                setupVersion,
+                stateVersion,
+                machines,
+                characters,
+                turnOrder,
+                0,
+                podVehicles);
 
             var handler = CreateHandler(game);
 

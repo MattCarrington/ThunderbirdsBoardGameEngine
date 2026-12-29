@@ -55,11 +55,20 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.GameState.V1
             var result = await response.Content.ReadFromJsonAsync<GameStateResponseDto>(cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.GameId != Guid.Empty);
-            Assert.NotNull(result.ThunderbirdMachines);
+            Assert.NotEmpty(result.ThunderbirdMachines);
             Assert.Equal(turnOrder, result.TurnOrder);
+            Assert.NotEmpty(result.PodVehicles);
+
+            var mole = Assert.Single(result.PodVehicles, p => p.PodVehicleCode == KnownPodVehicleCodes.Mole.Value);
+            Assert.True(mole.IsConstructed);
+
+            var podVehicles = result.PodVehicles.Where(p => p.PodVehicleCode != KnownPodVehicleCodes.Mole.Value).ToList();
+            Assert.All(podVehicles, podVehicle =>
+            {
+                Assert.False(podVehicle.IsConstructed);
+            });
 
             var expectedLocation = GameStateRoutes.GetGame(result.GameId);
-
             Assert.NotNull(response.Headers.Location);
             Assert.Equal(expectedLocation, response.Headers.Location.AbsolutePath);
         }
@@ -94,8 +103,9 @@ namespace ThunderbirdsBoardGameEngine.Api.ComponentTests.Endpoints.GameState.V1
             var result = await response.Content.ReadFromJsonAsync<GameStateResponseDto>(cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.GameId != Guid.Empty);
-            Assert.NotNull(result.ThunderbirdMachines);
+            Assert.NotEmpty(result.ThunderbirdMachines);
             Assert.Equal(turnOrder, result.TurnOrder);
+            Assert.NotEmpty(result.PodVehicles);
 
             var expectedLocation = GameStateRoutes.GetGame(result.GameId);
             Assert.NotNull(response.Headers.Location);

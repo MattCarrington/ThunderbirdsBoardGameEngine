@@ -1,5 +1,6 @@
 ﻿using ThunderbirdsBoardGameEngine.GameState.Domain.Exceptions;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
+using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
 using Xunit;
 
 namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
@@ -157,7 +158,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-1"),
                     new("character-2")
                 ],
-                activeTurnIndex: 0);
+                activeTurnIndex: 0,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var assignments = new List<CharacterAssignment>
             {
@@ -198,7 +200,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-1"),
                     new("character-2")
                 ],
-                activeTurnIndex: 0);
+                activeTurnIndex: 0,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var assignments = new List<CharacterAssignment>
             {
@@ -306,7 +309,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-1"),
                     new("character-2")
                 ],
-                activeTurnIndex: 1);
+                activeTurnIndex: 1,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var originalTurnOrder = game.TurnOrder.ToList();
 
@@ -346,7 +350,8 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                     new("character-2"),
                     new("character-3")
                 ],
-                activeTurnIndex: 1);
+                activeTurnIndex: 1,
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>());
 
             var originalTurnOrder = game.TurnOrder.ToList();
 
@@ -357,6 +362,34 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
             Assert.Equal(2, game.ActiveTurnIndex);
             Assert.Equal(new CharacterCode("character-3"), game.ActiveCharacter);
             Assert.Equal(originalTurnOrder, game.TurnOrder);
+        }
+
+        [Fact]
+        public void ConstructPodVehicle_WhenPodVehicleExists_ShouldConstructPodVehicle()
+        {
+            // Arrange
+            var game = CreateGame();
+
+            var podVehicleCode = new PodVehicleCode("pod-1");
+            // Act
+            game.ConstructPodVehicle(podVehicleCode);
+
+            // Assert
+            var podVehicleState = game.PodVehicles[podVehicleCode];
+            Assert.True(podVehicleState.IsConstructed);
+            Assert.Equal(KnownLocationCodes.SouthPacific, podVehicleState.CurrentLocation);
+        }
+
+        [Fact]
+        public void ConstructPodVehicle_WhenPodVehicleDoesNotExist_ShouldThrowPodVehicleNotFoundException()
+        {
+            // Arrange
+            var game = CreateGame();
+
+            var podVehicleCode = new PodVehicleCode("non-existent-pod");
+
+            // Act & Assert
+            Assert.Throws<PodVehicleNotFoundException>(() => game.ConstructPodVehicle(podVehicleCode));
         }
 
         private static Game CreateGame()
@@ -380,6 +413,11 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                 {
                     new("character-1"),
                     new("character-2")
+                },
+                podVehicles: new Dictionary<PodVehicleCode, PodVehicleState>
+                {
+                    [new("pod-1")] = PodVehicleState.Blueprint(new("pod-1")),
+                    [new("pod-2")] = PodVehicleState.Blueprint(new("pod-2"))
                 });
         }
 

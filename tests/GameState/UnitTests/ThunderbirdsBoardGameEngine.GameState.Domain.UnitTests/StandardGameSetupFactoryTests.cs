@@ -1,4 +1,4 @@
-﻿using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V2;
+﻿using ThunderbirdsBoardGameEngine.GameState.Domain.Setup.V3;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.Identities;
 using ThunderbirdsBoardGameEngine.ReferenceData.Core.KnownIdentities;
 using Xunit;
@@ -25,8 +25,14 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                 KnownCharacterCodes.Gordon
             };
 
+            var podVehicleCodes = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
             // Act
-            var game = factory.Create(gameId, creationTime, turnOrder);
+            var game = factory.Create(gameId, creationTime, turnOrder, podVehicleCodes);
 
             // Assert
             Assert.NotNull(game);
@@ -56,6 +62,16 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
             Assert.Equal(KnownThunderbirdCodes.Fab1, game.Characters[KnownCharacterCodes.LadyPenelope]);
 
             Assert.Equal<CharacterCode>(turnOrder, game.TurnOrder);
+
+            Assert.Equal(2, game.PodVehicles.Count);
+
+            var mole = game.PodVehicles[KnownPodVehicleCodes.Mole];
+            Assert.True(mole.IsConstructed);
+            Assert.Equal(KnownLocationCodes.SouthPacific, mole.CurrentLocation);
+
+            var podVehicle2 = game.PodVehicles[new PodVehicleCode("pod-vehicle-2")];
+            Assert.False(podVehicle2.IsConstructed);
+            Assert.Null(podVehicle2.CurrentLocation);
         }
 
         [Fact]
@@ -75,12 +91,47 @@ namespace ThunderbirdsBoardGameEngine.GameState.Domain.UnitTests
                 KnownCharacterCodes.John,
                 KnownCharacterCodes.Gordon
             };
+
+            var podVehicleCodes = new List<PodVehicleCode>
+            {
+                KnownPodVehicleCodes.Mole,
+                new("pod-vehicle-2")
+            };
+
             // Act
-            var game = factory.Create(gameId, creationTime, turnOrder);
+            var game = factory.Create(gameId, creationTime, turnOrder, podVehicleCodes);
 
             // Assert
             Assert.NotNull(game);
             Assert.Equal(KnownLocationCodes.GeoStationaryOrbit, game.Machines[KnownThunderbirdCodes.Thunderbird3]);
+        }
+
+        [Fact]
+        public void Create_WhenPodVehicleCodesDoesNotContainMole_ShouldThrowArgumentException()
+        {
+            // Arrange
+            var factory = new StandardGameSetupFactory();
+
+            var gameId = Guid.NewGuid();
+
+            var creationTime = DateTimeOffset.UtcNow;
+
+            var turnOrder = new List<CharacterCode>
+            {
+                KnownCharacterCodes.Scott,
+                KnownCharacterCodes.Virgil,
+                KnownCharacterCodes.John,
+                KnownCharacterCodes.Gordon
+            };
+
+            var podVehicleCodes = new List<PodVehicleCode>
+            {
+                new("pod-vehicle-1"),
+                new("pod-vehicle-2")
+            };
+
+            // Act & Assert
+            Assert.Throws<ArgumentException>(() => factory.Create(gameId, creationTime, turnOrder, podVehicleCodes));
         }
     }
 }
